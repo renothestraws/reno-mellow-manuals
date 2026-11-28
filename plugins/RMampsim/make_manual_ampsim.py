@@ -12,7 +12,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
 pdfmetrics.registerFont(TTFont('DVB', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
 ACC = colors.HexColor('#6cd9c7'); DARK = colors.HexColor('#1d1f23'); GREY = colors.HexColor('#5b5f66'); TEAL = colors.HexColor('#2a9d8f')
-VERSION = '1.0'
+VERSION = '1.1'
 BASE = 'https://github.com/renothestraws/reno-mellow-manuals/raw/main/plugins/RMampsim/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_FACE = os.path.join(HERE, 'ampsim_face.png')
@@ -38,7 +38,7 @@ FR = dict(
    "et <b>sans latence</b>, puis fait passer le son dans une <b>IR de baffle</b>.",
    "IMAGE_FACE",
    "Chaîne : entrée (L+R)/2 → INPUT et IN CAL → modèle NAM A2 → normalisation → EQ (BASS, MID, TREBLE, PRESENCE) → "
-   "baffle (IR) et MIC → LEVEL → écrêteur de sécurité à 0 dBFS. La sortie est en stéréo identique sur les deux canaux.",
+   "baffle (IR) et MIC → ANTI HISS → LEVEL → écrêteur de sécurité à 0 dBFS. La sortie est en stéréo identique sur les deux canaux.",
    "RMampsim est livré avec <b>17 modèles A2</b> (7 têtes, 10 « full rigs ») et <b>10 IR de baffle</b>, tous faits par ReNo Mellow. "
    "Par défaut, une nouvelle instance charge <b>Hot Plexi Head</b> et le baffle <b>British Vintage 4x12</b>.",
   ]),
@@ -154,6 +154,7 @@ FR = dict(
        ('INPUT', '-24 – +24 dB', "Gain avant le modèle : plus de saturation vers la droite."),
        ('BASS / MID / TREBLE', '±12 dB', "EQ après l'ampli : plateau 120 Hz, cloche 750 Hz, plateau 2,8 kHz."),
        ('PRESENCE', '±12 dB', "Cloche 5,5 kHz : mordant et brillance."),
+       ('ANTI HISS', 'OFF, 20 – 4 kHz', "Passe-bas 24 dB/octave (Butterworth, sans résonance) après le baffle, contre le souffle. Les 3/4 de la course vont de 10 à 4 kHz. Saisie : 6000, 6k ou 6."),
        ('LEVEL', '-24 – +12 dB', "Volume de sortie. Les modèles sont normalisés (-24 dB de volume moyen)."),
        ('CAB', 'ON / OFF', "Allume le baffle. Coupé automatiquement pour un full rig."),
        ('Baffle', 'navigateur, &lt; &gt;', "IR de REAPER/Data/RM IR/Cab, ou .wav glissé sur la fenêtre."),
@@ -203,7 +204,7 @@ EN = dict(
    "through a <b>cabinet IR</b>.",
    "IMAGE_FACE",
    "Signal chain: input (L+R)/2 → INPUT and IN CAL → NAM A2 model → normalisation → EQ (BASS, MID, TREBLE, PRESENCE) → cabinet (IR) "
-   "and MIC → LEVEL → safety clipper at 0 dBFS. The output is the same on both channels.",
+   "and MIC → ANTI HISS → LEVEL → safety clipper at 0 dBFS. The output is the same on both channels.",
    "RMampsim comes with <b>17 A2 models</b> (7 heads, 10 full rigs) and <b>10 cabinet IRs</b>, all made by ReNo Mellow. "
    "A new instance loads <b>Hot Plexi Head</b> and the <b>British Vintage 4x12</b> cabinet.",
   ]),
@@ -315,6 +316,7 @@ EN = dict(
        ('INPUT', '-24 – +24 dB', 'Gain before the model: more drive to the right.'),
        ('BASS / MID / TREBLE', '±12 dB', 'EQ after the amp: 120 Hz shelf, 750 Hz bell, 2.8 kHz shelf.'),
        ('PRESENCE', '±12 dB', '5.5 kHz bell: bite and sparkle.'),
+       ('ANTI HISS', 'OFF, 20 – 4 kHz', 'Low-pass 24 dB/octave (Butterworth, no resonance) after the cabinet, against hiss. 3/4 of the travel goes from 10 to 4 kHz. Typing: 6000, 6k or 6.'),
        ('LEVEL', '-24 – +12 dB', 'Output level. Models are normalised (-24 dB average loudness).'),
        ('CAB', 'ON / OFF', 'Switches the cabinet on. Switched off automatically for a full rig.'),
        ('Cabinet', 'browser, &lt; &gt;', 'IR from REAPER/Data/RM IR/Cab, or a .wav dropped on the window.'),
