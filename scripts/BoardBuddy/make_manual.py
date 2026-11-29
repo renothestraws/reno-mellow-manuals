@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.0"
+VERSION = "1.1"
 NAME = "ReNo Mellow - Board Buddy"
 FOLDER = "BoardBuddy"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -143,7 +143,8 @@ T["fr"] = {
             ("Copy page / Clear page / Clear board", "Copier la page A vers B (ou l'inverse), vider une page ou le board."),
         ]),
         ("p", "Le board d'une piste est enregistré <b>dans la piste</b> : il suit le projet, les project templates et "
-              "les track templates. Le board global est rangé dans les réglages de REAPER."),
+              "les track templates. Le board global est rangé dans les réglages de REAPER. Un board sauvé peut aussi être appliqué par "
+              "<b>Strip Buddy</b> (colonne Board de son onglet Setup)."),
         ("h1", "5. Le board global"),
         ("p", "Le board global s'affiche quand aucune piste n'est touchée, ou quand tu cliques sur <b>GLOBAL</b> (il reste "
               "alors affiché jusqu'à un clic sur TRACK). Ses potards et switches peuvent piloter :"),
@@ -311,7 +312,8 @@ T["en"] = {
             ("Copy page / Clear page / Clear board", "Copy page A to B (or back), clear a page or the board."),
         ]),
         ("p", "A track's board is stored <b>in the track</b>: it follows the project, project templates and track "
-              "templates. The global board is stored in REAPER's settings."),
+              "templates. The global board is stored in REAPER's settings. A saved board can also be applied by <b>Strip Buddy</b> "
+              "(Board column of its Setup tab)."),
         ("h1", "5. The global board"),
         ("p", "The global board shows when no track is touched, or when you click <b>GLOBAL</b> (it then stays until you "
               "click TRACK). Its knobs and switches can drive:"),
