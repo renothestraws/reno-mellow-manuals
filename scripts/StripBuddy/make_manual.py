@@ -14,7 +14,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, Image, Flowable)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.31"
+VERSION = "1.32"
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 pdfmetrics.registerFont(TTFont("DV", os.path.join(FONT_DIR, "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("DVB", os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf")))
@@ -148,6 +148,7 @@ T["fr"] = dict(
         ("FX chain", "Fichier .RfxChain chargé dans les effets de la piste. Browse ouvre FXChains. Le petit bouton Add / Rep choisit, "
                      "strip par strip : Add = ajoutée après les effets déjà présents, Rep = les effets présents sont d'abord retirés."),
         ("Input FX chain", "Même chose pour les effets d'entrée de la piste (Input FX, avant l'enregistrement), avec le même choix Add / Rep."),
+        ("Board", "Board sauvé dans Board Buddy ; avec sa FX chain, il remplace les FX de la piste. Grisée sans Board Buddy."),
         ("Envelopes", "Enveloppes rendues visibles : Volume, Pan, Width, Mute, Trim volume."),
         ("Item name", "Renomme tous les items de la piste, numérotés par position s'il y en a plusieurs."),
         ("Normalize", "LUFS-I, RMS, Peak ou True peak, cible en dB, chaque item ou tous ensemble. "
@@ -189,9 +190,9 @@ T["fr"] = dict(
         ("Select", "Sélectionne les pistes du tag (prêtes pour un strip).", "Sélectionne toutes les pistes."),
     ],
     sd_more=["<b>Molette</b> au-dessus de la liste : tag suivant / précédent, appliqué aussitôt. Chaque tag est affiché "
-             "avec la couleur de sa première piste. <b>Clic droit</b> sur la barre : <b>Dock in REAPER docker</b> (range la barre dans un docker de REAPER, décocher pour la libérer), <b>Size</b> (taille de toute la barre, 10 à 36) et <b>Opacity</b> (opacité du fond, 20 à 100 %), aussi réglables dans l'onglet Display, réouverture au démarrage, Open / Close Strip Buddy, Close.",
+             "avec la couleur de sa première piste. <b>Clic droit</b> sur la barre : <b>Dock in REAPER docker</b> (décocher pour la libérer), <b>Size</b> (10 à 36) et <b>Opacity</b> (20 à 100 %), aussi dans l'onglet Display, réouverture au démarrage, Open / Close Strip Buddy, Close.",
              "Onglet <b>Display</b> de la fenêtre principale : <b>Display View</b> (TCP, MCP ou Both : où View cache les pistes), "
-             "<b>Display Scroll</b> (TCP, MCP ou Both : où Scroll fait défiler), et, sous « When REAPER starts », deux cases : « Open the Strip Buddy window » (désactivée par défaut) ouvre la fenêtre principale à chaque démarrage de REAPER, « Open the Display » rouvre le Display.",
+             "<b>Display Scroll</b> (TCP, MCP ou Both : où Scroll fait défiler), et, sous « When REAPER starts », « Open the Strip Buddy window » (désactivée par défaut) et « Open the Display » : ouverture au démarrage de REAPER.",
              "Zoom et Scroll précis utilisent js_ReaScriptAPI ; sans elle, le Zoom passe par SWS s'il est installé et le Scroll "
              "par l'action native « Vertical scroll selected tracks into view »."],
     callout_disp="Exemple : View et Scroll allumés, tag KIK choisi dans la liste.",
@@ -206,9 +207,8 @@ T["fr"] = dict(
     s7_head=["Élément", "Détail"],
     s8="9. Questions fréquentes",
     faq=[
-        ("J'utilisais Custom Strips.", "Dans ReaPack, désinstaller d'abord Custom Strips, puis installer Strip Buddy. "
-                                       "Au premier lancement, vos strips, dossiers, exports et réglages sont repris automatiquement. "
-                                       "Remplacer l'ancien bouton de barre d'outils par l'action « ReNo Mellow - Strip Buddy »."),
+        ("J'utilisais Custom Strips.", "Désinstaller Custom Strips dans ReaPack, puis installer Strip Buddy : strips, dossiers, "
+                                       "exports et réglages sont repris au premier lancement. Remplacer l'ancien bouton par l'action « ReNo Mellow - Strip Buddy »."),
         ("Le script dit qu'il manque ReaImGui.", "Installer ReaImGui avec ReaPack (Browse packages), puis redémarrer REAPER."),
         ("Rien ne se passe au clic.", "Aucune piste n'est sélectionnée : le message « Select one or more tracks first. » "
                                       "s'affiche en bas de la fenêtre."),
@@ -315,6 +315,7 @@ T["en"] = dict(
         ("FX chain", ".RfxChain file loaded in the track FX. Browse opens FXChains. The small Add / Rep button chooses, "
                      "strip by strip: Add = added after the existing FX, Rep = the existing FX are removed first."),
         ("Input FX chain", "The same for the track's input FX (before recording), with the same Add / Rep choice."),
+        ("Board", "A board saved in Board Buddy (16 knobs + 8 switches), put on each track. A board saved with its FX chain (marked [+ FX chain]) replaces the track's FX, including the strip's FX chain. Greyed out when Board Buddy is not installed (it must have run once)."),
         ("Envelopes", "Envelopes made visible: Volume, Pan, Width, Mute, Trim volume."),
         ("Item name", "Renames every item on the track, numbered by position when there are several."),
         ("Normalize", "LUFS-I, RMS, Peak or True peak, target in dB, each item or all together. "
