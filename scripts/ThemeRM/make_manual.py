@@ -16,7 +16,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from PIL import Image as PILImage
 
 LANG, OUT, RMO, RMT = sys.argv[1:5]
-VERSION = "1.2"
+VERSION = "1.3"
 FR = LANG == "fr"
 def L(fr, en): return fr if FR else en
 
@@ -247,6 +247,8 @@ S.append(table([[L("Élément", "Element"), L("Ce qui change", "What changes")],
                                              "Green → yellow → red gradient, switching around -18 dBFS (see chapter 4).")],
                 [L("Zones vides", "Empty slots"), L("Emplacements vides du TCP et du MCP en gris doux (43, 43, 43) au lieu de noir.",
                                                    "Empty TCP and MCP slots in soft grey (43, 43, 43) instead of black.")],
+                [L("Grille", "Grid"), L("Lignes de grille claires dans l'arrangement et l'éditeur MIDI, plus marquées aux mesures qu'aux temps et aux subdivisions.",
+                                        "Light grid lines in the arrange view and MIDI editor, stronger on bars than on beats and subdivisions.")],
                 [L("Textes", "Text"), L("Police Arial grasse, plus lisible sur fond sombre.", "Bold Arial font, easier to read on dark backgrounds.")]],
                [42 * mm, 128 * mm]))
 
