@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.2"
+VERSION = "1.3"
 NAME = "ReNo Mellow - Recording Buddy"
 FOLDER = "RecordingBuddy"
 BASE = "https://github.com/renothestraws/reno-mellow-manuals/raw/main/scripts/RecordingBuddy/"

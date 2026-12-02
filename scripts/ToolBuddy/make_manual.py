@@ -16,7 +16,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from PIL import Image as PILImage
 
 LANG, OUT, ICON = sys.argv[1], sys.argv[2], sys.argv[3]
-VERSION = "1.12"
+VERSION = "1.13"
 FR = LANG == "fr"
 def L(fr, en): return fr if FR else en
 
