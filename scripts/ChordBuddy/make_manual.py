@@ -17,7 +17,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.3"
+VERSION = "1.4"
 NAME = "ReNo Mellow - Chord Buddy"
 BASE = "https://github.com/renothestraws/reno-mellow-manuals/raw/main/scripts/ChordBuddy/"
 URL_FR = BASE + "ChordBuddy_manuel_FR.pdf"
@@ -180,7 +180,7 @@ T["fr"] = {
               "du degré de l'accord dans la tonalité active (comme sur la roue)."),
         ("h1", "9. Onglet Set up"),
         ("table2", [
-            ("Window", "Opacity (opacité du fond), Wheel size, Text size."),
+            ("Window", "Opacity (opacité du fond ; docké, elle mélange le fond avec la couleur du thème), Wheel size, Text size."),
             ("Insertion", "Velocity (100 par défaut), Replace existing notes (supprime les notes qui commencent dans "
                           "la zone de l'accord ; désactivé par défaut), Move edit cursor to the end of the chord."),
             ("Note names", "Spelling : Follow the key, Always sharps, Always flats. Octave naming : Like REAPER (lit le "
@@ -337,7 +337,7 @@ T["en"] = {
               "chord's degree in the active key (as on the wheel)."),
         ("h1", "9. Set up tab"),
         ("table2", [
-            ("Window", "Opacity (background), Wheel size, Text size."),
+            ("Window", "Opacity (background; when docked, it blends the background with the theme colour), Wheel size, Text size."),
             ("Insertion", "Velocity (100 by default), Replace existing notes (deletes notes starting inside the chord; "
                           "off by default), Move edit cursor to the end of the chord."),
             ("Note names", "Spelling: Follow the key, Always sharps, Always flats. Octave naming: Like REAPER (reads the "
