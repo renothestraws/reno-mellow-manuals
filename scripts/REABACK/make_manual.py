@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.8"
+VERSION = "1.9"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -246,6 +246,9 @@ T["fr"] = {
                           "région la plus large sous le curseur d'édition (même si leur fin dépasse) ; "
                           "sans région, la sélection temporelle sert de zone."),
             ("Windows set manager", "Fenêtre des window sets (screensets) de REAPER."),
+            ("Create subtitle track", "Les notes des items vides de la piste Lyrics deviennent des sous-titres "
+                          "incrustés dans la vidéo (voir plus bas)."),
+            ("Subtitle style", "Ouvre le Video processor des sous-titres pour régler leur apparence."),
         ]),
         ("h2", "Live preferences (bouton 10)"),
         ("p", "Ouvre une fenêtre qui applique en un clic les <b>préférences de REAPER pour la scène</b> : ouvrir le "
@@ -269,6 +272,21 @@ T["fr"] = {
                           "bouton ouvre la page des Préférences."),
         ]),
         ("p", "REAPER enregistre ses préférences dans reaper.ini à sa fermeture."),
+        ("h2", "Sous-titres vidéo (boutons 17 et 18)"),
+        ("p", "Les paroles saisies dans les notes des items vides de la piste <b>Lyrics</b> (bouton 9) peuvent "
+              "s'afficher en sous-titres sur la vidéo, aux mêmes moments que les items."),
+        ("ol", ["Cliquer sur <b>Create subtitle track</b> : la piste <b>Subtitles</b> est créée tout en haut du projet "
+                "(les pistes du haut passent au-dessus de la vidéo), avec un seul <b>Video processor</b> en effet de "
+                "piste qui contient tous les sous-titres (début, fin, lignes de texte).",
+                "Cliquer sur <b>Subtitle style</b> pour régler l'apparence, une fois pour tous les sous-titres : "
+                "curseurs de taille, position verticale et horizontale, luminosité et opacité du texte et du fond, "
+                "marge du fond et interligne. La police (<b>Impact</b> par défaut) et le gras ou l'italique se "
+                "changent dans les premières lignes du code (font=..., fontflags=...), puis Ctrl+S.",
+                "Après avoir modifié les paroles, recliquer sur <b>Create subtitle track</b> : seuls les sous-titres "
+                "sont réécrits, le style et les curseurs sont conservés."]),
+        ("p", "Une note sur plusieurs lignes donne plusieurs lignes de sous-titre, centrées. La piste Subtitles "
+              "contient un item MIDI vide sur toute la durée du projet : il garantit que la piste participe toujours "
+              "à la vidéo. Garder la piste Subtitles au-dessus de la piste vidéo."),
         ("h1", "14. Export to B.Beat"),
         ("p", "Section en bas de la fenêtre <b>Reaback Set up</b>. Elle prépare tout ce qu'il faut pour le <b>B.Beat</b> "
               "de M-Live (et son logiciel <b>B.Beat Manager</b>) : plus besoin d'exporter chaque piste à la main ni de "
@@ -329,6 +347,7 @@ T["fr"] = {
             ("La page smartphone / le prompteur n'affichent rien.", "Le script REABACK / Reaback-prompter n'est pas lancé dans REAPER."),
             ("Les retours à la ligne des notes s'affichent mal.", "Mettre à jour vers la version 1.3 (le prompteur y décode correctement le texte)."),
             ("Export to B.Beat : un stem est silencieux.", "La piste est mutée ou un solo est actif sur une autre piste : un stem rend la piste telle qu'on l'entend."),
+            ("Les sous-titres ne s'affichent pas.", "La piste Subtitles doit être au-dessus de la piste vidéo, et les items de la piste Lyrics doivent être des items vides avec des notes ; recliquer sur Create subtitle track après chaque modification des paroles."),
             ("Export to B.Beat : pas de vidéo.", "Aucune piste n'est réglée sur Video, ou (macOS) le preset Windows Media n'existe pas : capturer un format H.264 (Render dialog..., puis Capture from Render dialog)."),
         ]),
     ],
@@ -518,6 +537,9 @@ T["en"] = {
                           "the edit cursor (even if they end past it); without a region, the time "
                           "selection is used."),
             ("Windows set manager", "REAPER's window sets (screensets) window."),
+            ("Create subtitle track", "The notes of the empty items on the Lyrics track become subtitles burnt "
+                          "into the video (see below)."),
+            ("Subtitle style", "Opens the subtitle Video processor to set their look."),
         ]),
         ("h2", "Live preferences (button 10)"),
         ("p", "Opens a window that applies the <b>REAPER preferences for the stage</b> in one click: open the last "
@@ -540,6 +562,21 @@ T["en"] = {
                           "opens the Preferences page."),
         ]),
         ("p", "REAPER saves its preferences to reaper.ini when it closes."),
+        ("h2", "Video subtitles (buttons 17 and 18)"),
+        ("p", "The lyrics typed in the notes of the empty items on the <b>Lyrics</b> track (button 9) can be shown "
+              "as subtitles on the video, at the same moments as the items."),
+        ("ol", ["Click <b>Create subtitle track</b>: the <b>Subtitles</b> track is created at the very top of the "
+                "project (top tracks are drawn over the video), with a single <b>Video processor</b> as track FX "
+                "holding every subtitle (start, end, text lines).",
+                "Click <b>Subtitle style</b> to set the look, once for all subtitles: sliders for size, vertical and "
+                "horizontal position, text and background brightness and opacity, background margin and line "
+                "spacing. The font (<b>Impact</b> by default) and bold or italic are changed in the first lines of "
+                "the code (font=..., fontflags=...), then Ctrl+S.",
+                "After editing the lyrics, click <b>Create subtitle track</b> again: only the subtitles are "
+                "rewritten, the style and sliders are kept."]),
+        ("p", "A note on several lines gives several subtitle lines, centred. The Subtitles track holds an empty "
+              "MIDI item over the whole project: it makes sure the track always takes part in the video. Keep the "
+              "Subtitles track above the video track."),
         ("h1", "14. Export to B.Beat"),
         ("p", "Section at the bottom of the <b>Reaback Set up</b> window. It prepares everything for the M-Live "
               "<b>B.Beat</b> (and its <b>B.Beat Manager</b> software): no more exporting each track by hand or "
@@ -600,6 +637,7 @@ T["en"] = {
             ("The phone page / the prompter show nothing.", "The REABACK / Reaback-prompter script is not running in REAPER."),
             ("Line breaks of the notes look wrong.", "Update to version 1.3 (the prompter decodes the text correctly there)."),
             ("Export to B.Beat: a stem is silent.", "The track is muted or another track is soloed: a stem renders the track as you hear it."),
+            ("Subtitles do not show.", "The Subtitles track must be above the video track, and the Lyrics items must be empty items with notes; click Create subtitle track again after each lyrics change."),
             ("Export to B.Beat: no video.", "No track is set to Video, or (macOS) the Windows Media preset does not exist: capture an H.264 format (Render dialog..., then Capture from Render dialog)."),
         ]),
     ],
