@@ -254,9 +254,9 @@ def build(lang):
                 "l'action « Save map ».",
                 'The kit takes about 450 MB of memory per plug-in instance: one instance is enough for the whole kit. To save '
                 'a map, the RMsamaraDrums window must be open when you run the "Save map" action.')),
-          Spacer(1, 8 * mm), P('Renaud - ReNo Mellow', 'sub'),
-          P(T('Samples RMsamaraDrums © 2026 Renaud Labarbe / ReNo Mellow. Tous droits réservés.',
-              'Samples RMsamaraDrums © 2026 Renaud Labarbe / ReNo Mellow. All rights reserved.'), 'cap')]
+          Spacer(1, 8 * mm), P('ReNo Mellow', 'sub'),
+          P(T('Samples RMsamaraDrums © 2026 ReNo Mellow. Tous droits réservés.',
+              'Samples RMsamaraDrums © 2026 ReNo Mellow. All rights reserved.'), 'cap')]
     doc.build(s)
     print(out)
 

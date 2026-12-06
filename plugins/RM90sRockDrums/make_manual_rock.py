@@ -274,9 +274,9 @@ def build(lang):
                 'Without ReaPack, install the packages one by one: the plug-in, then the 3 Samples packages. The kit takes about '
                 '540 MB of memory per instance: one instance is enough for the whole kit. To save a map, the RM90sRockDrums '
                 'window must be open when you run the "Save map" action.')),
-          Spacer(1, 8 * mm), P('Renaud - ReNo Mellow', 'sub'),
-          P(T('Samples RM90sRockDrums © 2026 Renaud Labarbe / ReNo Mellow. Tous droits réservés.',
-              'Samples RM90sRockDrums © 2026 Renaud Labarbe / ReNo Mellow. All rights reserved.'), 'cap')]
+          Spacer(1, 8 * mm), P('ReNo Mellow', 'sub'),
+          P(T('Samples RM90sRockDrums © 2026 ReNo Mellow. Tous droits réservés.',
+              'Samples RM90sRockDrums © 2026 ReNo Mellow. All rights reserved.'), 'cap')]
     doc.build(s)
     print(out)
 
