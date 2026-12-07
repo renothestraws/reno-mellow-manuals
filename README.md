@@ -32,3 +32,4 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMsamaraDrums (batterie virtuelle) + Save map | 1.1 | [Manuel (PDF)](plugins/RMsamaraDrums/RMsamaraDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RMsamaraDrums/RMsamaraDrums_manual_EN.pdf) |
 | RM90sRockDrums (batterie virtuelle rock 90) + Save map | 1.0 | [Manuel (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manual_EN.pdf) |
 | RM68sDrums (batterie virtuelle vintage '68) + Save map | 1.1 | [Manuel (PDF)](plugins/RM68sDrums/RM68sDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM68sDrums/RM68sDrums_manual_EN.pdf) |
+| RMcustomdrums (batterie virtuelle sans samples) + RM custom kit Buddy + Save map | 1.0 | [Manuel (PDF)](plugins/RMcustomdrums/RMcustomdrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RMcustomdrums/RMcustomdrums_manual_EN.pdf) |
