@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.11"
+VERSION = "1.12"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -113,7 +113,7 @@ T["fr"] = {
         ("p", "Lancer l'action <b>REABACK</b> (icône de barre d'outils, allumée tant que la fenêtre est ouverte)."),
         ("draw", "window"),
         ("table_b", [
-            ("Previous / Next", "Chanson précédente / suivante (les chansons désactivées sont ignorées)."),
+            ("Previous / Next", "Chanson précédente / suivante (les chansons désactivées sont ignorées ; la liste défile jusqu'à la chanson si elle n'est pas visible)."),
             ("Play/Stop", "Lance la lecture ; en lecture, voir section 8."),
             ("Stop", "En lecture : arrêt. Sans lecture : le curseur revient au début de la sélection temporelle."),
             ("Metronome", "Active ou coupe le métronome de REAPER."),
@@ -409,7 +409,7 @@ T["en"] = {
         ("p", "Run the <b>REABACK</b> action (toolbar icon, lit while the window is open)."),
         ("draw", "window"),
         ("table_b", [
-            ("Previous / Next", "Previous / next song (disabled songs are skipped)."),
+            ("Previous / Next", "Previous / next song (disabled songs are skipped; the list scrolls to the song if it is out of view)."),
             ("Play/Stop", "Starts playback; during playback, see section 8."),
             ("Stop", "While playing: stop. When stopped: the cursor returns to the start of the time selection."),
             ("Metronome", "Turns REAPER's metronome on or off."),
