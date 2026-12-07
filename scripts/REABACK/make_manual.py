@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.9"
+VERSION = "1.10"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,6 +122,7 @@ T["fr"] = {
             ("Smooth seek", "Les changements de chanson attendent la fin de la mesure au lieu de couper net."),
             ("Live loop", "Boucle la partie en cours (section 9)."),
             ("Zoom all", "Affiche tout le projet dans l'arrangement."),
+            ("External Synchronization", "Fonction automatique de synchro externe (réglée avec Reaback Set up) : à l'arrêt ou en pause, la synchro externe est activée et attend le signal ; 5 s après le début de la lecture elle est coupée, et elle revient aussitôt à l'arrêt ou en pause. Rallumé = fonction active, éteint = synchro coupée."),
             ("Apply IDs / Reset order / Export .txt", "Renumérote les régions, annule l'ordre non appliqué, exporte la liste."),
         ]),
         ("p", "Les boutons Metronome, Count-in, Auto stop, Smooth seek et Live loop passent en vert clair quand ils "
@@ -417,6 +418,7 @@ T["en"] = {
             ("Smooth seek", "Song changes wait for the end of the measure instead of cutting."),
             ("Live loop", "Loops the current part (section 9)."),
             ("Zoom all", "Shows the whole project in the arrange view."),
+            ("External Synchronization", "Automatic external sync (set up with Reaback Set up): when stopped or paused, external sync is on and waits for the signal; 5 s after playback starts it is switched off, and it comes back at once on the next stop or pause. Lit = function active, off = sync switched off."),
             ("Apply IDs / Reset order / Export .txt", "Renumber the regions, cancel the pending order, export the list."),
         ]),
         ("p", "Metronome, Count-in, Auto stop, Smooth seek and Live loop turn light green when active."),
