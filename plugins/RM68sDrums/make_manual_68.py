@@ -1,4 +1,4 @@
-# Manuel RM68sDrums 1.0 (FR / EN) - ReNo Mellow
+# Manuel RM68sDrums 1.1 (FR / EN) - ReNo Mellow
 import sys, os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -49,17 +49,17 @@ def build(lang):
     N = 'RM68sDrums'
     out = os.path.join(HERE, f"{N}_{'manuel_FR' if F else 'manual_EN'}.pdf")
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-                          title=N + ' 1.0 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
+                          title=N + ' 1.1 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
     def deco(c, d):
         c.saveState(); c.setStrokeColor(ACC); c.setLineWidth(1.2); c.line(15 * mm, 287 * mm, 195 * mm, 287 * mm)
         c.setFont('Helvetica', 8); c.setFillColor(GREY)
-        c.drawString(15 * mm, 10 * mm, N + ' 1.0 - ReNo Mellow')
+        c.drawString(15 * mm, 10 * mm, N + ' 1.1 - ReNo Mellow')
         c.drawRightString(195 * mm, 10 * mm, f"Page {d.page}"); c.restoreState()
     doc.addPageTemplates([PageTemplate('p', [Frame(15 * mm, 16 * mm, 180 * mm, 265 * mm, id='f')], onPage=deco)])
     s = []
     s += [Spacer(1, 6 * mm), P(N, 'title'),
-          P(T('Batterie virtuelle JSFX pour REAPER - version 1.0 - ReNo Mellow',
-              'Virtual drum kit JSFX for REAPER - version 1.0 - ReNo Mellow'), 'sub'),
+          P(T('Batterie virtuelle JSFX pour REAPER - version 1.1 - ReNo Mellow',
+              'Virtual drum kit JSFX for REAPER - version 1.1 - ReNo Mellow'), 'sub'),
           shot('mixer', T('Page MIXER (thème vert par défaut).', 'MIXER page (green theme by default).')),
           P(T('Présentation', 'Overview'), 'h1'),
           P(T("RM68sDrums est une batterie virtuelle au son de la fin des années 60, construite sur les moteurs de "
@@ -78,11 +78,11 @@ def build(lang):
               "robins), avoids repeating the same sample and makes each piece behave like a real shell or cymbal: no more "
               "machine-gun effect.")),
           P(T("<b>Polarité</b> : à la construction du kit, la polarité de chaque micro a été comparée aux overheads, couche "
-              "par couche. Les oppositions nettes (Dry du kick, de la caisse claire et du side stick, room de la caisse "
-              "claire et du tom 1) sont corrigées automatiquement par le moteur.",
+              "par couche. Un micro n'est inversé que si l'inversion renforce la somme avec les autres micros : le moteur "
+              "inverse ainsi automatiquement le Dry du kick et la room du kick et des deux toms.",
               "<b>Polarity</b>: when the kit was built, the polarity of every mic was compared to the overheads, layer by "
-              "layer. Clear oppositions (kick, snare and side stick Dry, snare and tom 1 room) are corrected automatically by "
-              "the engine.")),
+              "layer. A mic is inverted only when this strengthens the sum with the other mics: the engine thus inverts the "
+              "kick Dry and the room of the kick and both toms automatically.")),
           P(T("Le mixeur interne n'a aucun effet : il dose, place et répartit les sons. Chaque tranche peut sortir sur "
               "sa propre sortie pour être traitée dans REAPER avec vos plug-ins. Des presets d'usine donnent des points de "
               "départ (Natural, Close, Claustrophobic, Legends, Stereo Experiment).",
