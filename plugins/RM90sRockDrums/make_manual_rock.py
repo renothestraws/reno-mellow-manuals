@@ -48,17 +48,17 @@ def build(lang):
     N = 'RM90sRockDrums'
     out = os.path.join(HERE, f"{N}_{'manuel_FR' if F else 'manual_EN'}.pdf")
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-                          title=N + ' 1.0 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
+                          title=N + ' 1.1 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
     def deco(c, d):
         c.saveState(); c.setStrokeColor(ACC); c.setLineWidth(1.2); c.line(15 * mm, 287 * mm, 195 * mm, 287 * mm)
         c.setFont('Helvetica', 8); c.setFillColor(GREY)
-        c.drawString(15 * mm, 10 * mm, N + ' 1.0 - ReNo Mellow')
+        c.drawString(15 * mm, 10 * mm, N + ' 1.1 - ReNo Mellow')
         c.drawRightString(195 * mm, 10 * mm, f"Page {d.page}"); c.restoreState()
     doc.addPageTemplates([PageTemplate('p', [Frame(15 * mm, 16 * mm, 180 * mm, 265 * mm, id='f')], onPage=deco)])
     s = []
     s += [Spacer(1, 6 * mm), P(N, 'title'),
-          P(T('Batterie virtuelle JSFX pour REAPER - version 1.0 - ReNo Mellow',
-              'Virtual drum kit JSFX for REAPER - version 1.0 - ReNo Mellow'), 'sub'),
+          P(T('Batterie virtuelle JSFX pour REAPER - version 1.1 - ReNo Mellow',
+              'Virtual drum kit JSFX for REAPER - version 1.1 - ReNo Mellow'), 'sub'),
           shot('mixer', T('Page MIXER (thème vert par défaut).', 'MIXER page (green theme by default).')),
           P(T('Présentation', 'Overview'), 'h1'),
           P(T("RM90sRockDrums est une batterie virtuelle au son rock des années 90, construite sur le moteur de RMsamaraDrums "
@@ -156,6 +156,7 @@ def build(lang):
                 "chamber, SPX90) have their own strips.")),
           PageBreak()]
     s += [P('KIT', 'h1'), shot('kit', T('Page KIT.', 'KIT page.')),
+          P(T("Un clic sur le nom d'une pièce la fait jouer (pré-écoute), avec les réglages actuels du mixeur.", 'Click a piece name to hear it (preview), with the current mixer settings.')),
           P(T("Envois d'ambiance (dB)", 'Ambience sends (dB)'), 'h2'),
           P(T("Pour chaque pièce, la quantité qui arrive sur les tranches OH, ROOM, CHAMBER et SPX90 (0 dB = tel "
               "qu'enregistré, -inf = rien). Une case grisée signifie que ce micro n'a pas capté la pièce : la Chamber et la "
@@ -176,8 +177,11 @@ def build(lang):
               "défilent une à une, frappez chaque pad dans l'ordre ;",
               '<b>LEARN</b> next to an articulation: click, then hit the pad; <b>LEARN ALL</b>: the articulations come one after '
               'another, hit each pad in turn;'),
-            T('clic sur le numéro de note : saisie au clavier du numéro (ex. <i>36</i>) ; Échap arrête le LEARN ;',
-              'click the note number: type the number (e.g. <i>36</i>); Esc stops LEARN;'),
+            T("<b>NOTE 1 / NOTE 2</b> : deux notes par articulation (deux pads, ou un pad et une touche du clavier). LEARN met la nouvelle note en NOTE 1 et fait passer l'ancienne en NOTE 2 ; une note ne joue qu'une articulation ;",
+              '<b>NOTE 1 / NOTE 2</b>: two notes per articulation (two pads, or a pad and a keyboard key). LEARN puts the new note in NOTE 1 and moves the previous one to NOTE 2; a note plays only one articulation;'),
+            T('clic sur une case de note : saisie au clavier du numéro (ex. <i>36</i>), « - » pour la vider ; Échap arrête le LEARN ;',
+              'click a note box: type the number (e.g. <i>36</i>), "-" to clear it; Esc stops LEARN;'),
+            T("clic sur le nom d'une articulation : elle est jouée (pré-écoute) ;", 'click an articulation name: it is played (preview);'),
             T("<b>GM + EXTRAS</b> : carte par défaut (General MIDI + articulations hors GM sur les notes 21 à 34) ; "
               "<b>GM ONLY</b> : General MIDI seul ; <b>CLEAR</b> : tout effacer ;",
               '<b>GM + EXTRAS</b>: default map (General MIDI + non-GM articulations on notes 21 to 34); <b>GM ONLY</b>: General '

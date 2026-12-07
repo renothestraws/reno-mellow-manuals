@@ -52,18 +52,18 @@ def build(lang):
     N = 'RMcustomdrums'
     out = os.path.join(HERE, f"{N}_{'manuel_FR' if F else 'manual_EN'}.pdf")
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-                          title=N + ' 1.0 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
+                          title=N + ' 1.1 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
     def deco(c, d):
         c.saveState(); c.setStrokeColor(ACC); c.setLineWidth(1.2); c.line(15 * mm, 287 * mm, 195 * mm, 287 * mm)
         c.setFont('Helvetica', 8); c.setFillColor(GREY)
-        c.drawString(15 * mm, 10 * mm, N + ' 1.0 + RM custom kit Buddy - ReNo Mellow')
+        c.drawString(15 * mm, 10 * mm, N + ' 1.1 + RM custom kit Buddy - ReNo Mellow')
         c.drawRightString(195 * mm, 10 * mm, f"Page {d.page}"); c.restoreState()
     doc.addPageTemplates([PageTemplate('p', [Frame(15 * mm, 16 * mm, 180 * mm, 265 * mm, id='f')], onPage=deco)])
     s = []
     # ---------------------------------------------------------------- présentation
     s += [Spacer(1, 6 * mm), P(N, 'title'),
-          P(T('Batterie virtuelle JSFX pour REAPER, sans samples : vos kits, construits avec RM custom kit Buddy - version 1.0 - ReNo Mellow',
-              'Sample-free virtual drum kit JSFX for REAPER: your own kits, built with RM custom kit Buddy - version 1.0 - ReNo Mellow'), 'sub'),
+          P(T('Batterie virtuelle JSFX pour REAPER, sans samples : vos kits, construits avec RM custom kit Buddy - version 1.1 - ReNo Mellow',
+              'Sample-free virtual drum kit JSFX for REAPER: your own kits, built with RM custom kit Buddy - version 1.1 - ReNo Mellow'), 'sub'),
           shot('cd_mixer', T('Page MIXER avec un kit construit par RM custom kit Buddy.', 'MIXER page with a kit built by RM custom kit Buddy.')),
           P(T('Présentation', 'Overview'), 'h1'),
           P(T("RMcustomdrums reprend le moteur de RM90sRockDrums (couches de vélocité, round robins, fin de l'effet "
@@ -260,6 +260,7 @@ def build(lang):
           PageBreak(),
           P('KIT', 'h2'),
           shot('cd_kit', T('Page KIT : choix du kit et réglages par pièce.', 'KIT page: kit choice and per-piece settings.')),
+          P(T("Un clic sur le nom d'une pièce la fait jouer (pré-écoute), avec les réglages actuels du mixeur.", 'Click a piece name to hear it (preview), with the current mixer settings.')),
           P(T("<b>&lt; &gt;</b> choisissent le kit, <b>RESCAN</b> relit la liste après une construction. Pour chaque pièce :",
               '<b>&lt; &gt;</b> pick the kit, <b>RESCAN</b> reads the list again after a build. For each piece:')),
           table([T('Réglage', 'Setting'), T('Rôle', 'Function')], [
@@ -274,8 +275,13 @@ def build(lang):
           PageBreak(),
           P('MAPPING', 'h2'),
           shot('cd_mapping', T('Page MAPPING.', 'MAPPING page.'))]
-    s += B([T('<b>LEARN</b> : cliquez puis frappez le pad ; <b>LEARN ALL</b> : toutes les articulations dans l\'ordre ; clic sur la note : saisie ;',
-              '<b>LEARN</b>: click, then hit the pad; <b>LEARN ALL</b>: every articulation in turn; click the note: type it;'),
+    s += B([T('<b>LEARN</b> : cliquez puis frappez le pad ; <b>LEARN ALL</b> : toutes les articulations dans l\'ordre ;',
+              '<b>LEARN</b>: click, then hit the pad; <b>LEARN ALL</b>: every articulation in turn;'),
+            T("<b>NOTE 1 / NOTE 2</b> : deux notes par articulation (deux pads, ou un pad et une touche du clavier). LEARN met la nouvelle note en NOTE 1 et fait passer l'ancienne en NOTE 2 ; une note ne joue qu'une articulation ;",
+              '<b>NOTE 1 / NOTE 2</b>: two notes per articulation (two pads, or a pad and a keyboard key). LEARN puts the new note in NOTE 1 and moves the previous one to NOTE 2; a note plays only one articulation;'),
+            T('clic sur une case de note : saisie au clavier du numéro (ex. <i>36</i>), « - » pour la vider ; Échap arrête le LEARN ;',
+              'click a note box: type the number (e.g. <i>36</i>), "-" to clear it; Esc stops LEARN;'),
+            T("clic sur le nom d'une articulation : elle est jouée (pré-écoute) ;", 'click an articulation name: it is played (preview);'),
             T('<b>KIT DEFAULT</b> : notes choisies dans RM custom kit Buddy ; <b>CLEAR</b> : tout effacer ;',
               '<b>KIT DEFAULT</b>: notes chosen in RM custom kit Buddy; <b>CLEAR</b>: clear everything;'),
             T('<b>VEL</b> : variante jouée au-dessus de la vélocité réglée en page ENGINE (116 par défaut) ;',

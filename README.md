@@ -29,7 +29,7 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RM1982Verb + IR Buddy | 1.5 | [Manuel (PDF)](plugins/RM1982Verb/RM1982Verb_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Verb/RM1982Verb_manual_EN.pdf) |
 | RMampsim (NAM A2) + Capture for NAM | 1.1 | [Manuel (PDF)](plugins/RMampsim/RMampsim_manuel_FR.pdf) | [Manual (PDF)](plugins/RMampsim/RMampsim_manual_EN.pdf) |
 | RMHardsim (NAM A2, matériel de studio) | 1.0 | [Manuel (PDF)](plugins/RMHardsim/RMHardsim_manuel_FR.pdf) | [Manual (PDF)](plugins/RMHardsim/RMHardsim_manual_EN.pdf) |
-| RMsamaraDrums (batterie virtuelle) + Save map | 1.1 | [Manuel (PDF)](plugins/RMsamaraDrums/RMsamaraDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RMsamaraDrums/RMsamaraDrums_manual_EN.pdf) |
-| RM90sRockDrums (batterie virtuelle rock 90) + Save map | 1.0 | [Manuel (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manual_EN.pdf) |
-| RM68sDrums (batterie virtuelle vintage '68) + Save map | 1.1 | [Manuel (PDF)](plugins/RM68sDrums/RM68sDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM68sDrums/RM68sDrums_manual_EN.pdf) |
-| RMcustomdrums (batterie virtuelle sans samples) + RM custom kit Buddy + Save map | 1.0 | [Manuel (PDF)](plugins/RMcustomdrums/RMcustomdrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RMcustomdrums/RMcustomdrums_manual_EN.pdf) |
+| RMsamaraDrums (batterie virtuelle) + Save map | 1.3 | [Manuel (PDF)](plugins/RMsamaraDrums/RMsamaraDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RMsamaraDrums/RMsamaraDrums_manual_EN.pdf) |
+| RM90sRockDrums (batterie virtuelle rock 90) + Save map | 1.1 | [Manuel (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manual_EN.pdf) |
+| RM68sDrums (batterie virtuelle vintage '68) + Save map | 1.2 | [Manuel (PDF)](plugins/RM68sDrums/RM68sDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM68sDrums/RM68sDrums_manual_EN.pdf) |
+| RMcustomdrums (batterie virtuelle sans samples) + RM custom kit Buddy + Save map | 1.1 | [Manuel (PDF)](plugins/RMcustomdrums/RMcustomdrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RMcustomdrums/RMcustomdrums_manual_EN.pdf) |

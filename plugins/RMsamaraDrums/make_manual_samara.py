@@ -51,14 +51,14 @@ def build(lang):
     def deco(c, d):
         c.saveState(); c.setStrokeColor(ACC); c.setLineWidth(1.2); c.line(15 * mm, 287 * mm, 195 * mm, 287 * mm)
         c.setFont('Helvetica', 8); c.setFillColor(GREY)
-        c.drawString(15 * mm, 10 * mm, 'RMsamaraDrums 1.1 - ReNo Mellow')
+        c.drawString(15 * mm, 10 * mm, 'RMsamaraDrums 1.3 - ReNo Mellow')
         c.drawRightString(195 * mm, 10 * mm, f"{T('Page', 'Page')} {d.page}"); c.restoreState()
     doc.addPageTemplates([PageTemplate('p', [Frame(15 * mm, 16 * mm, 180 * mm, 265 * mm, id='f')], onPage=deco)])
     s = []
     # --- couverture / intro
     s += [Spacer(1, 6 * mm), P('RMsamaraDrums', 'title'),
-          P(T('Batterie virtuelle JSFX pour REAPER - version 1.1 - ReNo Mellow',
-              'Virtual drum kit JSFX for REAPER - version 1.1 - ReNo Mellow'), 'sub'),
+          P(T('Batterie virtuelle JSFX pour REAPER - version 1.3 - ReNo Mellow',
+              'Virtual drum kit JSFX for REAPER - version 1.3 - ReNo Mellow'), 'sub'),
           shot('mixer', T('Page MIXER (thème vert par défaut).', 'MIXER page (green theme by default).')),
           P(T('Présentation', 'Overview'), 'h1'),
           P(T("RMsamaraDrums est une batterie virtuelle construite autour d'<b>un seul kit</b>, enregistré avec soin plutôt "
@@ -148,6 +148,7 @@ def build(lang):
           PageBreak()]
     # --- KIT
     s += [P('KIT', 'h1'), shot('kit', T('Page KIT.', 'KIT page.')),
+          P(T("Un clic sur le nom d'une pièce la fait jouer (pré-écoute), avec les réglages actuels du mixeur.", 'Click a piece name to hear it (preview), with the current mixer settings.')),
           P(T('Envois d\'ambiance (dB)', 'Ambience sends (dB)'), 'h2'),
           P(T("Pour chaque pièce, la quantité qui arrive sur les tranches OH, ROOM et CHAMBER (0 dB = tel qu'enregistré, "
               "-inf = rien). La colonne ROOM alimente la tranche Room Shell pour les fûts et la tranche Room Cymbals pour les "
@@ -169,8 +170,11 @@ def build(lang):
               'défilent une à une, frappez chaque pad dans l\'ordre ;',
               '<b>LEARN</b> next to an articulation: click, then hit the pad; <b>LEARN ALL</b>: the articulations come one after '
               'another, hit each pad in turn;'),
-            T('clic sur le numéro de note : saisie au clavier du numéro (ex. <i>36</i>) ; Échap arrête le LEARN ;',
-              'click the note number: type the number (e.g. <i>36</i>); Esc stops LEARN;'),
+            T("<b>NOTE 1 / NOTE 2</b> : deux notes par articulation (deux pads, ou un pad et une touche du clavier). LEARN met la nouvelle note en NOTE 1 et fait passer l'ancienne en NOTE 2 ; une note ne joue qu'une articulation ;",
+              '<b>NOTE 1 / NOTE 2</b>: two notes per articulation (two pads, or a pad and a keyboard key). LEARN puts the new note in NOTE 1 and moves the previous one to NOTE 2; a note plays only one articulation;'),
+            T('clic sur une case de note : saisie au clavier du numéro (ex. <i>36</i>), « - » pour la vider ; Échap arrête le LEARN ;',
+              'click a note box: type the number (e.g. <i>36</i>), "-" to clear it; Esc stops LEARN;'),
+            T("clic sur le nom d'une articulation : elle est jouée (pré-écoute) ;", 'click an articulation name: it is played (preview);'),
             T('<b>DEFAULT MAP</b> : carte d\'origine ; <b>GM MAP</b> : carte General MIDI ; <b>CLEAR</b> : tout effacer ;',
               '<b>DEFAULT MAP</b>: original map; <b>GM MAP</b>: General MIDI map; <b>CLEAR</b>: clear everything;'),
             T("<b>VEL</b> : les rimshots de la caisse claire et des toms ne sont pas sur une note, ils sont joués au-dessus "
