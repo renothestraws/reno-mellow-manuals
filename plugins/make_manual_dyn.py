@@ -491,6 +491,8 @@ def build(P, lang):
                 w = W if iw / ih > 3 else W * 0.88
                 s.append(Image(img, width=w, height=w * ih / iw)); s.append(Paragraph(L['cap'], st_cap))
             elif p == 'TABLE': s.append(tbl(L['hd'], L['rows'], [34*mm, 34*mm, W - 68*mm])); s.append(Spacer(1, 4))
+            elif p == 'TABLE3': s.append(tbl(L['hd3'], L['rows3'], [24*mm, 26*mm, W - 50*mm])); s.append(Spacer(1, 4))
+            elif p == 'TABLE4': s.append(tbl(L['hd4'], L['rows4'], [34*mm, 40*mm, W - 74*mm])); s.append(Spacer(1, 4))
             elif p == 'TABLE2':
                 s.append(tbl(('Geste', 'Effet') if fr else ('Action', 'Effect'), rows2, [52*mm, W - 52*mm])); s.append(Spacer(1, 4))
             elif p.startswith('BUL:'): s.append(Paragraph(p[4:], st_bul, bulletText='•'))
@@ -498,6 +500,9 @@ def build(P, lang):
                 q, a = p[3:].split('|', 1); s.append(Paragraph(q, st_q)); s.append(Paragraph(a, st_body))
             else: s.append(Paragraph(p, st_body))
     tm = TM[n][0 if fr else 1]
+    if not tm:
+        s.append(Paragraph('Plug-in gratuit, ReNo Mellow.' if fr else 'Free plug-in, ReNo Mellow.', st_tm)); doc.build(s)
+        return os.path.join(folder, fname)
     s.append(Paragraph(('%s ReNo Mellow n\'est pas affilié à cette société ; le nom est cité seulement pour décrire l\'appareil qui a inspiré '
                         'le plug-in, développé à partir de mesures et de documentation publique. Plug-in gratuit, ReNo Mellow.') % tm if fr else
                        ('%s ReNo Mellow is not affiliated with this company; the name is only used to describe the unit that inspired the '
