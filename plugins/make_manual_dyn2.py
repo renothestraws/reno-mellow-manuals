@@ -161,7 +161,7 @@ RM670['EN'] = dict(
 
 # ---------------------------------------------------------------- RM1176
 P1176 = "<b>Dr Pepper</b>, <b>CLA Vox</b>, <b>Samara Vox</b>, <b>Bones Howe</b>, <b>All Buttons In</b>, <b>Snare Punch</b>, <b>Kick Tight</b>"
-RM1176 = dict(name='RM1176', img='rm1176_face.png', version='1.6')
+RM1176 = dict(name='RM1176', img='rm1176_face.png', version='1.7')
 RM1176['FR'] = dict(
  sub="Compresseur / limiteur FET inspiré du 1176",
  cap="La façade de RM1176 (rendu par le code du plug-in, couleur verte, réglages par défaut).",

@@ -37,5 +37,5 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RM3A (leveler optique transistorisé, inspiré du LA-3A) | 1.5 | [Manuel (PDF)](plugins/RM3A/RM3A_manuel_FR.pdf) | [Manual (PDF)](plugins/RM3A/RM3A_manual_EN.pdf) |
 | RM160A (compresseur VCA RMS, inspiré du dbx 160A) | 1.5 | [Manuel (PDF)](plugins/RM160A/RM160A_manuel_FR.pdf) | [Manual (PDF)](plugins/RM160A/RM160A_manual_EN.pdf) |
 | RM670 (limiteur variable-mu à lampes, inspiré du Fairchild 670) | 1.6 | [Manuel (PDF)](plugins/RM670/RM670_manuel_FR.pdf) | [Manual (PDF)](plugins/RM670/RM670_manual_EN.pdf) |
-| RM1176 (compresseur FET, inspiré du 1176) | 1.6 | [Manuel (PDF)](plugins/RM1176/RM1176_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1176/RM1176_manual_EN.pdf) |
+| RM1176 (compresseur FET, inspiré du 1176) | 1.7 | [Manuel (PDF)](plugins/RM1176/RM1176_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1176/RM1176_manual_EN.pdf) |
 | RM1982clip (écrêteur) | 1.7 | [Manuel (PDF)](plugins/RM1982clip/RM1982clip_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982clip/RM1982clip_manual_EN.pdf) |
