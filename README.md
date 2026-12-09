@@ -39,3 +39,6 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RM670 (limiteur variable-mu à lampes, inspiré du Fairchild 670) | 1.6 | [Manuel (PDF)](plugins/RM670/RM670_manuel_FR.pdf) | [Manual (PDF)](plugins/RM670/RM670_manual_EN.pdf) |
 | RM1176 (compresseur FET, inspiré du 1176) | 1.7 | [Manuel (PDF)](plugins/RM1176/RM1176_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1176/RM1176_manual_EN.pdf) |
 | RM1982clip (écrêteur) | 1.7 | [Manuel (PDF)](plugins/RM1982clip/RM1982clip_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982clip/RM1982clip_manual_EN.pdf) |
+| RM1982comp (compresseur polyvalent) | 1.10 | [Manuel (PDF)](plugins/RM1982comp/RM1982comp_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982comp/RM1982comp_manual_EN.pdf) |
+| RM1982De-ess (de-esser) | 1.7 | [Manuel (PDF)](plugins/RM1982De-ess/RM1982De-ess_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982De-ess/RM1982De-ess_manual_EN.pdf) |
+| RM1982debleed (réducteur de repisse) | 1.8 | [Manuel (PDF)](plugins/RM1982debleed/RM1982debleed_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982debleed/RM1982debleed_manual_EN.pdf) |
