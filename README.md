@@ -33,3 +33,6 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RM90sRockDrums (batterie virtuelle rock 90) + Save map | 1.1 | [Manuel (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM90sRockDrums/RM90sRockDrums_manual_EN.pdf) |
 | RM68sDrums (batterie virtuelle vintage '68) + Save map | 1.2 | [Manuel (PDF)](plugins/RM68sDrums/RM68sDrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RM68sDrums/RM68sDrums_manual_EN.pdf) |
 | RMcustomdrums (batterie virtuelle sans samples) + RM custom kit Buddy + Save map | 1.1 | [Manuel (PDF)](plugins/RMcustomdrums/RMcustomdrums_manuel_FR.pdf) | [Manual (PDF)](plugins/RMcustomdrums/RMcustomdrums_manual_EN.pdf) |
+| RM2A (leveler optique, inspiré du LA-2A) | 1.5 | [Manuel (PDF)](plugins/RM2A/RM2A_manuel_FR.pdf) | [Manual (PDF)](plugins/RM2A/RM2A_manual_EN.pdf) |
+| RM3A (leveler optique transistorisé, inspiré du LA-3A) | 1.5 | [Manuel (PDF)](plugins/RM3A/RM3A_manuel_FR.pdf) | [Manual (PDF)](plugins/RM3A/RM3A_manual_EN.pdf) |
+| RM160A (compresseur VCA RMS, inspiré du dbx 160A) | 1.5 | [Manuel (PDF)](plugins/RM160A/RM160A_manuel_FR.pdf) | [Manual (PDF)](plugins/RM160A/RM160A_manual_EN.pdf) |
