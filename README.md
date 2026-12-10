@@ -54,3 +54,18 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMsidekicker (effet side-chain) | 1.4 | [Manuel (PDF)](plugins/RMsidekicker/RMsidekicker_manuel_FR.pdf) | [Manual (PDF)](plugins/RMsidekicker/RMsidekicker_manual_EN.pdf) |
 | RMstabilizer (rider de sonie) | 1.0 | [Manuel (PDF)](plugins/RMstabilizer/RMstabilizer_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstabilizer/RMstabilizer_manual_EN.pdf) |
 | RMtrancegate (porte rythmique) | 1.3 | [Manuel (PDF)](plugins/RMtrancegate/RMtrancegate_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtrancegate/RMtrancegate_manual_EN.pdf) |
+| RMdeResLive (EQ de résonances appris, live) | 1.0 | [Manuel (PDF)](plugins/RMdeResLive/RMdeResLive_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeResLive/RMdeResLive_manual_EN.pdf) |
+| RMtonalGE9 (EQ graphique accordé) | 1.0 | [Manuel (PDF)](plugins/RMtonalGE9/RMtonalGE9_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtonalGE9/RMtonalGE9_manual_EN.pdf) |
+| RM1982Bass (renfort de basses harmonique) | 2.2 | [Manuel (PDF)](plugins/RM1982Bass/RM1982Bass_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Bass/RM1982Bass_manual_EN.pdf) |
+| RM1982Inflat (inflator) | 1.4 | [Manuel (PDF)](plugins/RM1982Inflat/RM1982Inflat_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Inflat/RM1982Inflat_manual_EN.pdf) |
+| RM1982Pre (étage de préampli coloré) | 1.8 | [Manuel (PDF)](plugins/RM1982Pre/RM1982Pre_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Pre/RM1982Pre_manual_EN.pdf) |
+| RM1982REC (supports d'enregistrement) | 1.6 | [Manuel (PDF)](plugins/RM1982REC/RM1982REC_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982REC/RM1982REC_manual_EN.pdf) |
+| RM1982Sat (saturation analogique) | 1.5 | [Manuel (PDF)](plugins/RM1982Sat/RM1982Sat_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Sat/RM1982Sat_manual_EN.pdf) |
+| RM1982Sum (couleur de sommation) | 1.6 | [Manuel (PDF)](plugins/RM1982Sum/RM1982Sum_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Sum/RM1982Sum_manual_EN.pdf) |
+| RM1982maximizer (sonic maximizer) | 1.5 | [Manuel (PDF)](plugins/RM1982maximizer/RM1982maximizer_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982maximizer/RM1982maximizer_manual_EN.pdf) |
+| RM808screamer (overdrive) | 1.2 | [Manuel (PDF)](plugins/RM808screamer/RM808screamer_manuel_FR.pdf) | [Manual (PDF)](plugins/RM808screamer/RM808screamer_manual_EN.pdf) |
+| RMdeathzone (distorsion haut gain) | 1.2 | [Manuel (PDF)](plugins/RMdeathzone/RMdeathzone_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeathzone/RMdeathzone_manual_EN.pdf) |
+| RMdrumsat (saturateur de batterie) | 1.3 | [Manuel (PDF)](plugins/RMdrumsat/RMdrumsat_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdrumsat/RMdrumsat_manual_EN.pdf) |
+| RMmuffin (fuzz) | 1.2 | [Manuel (PDF)](plugins/RMmuffin/RMmuffin_manuel_FR.pdf) | [Manual (PDF)](plugins/RMmuffin/RMmuffin_manual_EN.pdf) |
+| RMnyc21 (préampli / DI basse) | 1.4 | [Manuel (PDF)](plugins/RMnyc21/RMnyc21_manuel_FR.pdf) | [Manual (PDF)](plugins/RMnyc21/RMnyc21_manual_EN.pdf) |
+| RMrodent (distorsion à ampli op) | 1.2 | [Manuel (PDF)](plugins/RMrodent/RMrodent_manuel_FR.pdf) | [Manual (PDF)](plugins/RMrodent/RMrodent_manual_EN.pdf) |
