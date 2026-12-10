@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.13"
+VERSION = "1.14"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -176,6 +176,11 @@ T["fr"] = {
             ("Stop", "En lecture : arrêt (action 40328). Sans lecture : retour au début de la sélection temporelle."),
             ("Previous / Next", "Chanson précédente / suivante, avec Smooth seek si activé."),
         ]),
+        ("p", "<b>Sélection automatique de la chanson :</b> dès que la lecture démarre, la région mère sous la tête "
+              "de lecture est mise en sélection temporelle (depuis l'arrêt : la chanson au curseur d'édition, juste "
+              "aussi avec le Count-in ; après une pause : la chanson à l'endroit de la pause). Fenêtre REABACK ouverte, "
+              "cela marche quelle que soit la façon de lancer la lecture (bouton, barre d'espace, téléphone) ; l'action "
+              "REABACK_PlayStop le fait toujours. Rien ne change si la boucle est active (Live loop)."),
         ("p", "<b>Scénario type :</b> activer Auto stop et Smooth seek (et Count-in si le batteur démarre sur le clic) ; "
               "cliquer sur la chanson, Play/Stop ; à la fin, Auto stop arrête ; Next puis Play/Stop pour la suivante. "
               "Si le chanteur veut prolonger un refrain, laisser la boucle active, puis Play/Stop quand il est prêt."),
@@ -470,6 +475,11 @@ T["en"] = {
             ("Stop", "Playing: stop (action 40328). Stopped: back to the start of the time selection."),
             ("Previous / Next", "Previous / next song, with Smooth seek if enabled."),
         ]),
+        ("p", "<b>Automatic song selection:</b> as soon as playback starts, the parent region under the play "
+              "position is time-selected (from stop: the song at the edit cursor, also correct with Count-in; after a "
+              "pause: the song where playback was paused). With the REABACK window open this works however playback "
+              "is started (button, space bar, phone); the REABACK_PlayStop action always does it. Nothing changes when "
+              "repeat is on (Live loop)."),
         ("p", "<b>Typical scenario:</b> enable Auto stop and Smooth seek (and Count-in if the drummer starts on the "
               "click); click the song, Play/Stop; at the end Auto stop stops; Next then Play/Stop for the following "
               "song. If the singer wants to extend a chorus, leave repeat on, then Play/Stop when ready."),
