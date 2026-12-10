@@ -489,9 +489,11 @@ def build(P, lang):
         for p in paras:
             if p == 'IMAGE':
                 w = W if iw / ih > 3 else W * 0.88
+                w = min(w, 115*mm * iw / ih)
                 s.append(Image(img, width=w, height=w * ih / iw)); s.append(Paragraph(L['cap'], st_cap))
             elif p == 'TABLE': s.append(tbl(L['hd'], L['rows'], [34*mm, 34*mm, W - 68*mm])); s.append(Spacer(1, 4))
             elif p == 'TABLE3': s.append(tbl(L['hd3'], L['rows3'], [24*mm, 26*mm, W - 50*mm])); s.append(Spacer(1, 4))
+            elif p == 'TABLE5': s.append(tbl(L['hd5'], L['rows5'], [30*mm, W - 30*mm])); s.append(Spacer(1, 4))
             elif p == 'TABLE4': s.append(tbl(L['hd4'], L['rows4'], [34*mm, 40*mm, W - 74*mm])); s.append(Spacer(1, 4))
             elif p == 'TABLE2':
                 s.append(tbl(('Geste', 'Effet') if fr else ('Action', 'Effect'), rows2, [52*mm, W - 52*mm])); s.append(Spacer(1, 4))

@@ -42,3 +42,15 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RM1982comp (compresseur polyvalent) | 1.10 | [Manuel (PDF)](plugins/RM1982comp/RM1982comp_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982comp/RM1982comp_manual_EN.pdf) |
 | RM1982De-ess (de-esser) | 1.7 | [Manuel (PDF)](plugins/RM1982De-ess/RM1982De-ess_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982De-ess/RM1982De-ess_manual_EN.pdf) |
 | RM1982debleed (réducteur de repisse) | 1.8 | [Manuel (PDF)](plugins/RM1982debleed/RM1982debleed_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982debleed/RM1982debleed_manual_EN.pdf) |
+| RM1982Gate (porte / expandeur) | 1.10 | [Manuel (PDF)](plugins/RM1982Gate/RM1982Gate_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Gate/RM1982Gate_manual_EN.pdf) |
+| RM1982Transient (modeleur de transitoires) | 1.9 | [Manuel (PDF)](plugins/RM1982Transient/RM1982Transient_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Transient/RM1982Transient_manual_EN.pdf) |
+| RM1982dynawindow (compresseur / expandeur à fenêtre) | 1.6 | [Manuel (PDF)](plugins/RM1982dynawindow/RM1982dynawindow_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982dynawindow/RM1982dynawindow_manual_EN.pdf) |
+| RM33609 (limiteur / compresseur à pont de diodes, inspiré du Neve 33609) | 1.6 | [Manuel (PDF)](plugins/RM33609/RM33609_manuel_FR.pdf) | [Manual (PDF)](plugins/RM33609/RM33609_manual_EN.pdf) |
+| RM9000JDYN (dynamiques de tranche, inspirées de la SSL 9000J) | 1.6 | [Manuel (PDF)](plugins/RM9000JDYN/RM9000JDYN_manuel_FR.pdf) | [Manual (PDF)](plugins/RM9000JDYN/RM9000JDYN_manual_EN.pdf) |
+| RMEL8 (compresseur, inspiré du Distressor) | 1.6 | [Manuel (PDF)](plugins/RMEL8/RMEL8_manuel_FR.pdf) | [Manual (PDF)](plugins/RMEL8/RMEL8_manual_EN.pdf) |
+| RMGbuss (compresseur de bus VCA) | 1.7 | [Manuel (PDF)](plugins/RMGbuss/RMGbuss_manuel_FR.pdf) | [Manual (PDF)](plugins/RMGbuss/RMGbuss_manual_EN.pdf) |
+| RMMultidyn (dynamique multibande) | 1.4 | [Manuel (PDF)](plugins/RMMultidyn/RMMultidyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMMultidyn/RMMultidyn_manual_EN.pdf) |
+| RMdeRes (suppresseur de résonances) | 1.2 | [Manuel (PDF)](plugins/RMdeRes/RMdeRes_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeRes/RMdeRes_manual_EN.pdf) |
+| RMsidekicker (effet side-chain) | 1.4 | [Manuel (PDF)](plugins/RMsidekicker/RMsidekicker_manuel_FR.pdf) | [Manual (PDF)](plugins/RMsidekicker/RMsidekicker_manual_EN.pdf) |
+| RMstabilizer (rider de sonie) | 1.0 | [Manuel (PDF)](plugins/RMstabilizer/RMstabilizer_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstabilizer/RMstabilizer_manual_EN.pdf) |
+| RMtrancegate (porte rythmique) | 1.3 | [Manuel (PDF)](plugins/RMtrancegate/RMtrancegate_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtrancegate/RMtrancegate_manual_EN.pdf) |
