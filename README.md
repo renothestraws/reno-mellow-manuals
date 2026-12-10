@@ -69,3 +69,17 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMmuffin (fuzz) | 1.2 | [Manuel (PDF)](plugins/RMmuffin/RMmuffin_manuel_FR.pdf) | [Manual (PDF)](plugins/RMmuffin/RMmuffin_manual_EN.pdf) |
 | RMnyc21 (préampli / DI basse) | 1.4 | [Manuel (PDF)](plugins/RMnyc21/RMnyc21_manuel_FR.pdf) | [Manual (PDF)](plugins/RMnyc21/RMnyc21_manual_EN.pdf) |
 | RMrodent (distorsion à ampli op) | 1.2 | [Manuel (PDF)](plugins/RMrodent/RMrodent_manuel_FR.pdf) | [Manual (PDF)](plugins/RMrodent/RMrodent_manual_EN.pdf) |
+| RM1982chorus (chorus) | 1.4 | [Manuel (PDF)](plugins/RM1982chorus/RM1982chorus_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982chorus/RM1982chorus_manual_EN.pdf) |
+| RM1982flanger (flanger) | 1.4 | [Manuel (PDF)](plugins/RM1982flanger/RM1982flanger_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982flanger/RM1982flanger_manual_EN.pdf) |
+| RM1982phaser (phaser) | 1.4 | [Manuel (PDF)](plugins/RM1982phaser/RM1982phaser_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982phaser/RM1982phaser_manual_EN.pdf) |
+| RMfreqshifter (décaleur de fréquence) | 1.3 | [Manuel (PDF)](plugins/RMfreqshifter/RMfreqshifter_manuel_FR.pdf) | [Manual (PDF)](plugins/RMfreqshifter/RMfreqshifter_manual_EN.pdf) |
+| RM1982Delay (delay multi-modèle, 6 taps) | 1.3 | [Manuel (PDF)](plugins/RM1982Delay/RM1982Delay_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Delay/RM1982Delay_manual_EN.pdf) |
+| RM90X (multi-effet, inspiré de la SPX90II) | 1.7 | [Manuel (PDF)](plugins/RM90X/RM90X_manuel_FR.pdf) | [Manual (PDF)](plugins/RM90X/RM90X_manual_EN.pdf) |
+| RM1982Gain (étage de gain et vumètres) | 1.10 | [Manuel (PDF)](plugins/RM1982Gain/RM1982Gain_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Gain/RM1982Gain_manual_EN.pdf) |
+| RM1982Meter (mètre crête / RMS / DR) | 1.8 | [Manuel (PDF)](plugins/RM1982Meter/RM1982Meter_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Meter/RM1982Meter_manual_EN.pdf) |
+| RM1982Trig (trigger audio vers MIDI) | 1.8 | [Manuel (PDF)](plugins/RM1982Trig/RM1982Trig_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Trig/RM1982Trig_manual_EN.pdf) |
+| RM1982gen (générateur déclenché) | 1.7 | [Manuel (PDF)](plugins/RM1982gen/RM1982gen_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982gen/RM1982gen_manual_EN.pdf) |
+| RM1982width (largeur stéréo) | 1.4 | [Manuel (PDF)](plugins/RM1982width/RM1982width_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982width/RM1982width_manual_EN.pdf) |
+| RMautomix (gestionnaire de mix) | 1.0 | [Manuel (PDF)](plugins/RMautomix/RMautomix_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautomix/RMautomix_manual_EN.pdf) |
+| RMstereoencode (encodeur / décodeur M/S) | 1.4 | [Manuel (PDF)](plugins/RMstereoencode/RMstereoencode_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstereoencode/RMstereoencode_manual_EN.pdf) |
+| RMtimeadjust (recalage temporel) | 1.2 | [Manuel (PDF)](plugins/RMtimeadjust/RMtimeadjust_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtimeadjust/RMtimeadjust_manual_EN.pdf) |
