@@ -17,7 +17,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, CondPageBreak)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.4"
+VERSION = "1.5"
 NAME = "ReNo Mellow - Drum Buddy"
 BASE = "https://github.com/renothestraws/reno-mellow-manuals/raw/main/scripts/DrumBuddy/"
 URL_FR = BASE + "DrumBuddy_manuel_FR.pdf"
@@ -75,7 +75,7 @@ T["fr"] = {
         ("h1", "1. Principe"),
         ("p", "Drum Buddy écrit des <b>fills de batterie</b> dans l'éditeur MIDI. Tout part d'un <b>batteur</b> : "
               "chaque projet a le sien, avec sa drum map (les notes de son instrument), sa façon de jouer "
-              "(vélocités, flas, drags, humanize, Rush / Laid back) et ses <b>16 chops</b> préférés, rangés sur des pads."),
+              "(vélocités, flas, drags, humanize, Rush / Laid back) et ses <b>24 chops</b> préférés, rangés sur des pads."),
         ("p", "Un chop ne contient que des <b>groupes de coups</b> et leur <b>sticking</b> (main droite, main gauche, "
               "kick, fla, drag, accents et ghost notes) avec l'élément de batterie de chaque coup. Il ne contient pas "
               "de rythme : à l'insertion, <b>un coup dure un pas de la grille</b> de l'éditeur MIDI. Le même chop "
@@ -104,7 +104,7 @@ T["fr"] = {
         ("ol", ["Ouvrir un item MIDI de batterie dans l'éditeur MIDI et placer le curseur d'édition où le fill commence.",
                 "Régler la grille de l'éditeur MIDI, par exemple <b>1/16</b>.",
                 "Lancer l'action <b>ReNo Mellow - Drum Buddy</b> (relancer l'action = fermer la fenêtre). Trois "
-                "batteurs sont fournis, avec une drum map General MIDI et 16 chops chacun : <b>Charlie</b> (rock-pop), "
+                "batteurs sont fournis, avec une drum map General MIDI et 16 chops chacun (les pads 17 à 24 sont libres pour les vôtres) : <b>Charlie</b> (rock-pop), "
                 "<b>Mike</b> (metal) et <b>Buddie</b> (jazz et gospel). Un nouveau projet commence avec Charlie.",
                 "Onglet <b>Kit</b> : vérifier que les notes correspondent à l'instrument (bouton <b>Detect from note "
                 "names</b> ou <b>Learn</b>, voir section 7).",
@@ -128,13 +128,13 @@ T["fr"] = {
             ("Liste du batteur", "Choisir le batteur de ce projet."),
             ("New", "Nouveau batteur : drum map General MIDI, réglages par défaut, pads vides."),
             ("Duplicate", "Copie du batteur actuel (drum map, réglages et chops) sous un autre nom."),
-            ("Delete", "Supprime le batteur et ses 16 chops, après confirmation."),
-            ("Export", "Enregistre le batteur dans un fichier (nom, drum map, profil, 16 chops), pour le sauvegarder "
+            ("Delete", "Supprime le batteur et ses 24 chops, après confirmation."),
+            ("Export", "Enregistre le batteur dans un fichier (nom, drum map, profil, 24 chops), pour le sauvegarder "
                        "ou le partager. Sans l'extension js_ReaScriptAPI, le fichier va dans Data/ReNo_DrumBuddy/exports."),
             ("Import", "Charge un batteur depuis un fichier et l'utilise dans ce projet (un numéro est ajouté si le "
                        "nom existe déjà)."),
         ]),
-        ("h1", "5. Onglet Drummer : les 16 pads"),
+        ("h1", "5. Onglet Drummer : les 24 pads"),
         ("table_g", [
             ("Clic sur un pad", "Insère le chop au curseur d'édition, sur le canal actif de l'éditeur MIDI, puis place "
                                 "le curseur à la fin. L'item est allongé si besoin. Une seule annulation."),
@@ -189,7 +189,7 @@ T["fr"] = {
             ("Repeat", "Joue tout le fill deux fois."),
             ("Reset", "Revient au preset tel qu'il est écrit."),
             ("Insert at edit cursor", "Insère le fill de l'Editor au curseur."),
-            ("Save to a pad...", "Nom du chop, puis choix d'un des 16 pads (un pad occupé est remplacé)."),
+            ("Save to a pad...", "Nom du chop, puis choix d'un des 24 pads (un pad occupé est remplacé)."),
         ]),
         ("h1", "7. Onglet Kit : la drum map"),
         ("p", "La drum map appartient au batteur : 29 éléments (caisse claire et ses articulations, 6 toms, charley "
@@ -225,7 +225,7 @@ T["fr"] = {
         ("table_g", [
             ("Clic sur le chop", "Insère le chop au curseur d'édition."),
             ("Molette ou flèches", "Chop précédent ou suivant (pads remplis seulement)."),
-            ("Clic droit sur le chop", "Les 16 pads : un clic insère."),
+            ("Clic droit sur le chop", "Les 24 pads : un clic insère."),
             ("Again / Vary / Random", "Comme dans l'onglet Drummer. Clic droit sur Random : longueur."),
             ("Open", "Ouvre ou ferme Drum Buddy."),
             ("Clic droit sur Open", "Taille du texte (10 à 28), opacité du fond (15 à 100 %), Open with REAPER "
@@ -276,7 +276,7 @@ T["en"] = {
         ("h1", "1. What it does"),
         ("p", "Drum Buddy writes <b>drum fills</b> in the MIDI editor. Everything starts from a <b>drummer</b>: each "
               "project has its own, with his drum map (the notes of his instrument), his way of playing (velocities, "
-              "flams, drags, humanize, Rush / Laid back) and his <b>16 favorite chops</b>, stored on pads."),
+              "flams, drags, humanize, Rush / Laid back) and his <b>24 favorite chops</b>, stored on pads."),
         ("p", "A chop holds only <b>groups of strokes</b> and their <b>sticking</b> (right hand, left hand, kick, "
               "flam, drag, accents and ghost notes) with the drum piece of each stroke. It holds no rhythm: when it is "
               "inserted, <b>one stroke lasts one grid step</b> of the MIDI editor. The same chop plays 16th notes with a "
@@ -303,7 +303,7 @@ T["en"] = {
         ("ol", ["Open a drum MIDI item in the MIDI editor and put the edit cursor where the fill starts.",
                 "Set the MIDI editor grid, for example <b>1/16</b>.",
                 "Run the action <b>ReNo Mellow - Drum Buddy</b> (run it again = close the window). Three drummers "
-                "come with it, each with a General MIDI drum map and 16 chops: <b>Charlie</b> (rock-pop), <b>Mike</b> "
+                "come with it, each with a General MIDI drum map and 16 chops (pads 17 to 24 are free for your own): <b>Charlie</b> (rock-pop), <b>Mike</b> "
                 "(metal) and <b>Buddie</b> (jazz and gospel). A new project starts with Charlie.",
                 "<b>Kit</b> tab: check that the notes match the instrument (<b>Detect from note names</b> or "
                 "<b>Learn</b>, see section 7).",
@@ -326,13 +326,13 @@ T["en"] = {
             ("Drummer list", "Choose the drummer of this project."),
             ("New", "New drummer: General MIDI drum map, default settings, empty pads."),
             ("Duplicate", "Copy of the current drummer (drum map, settings and chops) under another name."),
-            ("Delete", "Deletes the drummer and his 16 chops, after confirmation."),
-            ("Export", "Saves the drummer in a file (name, drum map, profile, 16 chops), to back it up or share it. "
+            ("Delete", "Deletes the drummer and his 24 chops, after confirmation."),
+            ("Export", "Saves the drummer in a file (name, drum map, profile, 24 chops), to back it up or share it. "
                        "Without the js_ReaScriptAPI extension, the file goes to Data/ReNo_DrumBuddy/exports."),
             ("Import", "Loads a drummer from a file and uses it in this project (a number is added if the name is "
                        "already taken)."),
         ]),
-        ("h1", "5. Drummer tab: the 16 pads"),
+        ("h1", "5. Drummer tab: the 24 pads"),
         ("table_g", [
             ("Click on a pad", "Inserts the chop at the edit cursor, on the active channel of the MIDI editor, then "
                                "moves the cursor to the end. The item is extended if needed. One undo step."),
@@ -387,7 +387,7 @@ T["en"] = {
             ("Repeat", "Plays the whole fill twice."),
             ("Reset", "Back to the preset as written."),
             ("Insert at edit cursor", "Inserts the fill of the Editor at the cursor."),
-            ("Save to a pad...", "Name of the chop, then one of the 16 pads (a used pad is replaced)."),
+            ("Save to a pad...", "Name of the chop, then one of the 24 pads (a used pad is replaced)."),
         ]),
         ("h1", "7. Kit tab: the drum map"),
         ("p", "The drum map belongs to the drummer: 29 pieces (snare and its articulations, 6 toms, closed, half-open, "
@@ -423,7 +423,7 @@ T["en"] = {
         ("table_g", [
             ("Click on the chop", "Inserts the chop at the edit cursor."),
             ("Wheel or arrows", "Previous or next chop (filled pads only)."),
-            ("Right-click on the chop", "The 16 pads: a click inserts."),
+            ("Right-click on the chop", "The 24 pads: a click inserts."),
             ("Again / Vary / Random", "As in the Drummer tab. Right-click on Random: length."),
             ("Open", "Opens or closes Drum Buddy."),
             ("Right-click on Open", "Text size (10 to 28), background opacity (15 to 100 %), Open with REAPER "
@@ -486,17 +486,17 @@ def buttons(d, x, y, labels, on=(), h=5 * mm, fs=6.5):
 
 
 def d_pads(height=None):
-    W, H = 174 * mm, 74 * mm
+    W, H = 174 * mm, 99 * mm
     d = Drawing(W, H)
     d.add(Rect(0, 0, W, H, rx=6, ry=6, fillColor=colors.HexColor("#1F2124"), strokeColor=None))
     d.add(String(8, H - 6 * mm, "Charlie", fontName="DVB", fontSize=9, fillColor=colors.white))
     buttons(d, 40 * mm, H - 8 * mm, ["New", "Duplicate", "Delete", "Export", "Import"])
     pw, ph, gap = 38 * mm, 10 * mm, 2.5 * mm
     x0, y0 = (W - (4 * pw + 3 * gap)) / 2, H - 14 * mm - ph
-    for i in range(16):
+    for i in range(24):
         r, c = divmod(i, 4)
         x, y = x0 + c * (pw + gap), y0 - r * (ph + gap)
-        name = DEMO[i]
+        name = DEMO[i] if i < len(DEMO) else None
         d.add(Rect(x, y, pw, ph, rx=3, ry=3, fillColor=PAD if name else PAD_E, strokeColor=None))
         d.add(String(x + pw / 2, y + ph - 3.8 * mm, str(i + 1), fontName="DV", fontSize=7, fillColor=MUT, textAnchor="middle"))
         d.add(String(x + pw / 2, y + 1.8 * mm, name or "+", fontName="DVB", fontSize=7, fillColor=TXT, textAnchor="middle"))
