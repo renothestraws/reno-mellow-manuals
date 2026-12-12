@@ -18,7 +18,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
 HERE = os.path.dirname(os.path.abspath(__file__))
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.6"
+VERSION = "1.7"
 NAME = "ReNo Mellow - Drum Buddy"
 BASE = "https://github.com/renothestraws/reno-mellow-manuals/raw/main/scripts/DrumBuddy/"
 URL_FR = BASE + "DrumBuddy_manuel_FR.pdf"
@@ -209,7 +209,8 @@ T["fr"] = {
         ("table2", [
             ("Name", "Nom du batteur."),
             ("Velocity", "Vélocités Accent, Normal et Ghost (le fla joue une note Accent puis une note Normal ; "
-                         "les notes de grâce des drags utilisent Ghost)."),
+                         "les notes de grâce des drags utilisent Ghost). La grosse caisse joue toujours à "
+                         "Normal + 10 (127 au plus), sans humanize."),
             ("Grace notes", "Fla : écart (ms) entre la note accentuée, posée sur la grille, et la note normale qui la "
                             "suit. Drag : espacement des deux notes (ms)."),
             ("Feel", "Humanize de la vélocité (%) et du timing (ms), et Rush (en avance) / Laid back (en retard)."),
@@ -408,7 +409,8 @@ T["en"] = {
         ("table2", [
             ("Name", "Name of the drummer."),
             ("Velocity", "Accent, Normal and Ghost velocities (a flam plays an Accent note then a Normal note; "
-                         "the grace notes of drags use Ghost)."),
+                         "the grace notes of drags use Ghost). Kicks always play at Normal + 10 (127 at most), "
+                         "without humanize."),
             ("Grace notes", "Flam: gap (ms) between the accented note, on the grid, and the normal note that follows. "
                             "Drag: spacing of the two notes (ms)."),
             ("Feel", "Humanize of velocity (%) and timing (ms), and Rush (ahead) / Laid back (behind)."),
