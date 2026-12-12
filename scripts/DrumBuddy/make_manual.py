@@ -14,10 +14,11 @@ from reportlab.graphics.shapes import Drawing, Rect, String, Circle, Wedge, Poly
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph, Spacer, Table,
-                                TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, CondPageBreak)
+                                TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, CondPageBreak, Image)
+HERE = os.path.dirname(os.path.abspath(__file__))
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.5"
+VERSION = "1.6"
 NAME = "ReNo Mellow - Drum Buddy"
 BASE = "https://github.com/renothestraws/reno-mellow-manuals/raw/main/scripts/DrumBuddy/"
 URL_FR = BASE + "DrumBuddy_manuel_FR.pdf"
@@ -234,8 +235,9 @@ T["fr"] = {
         ]),
         ("h1", "10. Les actions"),
         ("table2", [
-            ("ReNo Mellow - Drum Buddy", "Fenêtre principale (relancer = fermer). Icône de barre d'outils allumée "
-                                         "tant qu'elle est ouverte."),
+            ("ReNo Mellow - Drum Buddy", "Fenêtre principale (relancer = fermer). Icône de barre d'outils "
+                                         "<b>ReNo_DrumBuddy</b> (100 / 150 / 200 %, à choisir dans Customize toolbar), "
+                                         "verte tant que la fenêtre est ouverte."),
             ("ReNo Mellow - Drum Buddy - Display", "Ouvre ou ferme le Display."),
         ]),
         ("p", "Les deux actions sont dans la section Main. <b>ReNo Mellow - Drum Buddy</b> est aussi dans la liste "
@@ -432,7 +434,8 @@ T["en"] = {
         ]),
         ("h1", "10. Actions"),
         ("table2", [
-            ("ReNo Mellow - Drum Buddy", "Main window (run again = close). Toolbar icon lit while it is open."),
+            ("ReNo Mellow - Drum Buddy", "Main window (run again = close). Toolbar icon <b>ReNo_DrumBuddy</b> "
+                                         "(100 / 150 / 200 %, pick it in Customize toolbar), green while it is open."),
             ("ReNo Mellow - Drum Buddy - Display", "Opens or closes the Display."),
         ]),
         ("p", "Both actions are in the Main section. <b>ReNo Mellow - Drum Buddy</b> is also in the MIDI Editor "
@@ -604,7 +607,8 @@ def build(lang, out):
     story = []
     story += [Spacer(1, 22 * mm), Paragraph(NAME, S["title"]), Spacer(1, 6 * mm), Paragraph(t["sub"], S["sub"]),
               Spacer(1, 4 * mm), Paragraph("%s — version %s" % (t["manual"], VERSION), S["sub"]),
-              Spacer(1, 6 * mm), d_grid(),
+              Spacer(1, 5 * mm), Image(os.path.join(HERE, "ReNo_DrumBuddy.png"), width=54 * mm, height=18 * mm),
+              Spacer(1, 5 * mm), d_grid(),
               Spacer(1, 6 * mm), Paragraph(t["other"], S["center"]), Spacer(1, 3 * mm),
               Paragraph('<link href="%s" color="blue">%s</link>' % (URL_REPO, URL_REPO), S["center"]),
               Spacer(1, 10 * mm), Paragraph(t["toc"], S["h2"])]
