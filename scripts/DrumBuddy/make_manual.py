@@ -17,7 +17,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, CondPageBreak)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.3"
+VERSION = "1.4"
 NAME = "ReNo Mellow - Drum Buddy"
 BASE = "https://github.com/renothestraws/reno-mellow-manuals/raw/main/scripts/DrumBuddy/"
 URL_FR = BASE + "DrumBuddy_manuel_FR.pdf"
@@ -207,8 +207,10 @@ T["fr"] = {
         ("h1", "8. Onglet Profile : la façon de jouer"),
         ("table2", [
             ("Name", "Nom du batteur."),
-            ("Velocity", "Vélocités Accent, Normal et Ghost (les notes de grâce des flas et drags utilisent Ghost)."),
-            ("Grace notes", "Avance de la note de grâce du fla (ms) et espacement des deux notes du drag (ms)."),
+            ("Velocity", "Vélocités Accent, Normal et Ghost (le fla joue une note Accent puis une note Normal ; "
+                         "les notes de grâce des drags utilisent Ghost)."),
+            ("Grace notes", "Fla : écart (ms) entre la note accentuée, posée sur la grille, et la note normale qui la "
+                            "suit. Drag : espacement des deux notes (ms)."),
             ("Feel", "Humanize de la vélocité (%) et du timing (ms), et Rush (en avance) / Laid back (en retard)."),
             ("Style", "Density : peu de ghost notes et de kicks (fills propres) ou beaucoup (fills chargés), pour "
                       "Random et Vary. Option cymbales dans Random et Vary."),
@@ -236,8 +238,10 @@ T["fr"] = {
                                          "tant qu'elle est ouverte."),
             ("ReNo Mellow - Drum Buddy - Display", "Ouvre ou ferme le Display."),
         ]),
-        ("p", "Les deux actions sont dans la section Main et s'associent au raccourci ou au bouton de barre d'outils de "
-              "votre choix."),
+        ("p", "Les deux actions sont dans la section Main. <b>ReNo Mellow - Drum Buddy</b> est aussi dans la liste "
+              "d'actions de l'éditeur MIDI (avec ReaPack dès l'installation, avec le paquet au premier lancement) : "
+              "on peut lui donner un raccourci ou un bouton de la barre d'outils MIDI. Relancer l'action, depuis "
+              "l'une ou l'autre liste, ferme la fenêtre. Les raccourcis sont au choix de chacun."),
         ("h1", "11. Questions fréquentes"),
         ("p", "Les cas les plus courants."),
         ("qa", [
@@ -401,8 +405,10 @@ T["en"] = {
         ("h1", "8. Profile tab: how the drummer plays"),
         ("table2", [
             ("Name", "Name of the drummer."),
-            ("Velocity", "Accent, Normal and Ghost velocities (grace notes of flams and drags use Ghost)."),
-            ("Grace notes", "Lead of the flam grace note (ms) and spacing of the two drag notes (ms)."),
+            ("Velocity", "Accent, Normal and Ghost velocities (a flam plays an Accent note then a Normal note; "
+                         "the grace notes of drags use Ghost)."),
+            ("Grace notes", "Flam: gap (ms) between the accented note, on the grid, and the normal note that follows. "
+                            "Drag: spacing of the two notes (ms)."),
             ("Feel", "Humanize of velocity (%) and timing (ms), and Rush (ahead) / Laid back (behind)."),
             ("Style", "Density: few ghost notes and kicks (clean fills) or many (busy fills), for Random and Vary. "
                       "Cymbals option in Random and Vary."),
@@ -429,7 +435,10 @@ T["en"] = {
             ("ReNo Mellow - Drum Buddy", "Main window (run again = close). Toolbar icon lit while it is open."),
             ("ReNo Mellow - Drum Buddy - Display", "Opens or closes the Display."),
         ]),
-        ("p", "Both actions are in the Main section; assign them to any shortcut or toolbar button you like."),
+        ("p", "Both actions are in the Main section. <b>ReNo Mellow - Drum Buddy</b> is also in the MIDI Editor "
+              "action list (with ReaPack right after install, with the package after its first run): give it a "
+              "shortcut or a MIDI toolbar button. Running the action again, from either list, closes the window. "
+              "Shortcuts are up to you."),
         ("h1", "11. FAQ"),
         ("p", "The most common cases."),
         ("qa", [
