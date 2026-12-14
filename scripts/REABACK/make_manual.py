@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.15"
+VERSION = "1.16"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -215,7 +215,7 @@ T["fr"] = {
         ("p", "Le prompteur affiche en temps réel les <b>notes d'items</b> de trois pistes : celle dont le nom contient "
               "<b>Lyrics</b> (en <b>jaune</b>), <b>Chords</b> (en <b>rouge</b>) et <b>Comment</b> (en <b>blanc "
               "italique</b>), pendant la durée de chaque item. Il affiche aussi, en haut, le nom de la <b>région "
-              "mère</b> en cours et, dessous, celui de la <b>région fille</b>."),
+              "mère</b> en cours et, dessous, celui de la <b>région fille</b>. Dans une note, <b>&lt;br/&gt;</b> (ou &lt;br&gt;) marque un retour à la ligne ; la balise ne s'affiche pas sur la tablette."),
         ("draw", "prompter"),
         ("ol", ["Copier <b>Reaback-prompter.html</b> dans reaper_www_root (ReaPack le fait) et activer l'interface web.",
                 "Lancer l'action <b>Reaback-prompter</b> (en arrière-plan, sans fenêtre ; la relancer l'arrête).",
@@ -514,7 +514,7 @@ T["en"] = {
         ("p", "The prompter shows the <b>item notes</b> of three tracks in real time: the one whose name contains "
               "<b>Lyrics</b> (in <b>yellow</b>), <b>Chords</b> (in <b>red</b>) and <b>Comment</b> (in <b>white "
               "italic</b>), for the length of each item. At the top it also shows the name of the current <b>parent "
-              "region</b> and, below, the <b>child region</b>."),
+              "region</b> and, below, the <b>child region</b>. In a note, <b>&lt;br/&gt;</b> (or &lt;br&gt;) marks a line break; the tag is not shown on the tablet."),
         ("draw", "prompter"),
         ("ol", ["Copy <b>Reaback-prompter.html</b> to reaper_www_root (ReaPack does it) and enable the web interface.",
                 "Run the <b>Reaback-prompter</b> action (background, no window; run it again to stop it).",
