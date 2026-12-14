@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.14"
+VERSION = "1.15"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -351,6 +351,7 @@ T["fr"] = {
             ("Une partie est traitée comme une chanson.", "Elle dépasse de sa mère ou partage ses bornes : la rentrer strictement dedans."),
             ("Next ne trouve plus une chanson.", "Elle est désactivée (rouge barré) : Alt+clic pour la réactiver."),
             ("La page smartphone / le prompteur n'affichent rien.", "Le script REABACK / Reaback-prompter n'est pas lancé dans REAPER."),
+            ("Le prompteur reste vide sur une vieille tablette (seuls STOP / LOOP s'affichent).", "Mettre à jour vers la version 1.15 : la page est compatible avec les anciens navigateurs (Samsung Internet, ancien Chrome). Vider ensuite le cache du navigateur de la tablette."),
             ("Les retours à la ligne des notes s'affichent mal.", "Mettre à jour vers la version 1.3 (le prompteur y décode correctement le texte)."),
             ("Export to B.Beat : un stem est silencieux.", "La piste est mutée ou un solo est actif sur une autre piste : un stem rend la piste telle qu'on l'entend."),
             ("Les sous-titres ne s'affichent pas.", "La piste Subtitles doit être au-dessus de la piste vidéo, et les items de la piste Lyrics doivent être des items vides avec des notes ; recliquer sur Create subtitle track après chaque modification des paroles."),
@@ -647,6 +648,7 @@ T["en"] = {
             ("A part is treated as a song.", "It goes beyond its parent or shares its edges: put it strictly inside."),
             ("Next no longer finds a song.", "It is disabled (red, struck through): Alt+click to enable it again."),
             ("The phone page / the prompter show nothing.", "The REABACK / Reaback-prompter script is not running in REAPER."),
+            ("The prompter stays empty on an old tablet (only STOP / LOOP show).", "Update to version 1.15: the page works with old browsers (Samsung Internet, old Chrome). Then clear the tablet browser's cache."),
             ("Line breaks of the notes look wrong.", "Update to version 1.3 (the prompter decodes the text correctly there)."),
             ("Export to B.Beat: a stem is silent.", "The track is muted or another track is soloed: a stem renders the track as you hear it."),
             ("Subtitles do not show.", "The Subtitles track must be above the video track, and the Lyrics items must be empty items with notes; click Create subtitle track again after each lyrics change."),
