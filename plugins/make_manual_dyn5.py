@@ -424,7 +424,7 @@ SK['EN'] = dict(
 )
 
 # ================================================================ RMstabilizer
-ST = dict(name='RMstabilizer', img='rmstabilizer_face.png', version='1.0')
+ST = dict(name='RMstabilizer', img='rmstabilizer_face.png', version='1.1')
 ST['FR'] = dict(
  sub="Ajusteur automatique de volume (rider) sur la sonie momentanée",
  cap="La façade de RMstabilizer (rendu par le code du plug-in, couleur verte, réglages par défaut, sans signal).",
@@ -447,18 +447,29 @@ ST['FR'] = dict(
    "Le fader revient à 0 dB à chaque départ de la lecture ou de l'enregistrement ; <b>RESET</b> (sous le fader), un double-clic ou un "
    "Ctrl-clic sur le fader le fait à la main.",
   ]),
-  ('5. Souris et clavier', None),
-  ('6. Bien démarrer', [
+  ('5. LOOK-AHEAD', [
+   "Le sélecteur <b>OFF / LIGHT / FULL</b> règle l'anticipation. La latence ajoutée est compensée par REAPER.",
+   "BUL:<b>OFF</b> (par défaut) : latence nulle, pour le direct.",
+   "BUL:<b>LIGHT</b> : 512 échantillons d'avance (environ 10,7 ms à 48 kHz), pour les <b>grosses crêtes</b>. Le rider LUFS travaille comme en "
+   "OFF, mais juste avant une crête qui sortirait à plus de 12 dB au-dessus de la cible, il baisse son gain (jamais sous −RANGE) et ne peut "
+   "pas remonter pendant la crête et 50 ms après. Utile quand une attaque forte arrive alors que le rider pousse le gain.",
+   "BUL:<b>FULL</b> : la sonie est mesurée 400 ms à l'avance, donc le gain bouge avant le changement de niveau. 400 ms de latence, "
+   "réservé au mixage.",
+  ]),
+  ('6. Souris et clavier', None),
+  ('7. Bien démarrer', [
    "<b>1.</b> Insérez RMstabilizer en premier sur la piste. <b>2.</b> Réglez <b>TARGET</b> sur le niveau moyen voulu (−23 LUFS par défaut). "
    "<b>3.</b> Montez THRESHOLD avec LISTEN allumé jusqu'à ne plus entendre que la voix, puis éteignez LISTEN. <b>4.</b> Ajustez RANGE et SPEED.",
    "BUL:<b>Voix parlée, podcast</b> : RANGE 6 à 9 dB, SPEED 400 à 800 ms.",
    "BUL:<b>Voix chantée</b> : RANGE 3 à 6 dB, SPEED 600 à 1200 ms pour garder les nuances.",
-   "BUL:<b>Mixage</b> : allumez LOOK-AHEAD pour que le gain bouge avant le changement de niveau.",
+   "BUL:<b>Direct</b> : LOOK-AHEAD sur OFF, ou sur LIGHT si les attaques fortes ressortent trop.",
+   "BUL:<b>Mixage</b> : LOOK-AHEAD sur FULL pour que le gain bouge avant le changement de niveau.",
   ]),
-  ('7. Questions fréquentes', [
-   "QA:Peut-on l'utiliser en direct ?|Oui, LOOK-AHEAD éteint : latence nulle. LOOK-AHEAD ajoute 400 ms de latence (compensée par REAPER), "
-   "réservé au mixage.",
-   "QA:Est-ce un compresseur ?|Non : il ajuste lentement le niveau moyen, il ne touche pas aux crêtes. Gardez un compresseur après lui si besoin.",
+  ('8. Questions fréquentes', [
+   "QA:Peut-on l'utiliser en direct ?|Oui : OFF n'a aucune latence et LIGHT ajoute seulement 512 échantillons. FULL ajoute 400 ms de "
+   "latence (compensée par REAPER), réservé au mixage.",
+   "QA:Est-ce un compresseur ?|Non : il ajuste lentement le niveau moyen. Même en LIGHT, il retient seulement son propre gain avant les "
+   "grosses crêtes, il ne les écrase pas. Gardez un compresseur après lui si besoin.",
   ]),
  ],
  hd=('Réglage', 'Plage', 'Effet'),
@@ -468,7 +479,7 @@ ST['FR'] = dict(
   ('SPEED', '100 à 3000 ms (déf. 600)', 'Vitesse de suivi (temps de montée ; le gain descend deux fois plus vite).'),
   ('THRESHOLD', '−80 à −10 dBFS (déf. −50)', 'Seuil de la porte d\'analyse (§ 4).'),
   ('LISTEN', 'on / off', 'Écoute du signal filtré par la porte.'),
-  ('LOOK-AHEAD', 'on / off (déf. off)', 'Mesure 400 ms à l\'avance (400 ms de latence compensée).'),
+  ('LOOK-AHEAD', 'OFF / LIGHT / FULL (déf. OFF)', 'Anticipation : LIGHT = crêtes, 512 échantillons ; FULL = sonie, 400 ms (§ 5).'),
   ('RESET', 'bouton', 'Remet le fader à 0 dB.'),
  ],
 )
@@ -493,17 +504,28 @@ ST['EN'] = dict(
    "The fader goes back to 0 dB at each start of playback or recording; <b>RESET</b> (below the fader), a double-click or a Ctrl-click on the "
    "fader does it by hand.",
   ]),
-  ('5. Mouse and keyboard', None),
-  ('6. Getting started', [
+  ('5. LOOK-AHEAD', [
+   "The <b>OFF / LIGHT / FULL</b> selector sets the anticipation. The added latency is compensated by REAPER.",
+   "BUL:<b>OFF</b> (default): zero latency, for live use.",
+   "BUL:<b>LIGHT</b>: 512 samples ahead (about 10.7 ms at 48 kHz), for <b>big peaks</b>. The loudness rider works as in OFF, but just "
+   "before a peak that would come out more than 12 dB above the target, it pulls its gain down (never below −RANGE) and cannot rise during "
+   "the peak and for 50 ms after. Useful when a loud attack arrives while the rider is boosting.",
+   "BUL:<b>FULL</b>: the loudness is measured 400 ms ahead, so the gain moves before the level changes. 400 ms of latency, for mixing only.",
+  ]),
+  ('6. Mouse and keyboard', None),
+  ('7. Getting started', [
    "<b>1.</b> Insert RMstabilizer first on the track. <b>2.</b> Set <b>TARGET</b> to the average level you want (−23 LUFS by default). "
    "<b>3.</b> Raise THRESHOLD with LISTEN on until you only hear the voice, then turn LISTEN off. <b>4.</b> Adjust RANGE and SPEED.",
    "BUL:<b>Speech, podcast</b>: RANGE 6 to 9 dB, SPEED 400 to 800 ms.",
    "BUL:<b>Sung vocals</b>: RANGE 3 to 6 dB, SPEED 600 to 1200 ms to keep the nuances.",
-   "BUL:<b>Mixing</b>: turn on LOOK-AHEAD so the gain moves before the level changes.",
+   "BUL:<b>Live</b>: LOOK-AHEAD on OFF, or on LIGHT if loud attacks stick out.",
+   "BUL:<b>Mixing</b>: LOOK-AHEAD on FULL so the gain moves before the level changes.",
   ]),
-  ('7. FAQ', [
-   "QA:Can I use it live?|Yes, with LOOK-AHEAD off: zero latency. LOOK-AHEAD adds 400 ms of latency (compensated by REAPER), for mixing only.",
-   "QA:Is it a compressor?|No: it slowly adjusts the average level and leaves peaks alone. Keep a compressor after it if needed.",
+  ('8. FAQ', [
+   "QA:Can I use it live?|Yes: OFF has no latency and LIGHT only adds 512 samples. FULL adds 400 ms of latency (compensated by REAPER), "
+   "for mixing only.",
+   "QA:Is it a compressor?|No: it slowly adjusts the average level. Even in LIGHT, it only holds back its own gain before big peaks, it "
+   "does not squash them. Keep a compressor after it if needed.",
   ]),
  ],
  hd=('Control', 'Range', 'Effect'),
@@ -513,7 +535,7 @@ ST['EN'] = dict(
   ('SPEED', '100 to 3000 ms (def. 600)', 'How fast the gain follows (rise time; the gain goes down twice as fast).'),
   ('THRESHOLD', '−80 to −10 dBFS (def. −50)', 'Analysis gate threshold (§ 4).'),
   ('LISTEN', 'on / off', 'Hear the gated signal.'),
-  ('LOOK-AHEAD', 'on / off (def. off)', 'Measures 400 ms ahead (400 ms of compensated latency).'),
+  ('LOOK-AHEAD', 'OFF / LIGHT / FULL (def. OFF)', 'Anticipation: LIGHT = peaks, 512 samples; FULL = loudness, 400 ms (§ 5).'),
   ('RESET', 'button', 'Puts the fader back to 0 dB.'),
  ],
 )
