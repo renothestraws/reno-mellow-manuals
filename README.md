@@ -52,7 +52,7 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMMultidyn (dynamique multibande) | 1.4 | [Manuel (PDF)](plugins/RMMultidyn/RMMultidyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMMultidyn/RMMultidyn_manual_EN.pdf) |
 | RMdeRes (suppresseur de résonances) | 1.2 | [Manuel (PDF)](plugins/RMdeRes/RMdeRes_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeRes/RMdeRes_manual_EN.pdf) |
 | RMsidekicker (effet side-chain) | 1.4 | [Manuel (PDF)](plugins/RMsidekicker/RMsidekicker_manuel_FR.pdf) | [Manual (PDF)](plugins/RMsidekicker/RMsidekicker_manual_EN.pdf) |
-| RMstabilizer (rider de sonie) | 1.0 | [Manuel (PDF)](plugins/RMstabilizer/RMstabilizer_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstabilizer/RMstabilizer_manual_EN.pdf) |
+| RMstabilizer (rider de sonie) | 1.1 | [Manuel (PDF)](plugins/RMstabilizer/RMstabilizer_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstabilizer/RMstabilizer_manual_EN.pdf) |
 | RMstreamer (niveleur de livestream) | 1.0 | [Manuel (PDF)](plugins/RMstreamer/RMstreamer_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstreamer/RMstreamer_manual_EN.pdf) |
 | RMtrancegate (porte rythmique) | 1.3 | [Manuel (PDF)](plugins/RMtrancegate/RMtrancegate_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtrancegate/RMtrancegate_manual_EN.pdf) |
 | RMdeResLive (EQ de résonances appris, live) | 1.0 | [Manuel (PDF)](plugins/RMdeResLive/RMdeResLive_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeResLive/RMdeResLive_manual_EN.pdf) |
