@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.16"
+VERSION = "1.17"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -118,19 +118,24 @@ T["fr"] = {
             ("Stop", "En lecture : arrêt. Sans lecture : le curseur revient au début de la sélection temporelle."),
             ("Metronome", "Active ou coupe le métronome de REAPER."),
             ("Count-in", "Active ou coupe le compte avant la lecture (action SWS)."),
-            ("Auto stop", "Arrête la lecture à la fin de la sélection si la boucle est coupée."),
             ("Smooth seek", "Les changements de chanson attendent la fin de la mesure au lieu de couper net."),
             ("Live loop", "Boucle la partie en cours (section 9)."),
+            ("Launch now", "Pendant le compte à rebours d'une pause : lance tout de suite la chanson suivante. À l'arrêt : joue la chanson au curseur (section 8)."),
             ("Zoom all", "Affiche tout le projet dans l'arrangement."),
             ("External Synchronization", "Fonction automatique de synchro externe (réglée avec Reaback Set up) : à l'arrêt ou en pause, la synchro externe est activée et attend le signal ; 5 s après le début de la lecture elle est coupée, et elle revient aussitôt à l'arrêt ou en pause. Allumé = fonction active, éteint = synchro coupée. Le même bouton existe dans la télécommande smartphone."),
             ("Apply IDs / Reset order / Export .txt", "Renumérote les régions, annule l'ordre non appliqué, exporte la liste."),
         ]),
-        ("p", "Les boutons Metronome, Count-in, Auto stop, Smooth seek et Live loop passent en vert clair quand ils "
-              "sont actifs."),
+        ("p", "Les boutons Metronome, Count-in, Smooth seek et Live loop passent en vert clair quand ils "
+              "sont actifs, Launch now pendant un compte à rebours. Sous les boutons, une ligne annonce la suite : "
+              "« Ready: » (la chanson au curseur), « After this song: Pause 4 s, then ... » pendant la lecture, "
+              "« Next: ... in 3 s » pendant une pause, ou « Last song » sur la dernière chanson. Il n'y a plus de bouton "
+              "Auto stop : REABACK gère lui-même cette option de REAPER (section 8)."),
         ("h1", "5. La liste des régions"),
-        ("p", "Une ligne par chanson. Colonnes : <b>ID</b> (numéro actuel), <b>Name</b>, <b>Comment</b> (note libre à "
-              "taper dans la case), <b>Duration</b> (le total, hors chansons désactivées, est affiché en bas) et "
-              "<b>New ID</b> (numéro qui sera donné par Apply IDs, en orange quand il change)."),
+        ("p", "Une ligne par chanson. Colonnes : <b>ID</b> (numéro actuel), <b>Name</b>, <b>At end</b> (ce qui se passe "
+              "à la fin de la chanson, ou la boucle d'une région fille : section 8), <b>Duration</b> et <b>New ID</b> "
+              "(numéro qui sera donné par Apply IDs, en orange quand il change). En bas, le <b>Total</b> compte les "
+              "chansons actives, les pauses et les tours de boucle (« + » si une boucle est infinie : elle n'est comptée "
+              "qu'une fois), puis « Songs only » donne la durée des chansons seules."),
         ("h2", "Couleurs"),
         ("table2", [
             ("Nom jaune, plus grand", "La chanson en cours de lecture."),
@@ -156,14 +161,16 @@ T["fr"] = {
               "ils deviennent 101, 102 et 103."),
         ("p", "<b>Limite :</b> les ID calculés doivent rester inférieurs à 10000. Au-delà, un avertissement rouge "
               "s'affiche et Apply IDs refuse de s'exécuter."),
-        ("h1", "7. Désactiver, renommer, commenter"),
+        ("h1", "7. Désactiver, renommer"),
         ("p", "<b>Alt+clic</b> retire une chanson du set de ce soir sans la supprimer : elle devient rouge barrée, "
               "reçoit un ID à partir de 10000 (affiché « OFF »), sort des numéros et des durées, et ne peut plus être "
               "sélectionnée ni lancée (elle reste déplaçable). Penser à Apply IDs pour renuméroter les autres. "
-              "<b>Shift+clic</b> ouvre « Rename region » (OK / Cancel, Entrée / Échap). La colonne <b>Comment</b> garde "
-              "une note par chanson (« capo 3 », « départ batterie seule »), enregistrée dans le projet."),
+              "<b>Shift+clic</b> ouvre « Rename region » (OK / Cancel, Entrée / Échap). (La colonne Comment des versions "
+              "précédentes a été remplacée par At end en 1.17 ; les anciens commentaires restent dans le projet sans être "
+              "affichés.)"),
         ("h2", "Sets de régions"),
-        ("p", "Un <b>set</b> mémorise toute la configuration (ordre, noms, régions actives ou non, commentaires) sous "
+        ("p", "Un <b>set</b> mémorise toute la configuration (ordre, noms, régions actives ou non, réglages At end et "
+              "boucles : chaque set a les siens, par exemple un medley enchaîné dans un set et pas dans l'autre) sous "
               "un nom : « Concert complet », « Festival 40 min »... Saisir un nom puis <b>Save set</b> ; choisir un set "
               "dans la liste, puis <b>Load</b> ou <b>Delete set</b>. La case « Apply IDs immediately when loading a "
               "set » renumérote dès le chargement. Les régions sont mémorisées en entier : une chanson supprimée entre "
@@ -181,16 +188,40 @@ T["fr"] = {
               "aussi avec le Count-in ; après une pause : la chanson à l'endroit de la pause). Fenêtre REABACK ouverte, "
               "cela marche quelle que soit la façon de lancer la lecture (bouton, barre d'espace, téléphone) ; l'action "
               "REABACK_PlayStop le fait toujours. Rien ne change si la boucle est active (Live loop)."),
-        ("p", "<b>Scénario type :</b> activer Auto stop et Smooth seek (et Count-in si le batteur démarre sur le clic) ; "
-              "cliquer sur la chanson, Play/Stop ; à la fin, Auto stop arrête ; Next puis Play/Stop pour la suivante. "
-              "Si le chanteur veut prolonger un refrain, laisser la boucle active, puis Play/Stop quand il est prêt."),
+        ("h2", "Fin de chaque chanson (colonne At end)"),
+        ("table_b", [
+            ("Stop", "La lecture s'arrête pile à la fin de la région et le curseur se place au début de la chanson "
+                     "suivante : un simple Play/Stop la lance. Réglage par défaut."),
+            ("Pause N s", "Même chose, puis compte à rebours de N secondes (4 par défaut, réglable dans la case) et "
+                          "relance automatique ; le Count-in joue s'il est allumé. Stop annule la relance, Launch now "
+                          "lance tout de suite. Avec External Synchronization, la pause attend le signal externe."),
+            ("Continue", "Enchaîne directement sur la chanson suivante, même si elle est ailleurs dans la timeline. Avec "
+                         "Smooth seek allumé (réglé sur « fin de région »), le saut se fait sans coupure ; sinon le "
+                         "script saute au mieux à la fin de la région."),
+        ]),
+        ("p", "La chanson suivante est celle d'en dessous dans la liste ; les chansons désactivées sont sautées. La "
+              "dernière chanson s'arrête toujours (« Stop (last song) »). Si plusieurs lignes sont sélectionnées, "
+              "changer le réglage d'une ligne le change pour toutes. Ces réglages ne fonctionnent que fenêtre REABACK "
+              "ouverte : le script pilote lui-même l'option de REAPER « stop playback at end of loop » (elle remplace "
+              "l'ancien bouton Auto stop) et la remet comme avant à la fermeture."),
+        ("h2", "Boucles automatiques des régions filles"),
+        ("p", "Sur une région fille, la case <b>Loop</b> fait boucler la région "
+              "automatiquement dès que la lecture y entre. Le menu à côté choisit <b>Until released</b> (par défaut : "
+              "boucle sans fin, libérée par Live loop ou Play/Stop, la lecture continue alors sans reboucler) ou "
+              "<b>2 à 16 turns</b> (la région est jouée ce nombre de fois, puis la lecture continue seule). Une boucle "
+              "à l'intérieur d'une autre boucle (fille de fille) se rejoue à chaque tour de la grande ; la renumérotation "
+              "des IDs, elle, ne gère toujours qu'un niveau."),
+        ("p", "<b>Scénario type :</b> régler la fin de chaque chanson (Pause 5 s entre deux titres, Continue pour un "
+              "medley, Stop avant une présentation), cocher Loop sur le refrain que le chanteur aime prolonger, puis "
+              "Save set. Sur scène : Play/Stop, REABACK enchaîne tout seul ; quand le chanteur est prêt à sortir du "
+              "refrain, Play/Stop (ou Live loop) libère la boucle."),
         ("h1", "9. Live loop"),
         ("p", "<b>Live loop</b> boucle la partie en cours. Boucle coupée : le clic active la boucle et place la "
               "sélection temporelle sur la <b>région fille</b> à la position courante (la région mère s'il n'y en a "
               "pas). Boucle active : le clic coupe la boucle et remet la sélection sur la région mère. La position "
               "est celle de la lecture, ou du curseur d'édition à l'arrêt. Hors d'une chanson, rien ne se passe."),
         ("h1", "10. Actions isolées et raccourcis"),
-        ("p", "Cinq scripts indépendants de la fenêtre, à associer à un raccourci clavier ou MIDI (pédalier) dans la "
+        ("p", "Six scripts indépendants de la fenêtre, à associer à un raccourci clavier ou MIDI (pédalier) dans la "
               "liste d'actions ; ils ignorent les chansons désactivées. Les raccourcis sont à choisir librement : "
               "ceux de ce manuel sont des exemples."),
         ("table2", [
@@ -198,6 +229,7 @@ T["fr"] = {
             ("REABACK_Stop", "Équivalent de Stop."),
             ("REABACK_Previous / REABACK_Next", "Chanson précédente / suivante."),
             ("REABACK_LiveLoop", "Équivalent de Live loop (allumé quand la boucle est active)."),
+            ("REABACK_LaunchNow", "Pendant une pause : lance tout de suite la chanson suivante. À l'arrêt : joue la chanson au curseur (après un Stop, c'est déjà la suivante). Pendant la lecture : rien."),
         ]),
         ("p", "Exemple : un pédalier à 4 pédales sur le canal 1 : pédale 1 Previous, 2 Play/Stop, 3 Next, 4 Stop."),
         ("h1", "11. Télécommande par smartphone"),
@@ -207,8 +239,10 @@ T["fr"] = {
                 "Laisser la fenêtre REABACK ouverte dans REAPER (elle publie la liste).",
                 "Sur le téléphone, ouvrir <font size=8>http://&lt;adresse IP de l'ordinateur&gt;:&lt;port&gt;/REABACK.html</font>."]),
         ("p", "En mode normal : état (« Playing / loop »), Previous, Play/Stop, Stop, Next, Metronome, Count-in, "
-              "Auto stop, Smooth seek, Follow et Live loop ; toucher = sélectionner, double-toucher = lancer. Le bouton "
-              "<b>Edit</b> ajoute : flèches ▲/▼ pour déplacer, Rename, Disable/Enable, Comment, Apply IDs, Reset "
+              "Launch now, Smooth seek, Follow et Live loop, la ligne qui annonce la suite (compte à rebours en grand "
+              "pendant une pause) et, sous chaque nom, le réglage At end ou la boucle ; toucher = sélectionner, "
+              "double-toucher = lancer. Le bouton <b>Edit</b> ajoute : flèches ▲/▼ pour déplacer, Rename, "
+              "Disable/Enable, Stop / Pause / Continue (Pause demande la durée) ou Loop / nombre de tours, Apply IDs, Reset "
               "order, Export .txt et les sets. Le laisser fermé pendant le concert. Si le script REABACK n'est pas "
               "lancé, la page le signale ; le transport de base fonctionne quand même."),
         ("h1", "12. Le prompteur (tablette)"),
@@ -224,7 +258,8 @@ T["fr"] = {
               "<b>Next</b> (aperçu en pâle de l'item suivant), <b>A-</b> / <b>A+</b> (taille du texte) et plein écran ; "
               "un toucher sur le texte masque ou réaffiche la barre. Deux voyants en haut à droite : <b>PLAY</b> "
               "(vert), <b>PAUSE</b> (orange), <b>REC</b> (rouge) ou <b>STOP</b>, et <b>LOOP</b> (bleu) quand la boucle "
-              "est active. À l'arrêt, le prompteur suit le curseur d'édition."),
+              "est active. À l'arrêt, le prompteur suit le curseur d'édition. Pendant une pause entre deux chansons "
+              "(fenêtre REABACK ouverte), l'écran affiche en grand « NEXT », le titre suivant et le compte à rebours."),
         ("h1", "13. Reaback Set up"),
         ("p", "Fenêtre de raccourcis pour préparer la session. Chaque bouton cherche son action par son nom, puis par "
               "son numéro ; survoler un bouton montre l'action utilisée, et la ligne du bas indique ce qui a été "
@@ -339,7 +374,7 @@ T["fr"] = {
                 "grise, case « The file name starts with the output number » cochée.",
                 "Les pages des PDF se synchronisent dans SCORES (Sync. Next Page)."]),
         ("h1", "15. Icônes et questions fréquentes"),
-        ("p", "Huit icônes (trois états : normal, survol, actif) sont installées dans Data/toolbar_icons : clic droit "
+        ("p", "Neuf icônes (trois états : normal, survol, actif) sont installées dans Data/toolbar_icons : clic droit "
               "sur une barre d'outils &gt; Customize toolbar &gt; Choose icon, puis l'icône du même nom. Redémarrer "
               "REAPER si elles n'apparaissent pas. Les icônes s'allument selon l'état : fenêtres REABACK, Set up et "
               "prompteur tant qu'ils tournent, Play/Stop en lecture, Live loop quand la boucle est active."),
@@ -420,18 +455,22 @@ T["en"] = {
             ("Stop", "While playing: stop. When stopped: the cursor returns to the start of the time selection."),
             ("Metronome", "Turns REAPER's metronome on or off."),
             ("Count-in", "Turns the count-in before playback on or off (SWS action)."),
-            ("Auto stop", "Stops playback at the end of the selection when repeat is off."),
             ("Smooth seek", "Song changes wait for the end of the measure instead of cutting."),
             ("Live loop", "Loops the current part (section 9)."),
+            ("Launch now", "During a pause countdown: starts the next song at once. When stopped: plays the song at the cursor (section 8)."),
             ("Zoom all", "Shows the whole project in the arrange view."),
             ("External Synchronization", "Automatic external sync (set up with Reaback Set up): when stopped or paused, external sync is on and waits for the signal; 5 s after playback starts it is switched off, and it comes back at once on the next stop or pause. Lit = function active, off = sync switched off. The same button is in the smartphone remote."),
             ("Apply IDs / Reset order / Export .txt", "Renumber the regions, cancel the pending order, export the list."),
         ]),
-        ("p", "Metronome, Count-in, Auto stop, Smooth seek and Live loop turn light green when active."),
+        ("p", "Metronome, Count-in, Smooth seek and Live loop turn light green when active, Launch now during a "
+              "countdown. Below the buttons, a line tells what comes next: « Ready: » (song at the cursor), « After this "
+              "song: Pause 4 s, then ... » while playing, « Next: ... in 3 s » during a pause, or « Last song ». There is "
+              "no Auto stop button any more: REABACK handles that REAPER option itself (section 8)."),
         ("h1", "5. The region list"),
-        ("p", "One row per song. Columns: <b>ID</b> (current number), <b>Name</b>, <b>Comment</b> (free note, type in "
-              "the box), <b>Duration</b> (the total, without disabled songs, is shown at the bottom) and "
-              "<b>New ID</b> (number Apply IDs will give, orange when it changes)."),
+        ("p", "One row per song. Columns: <b>ID</b> (current number), <b>Name</b>, <b>At end</b> (what happens at the "
+              "end of the song, or the loop of a child region: section 8), <b>Duration</b> and <b>New ID</b> (number "
+              "Apply IDs will give, orange when it changes). At the bottom, the <b>Total</b> counts enabled songs, pauses "
+              "and loop turns (« + » when a loop is endless: it is counted once), then « Songs only » gives the songs alone."),
         ("h2", "Colours"),
         ("table2", [
             ("Yellow, larger name", "The song being played."),
@@ -457,14 +496,15 @@ T["en"] = {
               "103."),
         ("p", "<b>Limit:</b> computed IDs must stay below 10000. Beyond that, a red warning appears and Apply IDs "
               "refuses to run."),
-        ("h1", "7. Disabling, renaming, comments"),
+        ("h1", "7. Disabling, renaming"),
         ("p", "<b>Alt+click</b> removes a song from tonight's set without deleting it: it turns red and struck "
               "through, gets an ID from 10000 (shown « OFF »), leaves the numbering and the durations, and can no "
               "longer be selected or played (it can still be dragged). Remember to Apply IDs to renumber the others. "
-              "<b>Shift+click</b> opens « Rename region » (OK / Cancel, Enter / Esc). The <b>Comment</b> column keeps a "
-              "note per song (« capo 3 », « drums alone intro »), saved in the project."),
+              "<b>Shift+click</b> opens « Rename region » (OK / Cancel, Enter / Esc). (The Comment column of earlier "
+              "versions was replaced by At end in 1.17; old comments stay in the project but are no longer shown.)"),
         ("h2", "Region sets"),
-        ("p", "A <b>set</b> remembers the whole configuration (order, names, enabled or disabled regions, comments) "
+        ("p", "A <b>set</b> remembers the whole configuration (order, names, enabled or disabled regions, At end "
+              "settings and loops: each set has its own, e.g. a medley chained in one set and not in another) "
               "under a name: « Full show », « Festival 40 min »... Type a name then <b>Save set</b>; choose a set in "
               "the list, then <b>Load</b> or <b>Delete set</b>. The « Apply IDs immediately when loading a set » box "
               "renumbers on load. Regions are stored completely: a song deleted in the meantime is recreated on load. "
@@ -481,22 +521,45 @@ T["en"] = {
               "pause: the song where playback was paused). With the REABACK window open this works however playback "
               "is started (button, space bar, phone); the REABACK_PlayStop action always does it. Nothing changes when "
               "repeat is on (Live loop)."),
-        ("p", "<b>Typical scenario:</b> enable Auto stop and Smooth seek (and Count-in if the drummer starts on the "
-              "click); click the song, Play/Stop; at the end Auto stop stops; Next then Play/Stop for the following "
-              "song. If the singer wants to extend a chorus, leave repeat on, then Play/Stop when ready."),
+        ("h2", "End of each song (At end column)"),
+        ("table_b", [
+            ("Stop", "Playback stops exactly at the end of the region and the cursor goes to the start of the next song: "
+                     "a simple Play/Stop starts it. Default setting."),
+            ("Pause N s", "Same, then a countdown of N seconds (4 by default, set in the box) and automatic restart; "
+                          "Count-in plays if it is on. Stop cancels the restart, Launch now starts at once. With External "
+                          "Synchronization, the pause waits for the external signal."),
+            ("Continue", "Goes straight on to the next song, even if it is elsewhere in the timeline. With Smooth seek on "
+                         "(set to « end of region ») the jump is seamless; otherwise the script jumps as well as it can at "
+                         "the end of the region."),
+        ]),
+        ("p", "The next song is the one below in the list; disabled songs are skipped. The last song always stops "
+              "(« Stop (last song) »). When several rows are selected, changing one row changes them all. These settings "
+              "only work while the REABACK window is open: the script drives REAPER's « stop playback at end of loop » "
+              "option itself (it replaces the old Auto stop button) and puts it back as it was when the window closes."),
+        ("h2", "Automatic loops of child regions"),
+        ("p", "On a child region, the <b>Loop</b> box loops the region automatically as "
+              "soon as playback enters it. The menu next to it chooses <b>Until released</b> (default: endless loop, "
+              "released by Live loop or Play/Stop, playback then goes on without looping again) or <b>2 to 16 turns</b> "
+              "(the region plays that many times, then playback goes on by itself). A loop inside another loop is "
+              "(child of a child) is played again on each turn of the outer one; ID renumbering still handles one level only."),
+        ("p", "<b>Typical scenario:</b> set the end of each song (Pause 5 s between two titles, Continue for a medley, "
+              "Stop before a talk), tick Loop on the chorus the singer likes to stretch, then Save set. On stage: "
+              "Play/Stop, REABACK chains everything; when the singer is ready to leave the chorus, Play/Stop (or Live "
+              "loop) releases the loop."),
         ("h1", "9. Live loop"),
         ("p", "<b>Live loop</b> loops the current part. Repeat off: the click turns repeat on and puts the time "
               "selection on the <b>child region</b> at the current position (the parent region if there is none). "
               "Repeat on: the click turns repeat off and puts the selection back on the parent region. The position "
               "is the play position, or the edit cursor when stopped. Outside a song, nothing happens."),
         ("h1", "10. Stand-alone actions and shortcuts"),
-        ("p", "Five scripts that do not need the window, to bind to a keyboard or MIDI shortcut (footswitch) in the "
+        ("p", "Six scripts that do not need the window, to bind to a keyboard or MIDI shortcut (footswitch) in the "
               "action list; they skip disabled songs. Pick any shortcuts you like: the ones in this manual are examples."),
         ("table2", [
             ("REABACK_PlayStop", "Same as Play/Stop (lit while playing)."),
             ("REABACK_Stop", "Same as Stop."),
             ("REABACK_Previous / REABACK_Next", "Previous / next song."),
             ("REABACK_LiveLoop", "Same as Live loop (lit when repeat is on)."),
+            ("REABACK_LaunchNow", "During a pause: starts the next song at once. When stopped: plays the song at the cursor (after a Stop, that is already the next one). While playing: nothing."),
         ]),
         ("p", "Example: a 4-pedal controller on channel 1: pedal 1 Previous, 2 Play/Stop, 3 Next, 4 Stop."),
         ("h1", "11. Smartphone remote control"),
@@ -505,9 +568,11 @@ T["en"] = {
         ("ol", ["Preferences &gt; Control/OSC/web &gt; Add &gt; Web browser interface; note the port.",
                 "Keep the REABACK window open in REAPER (it publishes the list).",
                 "On the phone, open <font size=8>http://&lt;computer IP address&gt;:&lt;port&gt;/REABACK.html</font>."]),
-        ("p", "Normal mode: state (« Playing / loop »), Previous, Play/Stop, Stop, Next, Metronome, Count-in, Auto "
-              "stop, Smooth seek, Follow and Live loop; tap = select, double-tap = play. The <b>Edit</b> button adds: "
-              "▲/▼ arrows to move, Rename, Disable/Enable, Comment, Apply IDs, Reset order, Export .txt and the sets. "
+        ("p", "Normal mode: state (« Playing / loop »), Previous, Play/Stop, Stop, Next, Metronome, Count-in, Launch "
+              "now, Smooth seek, Follow and Live loop, the line telling what comes next (big countdown during a pause) "
+              "and, under each name, the At end setting or the loop; tap = select, double-tap = play. The <b>Edit</b> "
+              "button adds: ▲/▼ arrows to move, Rename, Disable/Enable, Stop / Pause / Continue (Pause asks for the "
+              "length) or Loop / number of turns, Apply IDs, Reset order, Export .txt and the sets. "
               "Keep it closed during the show. If the REABACK script is not running, the page says so; basic "
               "transport still works."),
         ("h1", "12. The prompter (tablet)"),
@@ -523,7 +588,8 @@ T["en"] = {
               "<b>Next</b> (pale preview of the next item), <b>A-</b> / <b>A+</b> (text size) and full screen; a tap on "
               "the text hides or shows the bar. Two indicators at the top right: <b>PLAY</b> (green), <b>PAUSE</b> "
               "(orange), <b>REC</b> (red) or <b>STOP</b>, and <b>LOOP</b> (blue) when repeat is on. When stopped, the "
-              "prompter follows the edit cursor."),
+              "prompter follows the edit cursor. During a pause between two songs (REABACK window open), the screen "
+              "shows « NEXT », the next title and the countdown in big letters."),
         ("h1", "13. Reaback Set up"),
         ("p", "Shortcut window to prepare the session. Each button looks for its action by name, then by ID; hovering "
               "a button shows the action used, and the bottom line tells what was run."),
@@ -636,7 +702,7 @@ T["en"] = {
                 "\"The file name starts with the output number\" checked.",
                 "PDF pages are synced in SCORES (Sync. Next Page)."]),
         ("h1", "15. Icons and FAQ"),
-        ("p", "Eight icons (three states: normal, hover, active) are installed in Data/toolbar_icons: right-click a "
+        ("p", "Nine icons (three states: normal, hover, active) are installed in Data/toolbar_icons: right-click a "
               "toolbar &gt; Customize toolbar &gt; Choose icon, then the icon with the same name. Restart REAPER if "
               "they do not show up. Icons light up with the state: REABACK, Set up and prompter windows while they run, "
               "Play/Stop while playing, Live loop when repeat is on."),
@@ -698,22 +764,23 @@ def buttons(d, x, y, labels, on=(), h=5 * mm, fs=6.5):
 
 
 def d_window():
-    W, H = 174 * mm, 56 * mm
+    W, H = 174 * mm, 60 * mm
     d = Drawing(W, H)
     d.add(Rect(0, 0, W, H, rx=6, ry=6, fillColor=BG, strokeColor=None))
     buttons(d, 6 * mm, H - 11 * mm, ["Previous", "Play/Stop", "Stop", "Next"], h=7 * mm, fs=8)
-    buttons(d, 6 * mm, H - 18 * mm, ["Metronome", "Count-in", "Auto stop", "Smooth seek", "Live loop", "Zoom all"],
-            on=("Auto stop", "Live loop"))
-    cols = [("ID", 6), ("Name", 22), ("Comment", 70), ("Duration", 128), ("New ID", 152)]
+    buttons(d, 6 * mm, H - 18 * mm, ["Metronome", "Count-in", "Smooth seek", "Live loop", "Launch now", "Zoom all"],
+            on=("Smooth seek",))
+    cols = [("ID", 6), ("Name", 22), ("At end", 70), ("Duration", 128), ("New ID", 152)]
     y = H - 27 * mm
     for lab, x in cols:
         d.add(String(x * mm, y, lab, fontName="DVB", fontSize=7, fillColor=MUT))
     d.add(Line(6 * mm, y - 2, W - 6 * mm, y - 2, strokeColor=colors.HexColor("#45474C"), strokeWidth=0.6))
-    rows = [("1", "Nuit blanche", "start on click", "03:42", "1", TXT, "DV"),
-            ("2", "Sous le soleil  (3 nested)", "capo 3", "04:05", "2", LBLUE, "DV"),
-            ("3", "Dernière danse", "", "03:18", "3", YEL, "DVB"),
-            ("OFF", "Interlude", "", "—", "", RED, "DVI"),
-            ("4", "Rappel", "", "03:55", "4", GREEN, "DVI")]
+    rows = [("1", "Nuit blanche", "Pause  [ 5 ] s", "03:42", "1", TXT, "DV"),
+            ("2", "Sous le soleil  (3 nested)", "Continue", "04:05", "2", LBLUE, "DV"),
+            ("201", "    Refrain", "[x] Loop   Until released", "00:32", "201", TXT, "DV"),
+            ("3", "Dernière danse", "Stop", "03:18", "3", YEL, "DVB"),
+            ("OFF", "Interlude", "-", "—", "", RED, "DVI"),
+            ("4", "Rappel", "Stop (last song)", "03:55", "4", GREEN, "DVI")]
     for k, (i, n, c, du, nw, col, f) in enumerate(rows):
         yy = y - 11 - k * 9
         d.add(String(6 * mm, yy, i, fontName="DV", fontSize=7.5, fillColor=MUT))
