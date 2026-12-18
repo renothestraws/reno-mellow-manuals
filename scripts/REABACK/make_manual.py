@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.20"
+VERSION = "1.21"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -175,7 +175,9 @@ T["fr"] = {
               "dans la liste (le nombre entre parenthèses est celui de ses régions actives), puis <b>Load</b> ou <b>Delete set</b>. La case « Apply IDs immediately when loading a "
               "set » renumérote dès le chargement. Les régions sont mémorisées en entier : une chanson supprimée entre "
               "temps est recréée au chargement. Au chargement, chaque région reprend aussi l'état du set : une région "
-              "désactivée par Alt+clic pour un set court redevient active en chargeant le set complet. (Un set "
+              "désactivée par Alt+clic pour un set court redevient active en chargeant le set complet ; une région "
+              "ajoutée au projet après l'enregistrement du set est désactivée (pour l'y mettre : la réactiver puis "
+              "Save set). (Un set "
               "enregistré avant la version 1.18 ne connaît pas encore cet état : le charger, remettre les bonnes "
               "régions actives ou désactivées, puis Save set une fois. Avant la 1.19, un set de plus de 40 régions environ "
               "perdait ses dernières régions, souvent les régions filles : le réenregistrer aussi une fois.) Les sets "
@@ -515,7 +517,8 @@ T["en"] = {
               "the list (the number in brackets is its count of enabled regions), then <b>Load</b> or <b>Delete set</b>. The « Apply IDs immediately when loading a set » box "
               "renumbers on load. Regions are stored completely: a song deleted in the meantime is recreated on load. "
               "On load, each region also gets back its state in the set: a region disabled with Alt+click for a short "
-              "set is enabled again when the full set is loaded. (A set saved before version 1.18 does not know this "
+              "set is enabled again when the full set is loaded; a region added to the project after the set was saved is "
+              "disabled (to add it: enable it, then Save set). (A set saved before version 1.18 does not know this "
               "state yet: load it, set the right regions enabled or disabled, then Save set once. Before 1.19, a set of more "
               "than about 40 regions lost its last regions, often the child regions: save it again once too.) "
               "Sets live in the project file: save it."),
