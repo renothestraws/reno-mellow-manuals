@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.18"
+VERSION = "1.19"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -177,7 +177,9 @@ T["fr"] = {
               "temps est recréée au chargement. Au chargement, chaque région reprend aussi l'état du set : une région "
               "désactivée par Alt+clic pour un set court redevient active en chargeant le set complet. (Un set "
               "enregistré avant la version 1.18 ne connaît pas encore cet état : le charger, remettre les bonnes "
-              "régions actives ou désactivées, puis Save set une fois.) Les sets sont dans le fichier du projet : "
+              "régions actives ou désactivées, puis Save set une fois. Avant la 1.19, un set de plus de 40 régions environ "
+              "perdait ses dernières régions, souvent les régions filles : le réenregistrer aussi une fois.) Les sets "
+              "sont dans le fichier du projet : "
               "l'enregistrer."),
         ("h1", "8. Le transport sur scène"),
         ("table_b", [
@@ -514,7 +516,8 @@ T["en"] = {
               "renumbers on load. Regions are stored completely: a song deleted in the meantime is recreated on load. "
               "On load, each region also gets back its state in the set: a region disabled with Alt+click for a short "
               "set is enabled again when the full set is loaded. (A set saved before version 1.18 does not know this "
-              "state yet: load it, set the right regions enabled or disabled, then Save set once.) "
+              "state yet: load it, set the right regions enabled or disabled, then Save set once. Before 1.19, a set of more "
+              "than about 40 regions lost its last regions, often the child regions: save it again once too.) "
               "Sets live in the project file: save it."),
         ("h1", "8. Transport on stage"),
         ("table_b", [
