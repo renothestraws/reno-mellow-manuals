@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.19"
+VERSION = "1.20"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -172,7 +172,7 @@ T["fr"] = {
         ("p", "Un <b>set</b> mémorise toute la configuration (ordre, noms, régions actives ou non, réglages At end et "
               "boucles : chaque set a les siens, par exemple un medley enchaîné dans un set et pas dans l'autre) sous "
               "un nom : « Concert complet », « Festival 40 min »... Saisir un nom puis <b>Save set</b> ; choisir un set "
-              "dans la liste, puis <b>Load</b> ou <b>Delete set</b>. La case « Apply IDs immediately when loading a "
+              "dans la liste (le nombre entre parenthèses est celui de ses régions actives), puis <b>Load</b> ou <b>Delete set</b>. La case « Apply IDs immediately when loading a "
               "set » renumérote dès le chargement. Les régions sont mémorisées en entier : une chanson supprimée entre "
               "temps est recréée au chargement. Au chargement, chaque région reprend aussi l'état du set : une région "
               "désactivée par Alt+clic pour un set court redevient active en chargeant le set complet. (Un set "
@@ -512,7 +512,7 @@ T["en"] = {
         ("p", "A <b>set</b> remembers the whole configuration (order, names, enabled or disabled regions, At end "
               "settings and loops: each set has its own, e.g. a medley chained in one set and not in another) "
               "under a name: « Full show », « Festival 40 min »... Type a name then <b>Save set</b>; choose a set in "
-              "the list, then <b>Load</b> or <b>Delete set</b>. The « Apply IDs immediately when loading a set » box "
+              "the list (the number in brackets is its count of enabled regions), then <b>Load</b> or <b>Delete set</b>. The « Apply IDs immediately when loading a set » box "
               "renumbers on load. Regions are stored completely: a song deleted in the meantime is recreated on load. "
               "On load, each region also gets back its state in the set: a region disabled with Alt+click for a short "
               "set is enabled again when the full set is loaded. (A set saved before version 1.18 does not know this "
