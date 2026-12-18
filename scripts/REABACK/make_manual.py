@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.17"
+VERSION = "1.18"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -174,7 +174,11 @@ T["fr"] = {
               "un nom : « Concert complet », « Festival 40 min »... Saisir un nom puis <b>Save set</b> ; choisir un set "
               "dans la liste, puis <b>Load</b> ou <b>Delete set</b>. La case « Apply IDs immediately when loading a "
               "set » renumérote dès le chargement. Les régions sont mémorisées en entier : une chanson supprimée entre "
-              "temps est recréée au chargement. Les sets sont dans le fichier du projet : l'enregistrer."),
+              "temps est recréée au chargement. Au chargement, chaque région reprend aussi l'état du set : une région "
+              "désactivée par Alt+clic pour un set court redevient active en chargeant le set complet. (Un set "
+              "enregistré avant la version 1.18 ne connaît pas encore cet état : le charger, remettre les bonnes "
+              "régions actives ou désactivées, puis Save set une fois.) Les sets sont dans le fichier du projet : "
+              "l'enregistrer."),
         ("h1", "8. Le transport sur scène"),
         ("table_b", [
             ("Play/Stop", "Sans lecture : lance. En lecture avec boucle : coupe la boucle et place la sélection "
@@ -508,6 +512,9 @@ T["en"] = {
               "under a name: « Full show », « Festival 40 min »... Type a name then <b>Save set</b>; choose a set in "
               "the list, then <b>Load</b> or <b>Delete set</b>. The « Apply IDs immediately when loading a set » box "
               "renumbers on load. Regions are stored completely: a song deleted in the meantime is recreated on load. "
+              "On load, each region also gets back its state in the set: a region disabled with Alt+click for a short "
+              "set is enabled again when the full set is loaded. (A set saved before version 1.18 does not know this "
+              "state yet: load it, set the right regions enabled or disabled, then Save set once.) "
               "Sets live in the project file: save it."),
         ("h1", "8. Transport on stage"),
         ("table_b", [
