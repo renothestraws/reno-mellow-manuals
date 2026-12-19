@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.21"
+VERSION = "1.22"
 NAME = "REABACK"
 FOLDER = "REABACK"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -133,9 +133,14 @@ T["fr"] = {
         ("h1", "5. La liste des régions"),
         ("p", "Une ligne par chanson. Colonnes : <b>ID</b> (numéro actuel), <b>Name</b>, <b>At end</b> (ce qui se passe "
               "à la fin de la chanson, ou la boucle d'une région fille : section 8), <b>Duration</b> et <b>New ID</b> "
-              "(numéro qui sera donné par Apply IDs, en orange quand il change). En bas, le <b>Total</b> compte les "
+              "(numéro qui sera donné par Apply IDs, en orange quand il change ; cette colonne n'apparaît que lorsque "
+              "l'ordre a été modifié). En bas, le <b>Total</b> compte les "
               "chansons actives, les pauses et les tours de boucle (« + » si une boucle est infinie : elle n'est comptée "
               "qu'une fois), puis « Songs only » donne la durée des chansons seules."),
+        ("p", "<b>Fenêtre étroite</b> (dock, écran de portable réglé à 125 ou 150 %) : la colonne Name garde toujours "
+              "une largeur minimale. Si la place manque, Duration n'affiche plus les millisecondes (la valeur exacte "
+              "apparaît au survol), puis At end devient un menu compact par ligne : Stop, Pause N s ou Continue, les "
+              "secondes de pause se réglant dans le menu ; pour une région fille, No loop, Until released ou N turns."),
         ("h2", "Couleurs"),
         ("table2", [
             ("Nom jaune, plus grand", "La chanson en cours de lecture."),
@@ -200,7 +205,7 @@ T["fr"] = {
         ("table_b", [
             ("Stop", "La lecture s'arrête pile à la fin de la région et le curseur se place au début de la chanson "
                      "suivante : un simple Play/Stop la lance. Réglage par défaut."),
-            ("Pause N s", "Même chose, puis compte à rebours de N secondes (4 par défaut, réglable dans la case) et "
+            ("Pause N s", "Même chose, puis compte à rebours de N secondes (4 par défaut, réglable dans la case, ou dans le menu en mode compact) et "
                           "relance automatique ; le Count-in joue s'il est allumé. Stop annule la relance, Launch now "
                           "lance tout de suite. Avec External Synchronization, la pause attend le signal externe."),
             ("Continue", "Enchaîne directement sur la chanson suivante, même si elle est ailleurs dans la timeline. Avec "
@@ -477,8 +482,12 @@ T["en"] = {
         ("h1", "5. The region list"),
         ("p", "One row per song. Columns: <b>ID</b> (current number), <b>Name</b>, <b>At end</b> (what happens at the "
               "end of the song, or the loop of a child region: section 8), <b>Duration</b> and <b>New ID</b> (number "
-              "Apply IDs will give, orange when it changes). At the bottom, the <b>Total</b> counts enabled songs, pauses "
+              "Apply IDs will give, orange when it changes; this column only appears once the order has been changed). At the bottom, the <b>Total</b> counts enabled songs, pauses "
               "and loop turns (« + » when a loop is endless: it is counted once), then « Songs only » gives the songs alone."),
+        ("p", "<b>Narrow window</b> (docked, laptop screen set to 125 or 150 %): the Name column always keeps a minimum "
+              "width. When space runs short, Duration drops the milliseconds (the exact value shows on hover), then At end "
+              "becomes one compact menu per row: Stop, Pause N s or Continue, the pause seconds being set inside the menu; "
+              "for a child region, No loop, Until released or N turns."),
         ("h2", "Colours"),
         ("table2", [
             ("Yellow, larger name", "The song being played."),
@@ -538,7 +547,7 @@ T["en"] = {
         ("table_b", [
             ("Stop", "Playback stops exactly at the end of the region and the cursor goes to the start of the next song: "
                      "a simple Play/Stop starts it. Default setting."),
-            ("Pause N s", "Same, then a countdown of N seconds (4 by default, set in the box) and automatic restart; "
+            ("Pause N s", "Same, then a countdown of N seconds (4 by default, set in the box, or inside the menu in compact mode) and automatic restart; "
                           "Count-in plays if it is on. Stop cancels the restart, Launch now starts at once. With External "
                           "Synchronization, the pause waits for the external signal."),
             ("Continue", "Goes straight on to the next song, even if it is elsewhere in the timeline. With Smooth seek on "
