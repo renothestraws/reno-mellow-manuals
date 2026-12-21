@@ -1,4 +1,4 @@
-# Manuel RMcustomdrums 1.0 + RM custom kit Buddy (FR / EN) - ReNo Mellow
+# Manuel RMcustomdrums 1.1.2 + RM custom kit Buddy (FR / EN) - ReNo Mellow
 import sys, os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -52,18 +52,18 @@ def build(lang):
     N = 'RMcustomdrums'
     out = os.path.join(HERE, f"{N}_{'manuel_FR' if F else 'manual_EN'}.pdf")
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-                          title=N + ' 1.1 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
+                          title=N + ' 1.1.2 - ' + T('Manuel', 'Manual'), author='ReNo Mellow')
     def deco(c, d):
         c.saveState(); c.setStrokeColor(ACC); c.setLineWidth(1.2); c.line(15 * mm, 287 * mm, 195 * mm, 287 * mm)
         c.setFont('Helvetica', 8); c.setFillColor(GREY)
-        c.drawString(15 * mm, 10 * mm, N + ' 1.1 + RM custom kit Buddy - ReNo Mellow')
+        c.drawString(15 * mm, 10 * mm, N + ' 1.1.2 + RM custom kit Buddy - ReNo Mellow')
         c.drawRightString(195 * mm, 10 * mm, f"Page {d.page}"); c.restoreState()
     doc.addPageTemplates([PageTemplate('p', [Frame(15 * mm, 16 * mm, 180 * mm, 265 * mm, id='f')], onPage=deco)])
     s = []
     # ---------------------------------------------------------------- présentation
     s += [Spacer(1, 6 * mm), P(N, 'title'),
-          P(T('Batterie virtuelle JSFX pour REAPER, sans samples : vos kits, construits avec RM custom kit Buddy - version 1.1 - ReNo Mellow',
-              'Sample-free virtual drum kit JSFX for REAPER: your own kits, built with RM custom kit Buddy - version 1.1 - ReNo Mellow'), 'sub'),
+          P(T('Batterie virtuelle JSFX pour REAPER, sans samples : vos kits, construits avec RM custom kit Buddy - version 1.1.2 - ReNo Mellow',
+              'Sample-free virtual drum kit JSFX for REAPER: your own kits, built with RM custom kit Buddy - version 1.1.2 - ReNo Mellow'), 'sub'),
           shot('cd_mixer', T('Page MIXER avec un kit construit par RM custom kit Buddy.', 'MIXER page with a kit built by RM custom kit Buddy.')),
           P(T('Présentation', 'Overview'), 'h1'),
           P(T("RMcustomdrums reprend le moteur de RM90sRockDrums (couches de vélocité, round robins, fin de l'effet "
@@ -219,7 +219,13 @@ def build(lang):
             T("<b>BUILD KIT</b> écrit le kit (en <b>24 bits</b> s'il tient dans la mémoire du plug-in, sinon en 16 bits) et met à jour "
               "la liste des kits. REAPER reste utilisable pendant le travail.",
               '<b>BUILD KIT</b> writes the kit (in <b>24 bits</b> when it fits in the plug-in memory, otherwise in 16 bits) and updates '
-              'the kit list. REAPER stays usable while it works.')])
+              'the kit list. REAPER stays usable while it works.'),
+            T("une articulation sautée dit pourquoi : <b>no hit</b> (aucun marqueur <b>hit</b> dans sa région), "
+              "<b>no mic</b> (aucune piste de proximité ni groupe d'ambiance : voir l'onglet 1), <b>silent</b> (les pistes "
+              "sont muettes à l'endroit des coups ; la piste lue et le niveau du premier coup s'affichent dessous).",
+              'a skipped articulation tells why: <b>no hit</b> (no <b>hit</b> marker in its region), <b>no mic</b> (no close '
+              'track and no ambience group: see tab 1), <b>silent</b> (the tracks are silent where the hits are; the track '
+              'read and the level of the first hit are shown under it).')])
     s += [P(T("Ce que fait le script pour chaque coup : il commence 1 ms avant l'attaque (tous les micros alignés, en phase), "
               "coupe chaque micro à la fin réelle de sa queue (60 dB sous sa crête, avec un fondu de 10 ms), ignore les bruits "
               "qui reviennent après 500 ms de silence, mesure la force du coup sur le micro de proximité et estime le "
