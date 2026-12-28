@@ -9,6 +9,7 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Circle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -16,7 +17,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.2"
+VERSION = "1.3"
 NAME = "ReNo Mellow - Board Buddy"
 FOLDER = "BoardBuddy"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,6 +68,7 @@ T["fr"] = {
     "footer": "manuel",
     "page": "page",
     "cap": "Schéma simplifié",
+    "cap_w": "Rendu du code du script : disposition Wide",
     "cap_m": "Rendu du code du script : accordeur, ReaComp, RMdelta et RMprobe",
     "head2": ("Élément", "Effet"),
     "head_g": ("Geste", "Effet"),
@@ -112,6 +114,11 @@ T["fr"] = {
         ("p", "En haut : la couleur et le nom de la piste suivie (ou GLOBAL BOARD), les pages <b>A / B</b>, les boutons "
               "<b>TRACK / GLOBAL</b>, le menu <b>Board</b> et les réglages (« ... »). Une ligne d'aide rappelle les gestes "
               "et signale le pickup d'un potard MIDI."),
+        ("h2", "La disposition large (Wide)"),
+        ("p", "Réglages (« ... ») &gt; <b>Window layout</b> &gt; <b>Wide (blocks of 4 x 2)</b> : les potards, les switches et les "
+              "afficheurs se rangent en quatre blocs côte à côte, sur deux lignes. Idéal dans un docker en bas de l'écran : les "
+              "cases se resserrent pour tenir dans sa largeur. Les numéros des slots ne changent pas."),
+        ("draw", "wide"),
         ("h2", "Assigner un slot"),
         ("table2", [
             ("Double-clic sur un slot vide", "Assigne le dernier paramètre touché (sur la piste suivie ; sur le board "
@@ -164,7 +171,8 @@ T["fr"] = {
             ("Double-clic sur une case vide", "Ajoute le prochain afficheur trouvé sur la piste."),
             ("Clic droit > Fill the row automatically", "Ajoute tout ce qui est trouvé, tant qu'il reste de la place."),
             ("Clic droit > Assign meter", "Choisir l'afficheur dans la liste."),
-            ("Clic droit > Style / Width", "Changer l'aspect, et la largeur de 1 à 8 colonnes."),
+            ("Clic droit > Style / Width", "Changer l'aspect, et la largeur de 1 à 8 colonnes. En disposition Wide : 1 à 4 "
+                                         "colonnes, ou le bloc entier (Whole block, depuis la première case)."),
             ("Clic droit > Rename / Clear meter", "Changer le nom, ou vider la case."),
             ("Double-clic sur un afficheur", "Ouvre le plug-in."),
         ]),
@@ -227,6 +235,7 @@ T["fr"] = {
             ("Encoder / wheel step / Reverse encoders", "Pas des encodeurs et de la molette ; sens des encodeurs."),
             ("Display", "Vue Full ou Compact, disposition horizontale ou verticale, réouverture au démarrage, ouvrir / fermer."),
             ("Dock in REAPER docker", "Range la fenêtre dans un docker de REAPER."),
+            ("Window layout", "Standard (rangées de 8) ou Wide (blocs de 4 x 2 côte à côte)."),
             ("Meter row / Meters in the Display", "Affiche ou masque les afficheurs, dans la fenêtre et dans le Display."),
         ]),
         ("h1", "11. Les actions"),
@@ -264,6 +273,7 @@ T["en"] = {
     "footer": "manual",
     "page": "page",
     "cap": "Simplified drawing",
+    "cap_w": "Rendered from the script code: Wide layout",
     "cap_m": "Rendered from the script code: tuner, ReaComp, RMdelta and RMprobe",
     "head2": ("Item", "Effect"),
     "head_g": ("Gesture", "Effect"),
@@ -309,6 +319,11 @@ T["en"] = {
         ("p", "At the top: the colour and name of the track followed (or GLOBAL BOARD), pages <b>A / B</b>, "
               "<b>TRACK / GLOBAL</b> buttons, the <b>Board</b> menu and the settings (« ... »). A help line recalls the "
               "gestures and shows when a MIDI knob is waiting to pick up."),
+        ("h2", "The Wide layout"),
+        ("p", "Settings (« ... ») &gt; <b>Window layout</b> &gt; <b>Wide (blocks of 4 x 2)</b>: knobs, switches and meters sit in "
+              "four blocks side by side, on two lines. Ideal in a docker at the bottom of the screen: the cells get narrower to "
+              "fit its width. The slot numbers do not change."),
+        ("draw", "wide"),
         ("h2", "Assigning a slot"),
         ("table2", [
             ("Double-click an empty slot", "Assigns the last touched parameter (on the track followed; on the global "
@@ -358,7 +373,8 @@ T["en"] = {
             ("Double-click an empty cell", "Adds the next meter found on the track."),
             ("Right-click > Fill the row automatically", "Adds everything found, as long as there is room."),
             ("Right-click > Assign meter", "Pick the meter in the list."),
-            ("Right-click > Style / Width", "Change the look, and the width from 1 to 8 columns."),
+            ("Right-click > Style / Width", "Change the look, and the width from 1 to 8 columns. In the Wide layout: 1 to 4 "
+                                            "columns, or the Whole block (from the first cell)."),
             ("Right-click > Rename / Clear meter", "Change the label, or empty the cell."),
             ("Double-click a meter", "Opens the plug-in."),
         ]),
@@ -421,6 +437,7 @@ T["en"] = {
             ("Encoder / wheel step / Reverse encoders", "Step of encoders and wheel; encoder direction."),
             ("Display", "Full or Compact view, horizontal or vertical layout, reopen at startup, open / close."),
             ("Dock in REAPER docker", "Puts the window in a REAPER docker."),
+            ("Window layout", "Standard (rows of 8) or Wide (blocks of 4 x 2 side by side)."),
             ("Meter row / Meters in the Display", "Shows or hides the meters, in the window and in the Display."),
         ]),
         ("h1", "11. Actions"),
@@ -709,6 +726,11 @@ def render(item, lang):
         w = 170 * mm
         return [KeepTogether([Image(os.path.join(HERE, "BoardBuddy_meters.png"), width=w, height=w * 335 / 1490),
                               Paragraph(t["cap_m"], S["cap"])])]
+    if kind == "draw" and val == "wide":
+        iw, ih = ImageReader(os.path.join(HERE, "BoardBuddy_wide.png")).getSize()
+        w = 170 * mm
+        return [KeepTogether([Image(os.path.join(HERE, "BoardBuddy_wide.png"), width=w, height=w * ih / iw),
+                              Paragraph(t["cap_w"], S["cap"])])]
     if kind == "draw":
         dw = {"board": d_board, "display": d_display, "web": d_web}[val]()
         return [KeepTogether([dw, Paragraph(t["cap"], S["cap"])])]
