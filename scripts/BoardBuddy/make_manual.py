@@ -17,7 +17,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.3"
+VERSION = "1.4"
 NAME = "ReNo Mellow - Board Buddy"
 FOLDER = "BoardBuddy"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -69,6 +69,7 @@ T["fr"] = {
     "page": "page",
     "cap": "Schéma simplifié",
     "cap_w": "Rendu du code du script : disposition Wide",
+    "cap_a": "Rendu du code du script : la grille Arrange blocks",
     "cap_m": "Rendu du code du script : accordeur, ReaComp, RMdelta et RMprobe",
     "head2": ("Élément", "Effet"),
     "head_g": ("Geste", "Effet"),
@@ -114,11 +115,21 @@ T["fr"] = {
         ("p", "En haut : la couleur et le nom de la piste suivie (ou GLOBAL BOARD), les pages <b>A / B</b>, les boutons "
               "<b>TRACK / GLOBAL</b>, le menu <b>Board</b> et les réglages (« ... »). Une ligne d'aide rappelle les gestes "
               "et signale le pickup d'un potard MIDI."),
-        ("h2", "La disposition large (Wide)"),
-        ("p", "Réglages (« ... ») &gt; <b>Window layout</b> &gt; <b>Wide (blocks of 4 x 2)</b> : les potards, les switches et les "
-              "afficheurs se rangent en quatre blocs côte à côte, sur deux lignes. Idéal dans un docker en bas de l'écran : les "
-              "cases se resserrent pour tenir dans sa largeur. Les numéros des slots ne changent pas."),
+        ("h2", "Ranger la fenêtre : les blocs"),
+        ("p", "Les contrôles sont rangés en 8 <b>blocs de 4</b> : Knobs 1A (K01-04), 1B (K05-08), 2A (K09-12), 2B (K13-16), "
+              "Switches 1 (S01-04), Switches 2 (S05-08), Meters 1 et Meters 2. Le bouton <b>Blocks</b> permet d'afficher ou de "
+              "cacher chacun d'eux ; un bloc caché garde ses réglages et ses actions MIDI fonctionnent toujours."),
+        ("p", "<b>Arrange blocks...</b> ouvre une grille : glisse un bloc vers une place libre, ou sur un autre bloc pour les échanger. "
+              "Le petit interrupteur de chaque bloc l'affiche ou le cache. <b>Done</b> revient au board."),
+        ("draw", "arrange"),
+        ("table2", [
+            ("Rows of 8", "La disposition classique : afficheurs, K01-08, K09-16, switches."),
+            ("Wide", "Deux lignes : K01-08, K09-16, switches, afficheurs. Idéal dans un docker en bas de l'écran."),
+            ("Column", "Une seule colonne, pour un docker sur le côté."),
+        ]),
         ("draw", "wide"),
+        ("p", "La disposition est la même pour toutes les pistes et les deux pages. Les numéros ne changent jamais : K05 reste K05, où "
+              "que soit son bloc. Dans un docker étroit, les cases se resserrent, puis la taille diminue, pour que tout tienne en largeur."),
         ("h2", "Assigner un slot"),
         ("table2", [
             ("Double-clic sur un slot vide", "Assigne le dernier paramètre touché (sur la piste suivie ; sur le board "
@@ -155,9 +166,9 @@ T["fr"] = {
               "les track templates. Le board global est rangé dans les réglages de REAPER. Un board sauvé peut aussi être appliqué par "
               "<b>Strip Buddy</b> (colonne Board de son onglet Setup)."),
         ("h1", "5. La rangée d'afficheurs"),
-        ("p", "Au-dessus des potards, une rangée de 8 colonnes montre ce que mesurent tes plug-ins : gain, spectre, VU-mètre, "
+        ("p", "Une rangée de 8 cases (les blocs Meters 1 et Meters 2) montre ce que mesurent tes plug-ins : gain, spectre, VU-mètre, "
               "accordeur, réduction de gain, niveau. Elle ne prend la place d'aucun potard, elle est la même sur les pages A et B, "
-              "et elle est enregistrée avec le board. Le bouton <b>Meters</b>, en haut, l'affiche ou la masque."),
+              "et elle est enregistrée avec le board. Le bouton <b>Blocks</b>, en haut, affiche ou cache ses deux blocs."),
         ("draw", "meters"),
         ("table2", [
             ("RMdelta (instance OUT)", "Le gain ajouté ou retiré par les effets placés entre IN et OUT : aiguille (Needle), "
@@ -171,8 +182,8 @@ T["fr"] = {
             ("Double-clic sur une case vide", "Ajoute le prochain afficheur trouvé sur la piste."),
             ("Clic droit > Fill the row automatically", "Ajoute tout ce qui est trouvé, tant qu'il reste de la place."),
             ("Clic droit > Assign meter", "Choisir l'afficheur dans la liste."),
-            ("Clic droit > Style / Width", "Changer l'aspect, et la largeur de 1 à 8 colonnes. En disposition Wide : 1 à 4 "
-                                         "colonnes, ou le bloc entier (Whole block, depuis la première case)."),
+            ("Clic droit > Style / Width", "Changer l'aspect, et la largeur. Un afficheur peut s'étendre sur les deux blocs "
+                                         "s'ils sont côte à côte, ou prendre les deux (4 x 2) si Meters 2 est juste sous Meters 1."),
             ("Clic droit > Rename / Clear meter", "Changer le nom, ou vider la case."),
             ("Double-clic sur un afficheur", "Ouvre le plug-in."),
         ]),
@@ -235,8 +246,8 @@ T["fr"] = {
             ("Encoder / wheel step / Reverse encoders", "Pas des encodeurs et de la molette ; sens des encodeurs."),
             ("Display", "Vue Full ou Compact, disposition horizontale ou verticale, réouverture au démarrage, ouvrir / fermer."),
             ("Dock in REAPER docker", "Range la fenêtre dans un docker de REAPER."),
-            ("Window layout", "Standard (rangées de 8) ou Wide (blocs de 4 x 2 côte à côte)."),
-            ("Meter row / Meters in the Display", "Affiche ou masque les afficheurs, dans la fenêtre et dans le Display."),
+            ("Arrange blocks...", "Ouvre la grille des blocs (voir § 4)."),
+            ("Meters in the Display", "Affiche ou masque les afficheurs dans le Display."),
         ]),
         ("h1", "11. Les actions"),
         ("table2", [
@@ -274,6 +285,7 @@ T["en"] = {
     "page": "page",
     "cap": "Simplified drawing",
     "cap_w": "Rendered from the script code: Wide layout",
+    "cap_a": "Rendered from the script code: the Arrange blocks grid",
     "cap_m": "Rendered from the script code: tuner, ReaComp, RMdelta and RMprobe",
     "head2": ("Item", "Effect"),
     "head_g": ("Gesture", "Effect"),
@@ -319,11 +331,21 @@ T["en"] = {
         ("p", "At the top: the colour and name of the track followed (or GLOBAL BOARD), pages <b>A / B</b>, "
               "<b>TRACK / GLOBAL</b> buttons, the <b>Board</b> menu and the settings (« ... »). A help line recalls the "
               "gestures and shows when a MIDI knob is waiting to pick up."),
-        ("h2", "The Wide layout"),
-        ("p", "Settings (« ... ») &gt; <b>Window layout</b> &gt; <b>Wide (blocks of 4 x 2)</b>: knobs, switches and meters sit in "
-              "four blocks side by side, on two lines. Ideal in a docker at the bottom of the screen: the cells get narrower to "
-              "fit its width. The slot numbers do not change."),
+        ("h2", "Arranging the window: the blocks"),
+        ("p", "The controls are grouped in 8 <b>blocks of 4</b>: Knobs 1A (K01-04), 1B (K05-08), 2A (K09-12), 2B (K13-16), Switches 1 "
+              "(S01-04), Switches 2 (S05-08), Meters 1 and Meters 2. The <b>Blocks</b> button shows or hides each of them; a hidden "
+              "block keeps its settings and its MIDI actions still work."),
+        ("p", "<b>Arrange blocks...</b> opens a grid: drag a block to a free place, or onto another block to swap them. The small switch "
+              "on each block shows or hides it. <b>Done</b> goes back to the board."),
+        ("draw", "arrange"),
+        ("table2", [
+            ("Rows of 8", "The classic layout: meters, K01-08, K09-16, switches."),
+            ("Wide", "Two lines: K01-08, K09-16, switches, meters. Ideal in a docker at the bottom of the screen."),
+            ("Column", "A single column, for a docker on the side."),
+        ]),
         ("draw", "wide"),
+        ("p", "The layout is the same for all tracks and both pages. The numbers never change: K05 stays K05, wherever its block is. In a "
+              "narrow docker the cells get narrower, then the size goes down, so that everything fits in width."),
         ("h2", "Assigning a slot"),
         ("table2", [
             ("Double-click an empty slot", "Assigns the last touched parameter (on the track followed; on the global "
@@ -358,9 +380,9 @@ T["en"] = {
               "templates. The global board is stored in REAPER's settings. A saved board can also be applied by <b>Strip Buddy</b> "
               "(Board column of its Setup tab)."),
         ("h1", "5. The meter row"),
-        ("p", "Above the knobs, a row of 8 columns shows what your plug-ins measure: gain, spectrum, VU meter, tuner, gain "
+        ("p", "A row of 8 cells (the Meters 1 and Meters 2 blocks) shows what your plug-ins measure: gain, spectrum, VU meter, tuner, gain "
               "reduction, level. It never takes the place of a knob, it is the same on pages A and B, and it is saved with the "
-              "board. The <b>Meters</b> button at the top shows or hides it."),
+              "board. The <b>Blocks</b> button at the top shows or hides its two blocks."),
         ("draw", "meters"),
         ("table2", [
             ("RMdelta (OUT instance)", "The gain added or removed by the FX placed between IN and OUT: Needle, Bar or History."),
@@ -373,8 +395,8 @@ T["en"] = {
             ("Double-click an empty cell", "Adds the next meter found on the track."),
             ("Right-click > Fill the row automatically", "Adds everything found, as long as there is room."),
             ("Right-click > Assign meter", "Pick the meter in the list."),
-            ("Right-click > Style / Width", "Change the look, and the width from 1 to 8 columns. In the Wide layout: 1 to 4 "
-                                            "columns, or the Whole block (from the first cell)."),
+            ("Right-click > Style / Width", "Change the look, and the width. A meter can run over both blocks when they are "
+                                            "side by side, or take both (4 x 2) when Meters 2 is right under Meters 1."),
             ("Right-click > Rename / Clear meter", "Change the label, or empty the cell."),
             ("Double-click a meter", "Opens the plug-in."),
         ]),
@@ -437,8 +459,8 @@ T["en"] = {
             ("Encoder / wheel step / Reverse encoders", "Step of encoders and wheel; encoder direction."),
             ("Display", "Full or Compact view, horizontal or vertical layout, reopen at startup, open / close."),
             ("Dock in REAPER docker", "Puts the window in a REAPER docker."),
-            ("Window layout", "Standard (rows of 8) or Wide (blocks of 4 x 2 side by side)."),
-            ("Meter row / Meters in the Display", "Shows or hides the meters, in the window and in the Display."),
+            ("Arrange blocks...", "Opens the grid of blocks (see § 4)."),
+            ("Meters in the Display", "Shows or hides the meters in the Display."),
         ]),
         ("h1", "11. Actions"),
         ("table2", [
@@ -726,11 +748,12 @@ def render(item, lang):
         w = 170 * mm
         return [KeepTogether([Image(os.path.join(HERE, "BoardBuddy_meters.png"), width=w, height=w * 335 / 1490),
                               Paragraph(t["cap_m"], S["cap"])])]
-    if kind == "draw" and val == "wide":
-        iw, ih = ImageReader(os.path.join(HERE, "BoardBuddy_wide.png")).getSize()
-        w = 170 * mm
-        return [KeepTogether([Image(os.path.join(HERE, "BoardBuddy_wide.png"), width=w, height=w * ih / iw),
-                              Paragraph(t["cap_w"], S["cap"])])]
+    if kind == "draw" and val in ("wide", "arrange"):
+        png = os.path.join(HERE, "BoardBuddy_%s.png" % val)
+        iw, ih = ImageReader(png).getSize()
+        w = (170 if val == "wide" else 110) * mm
+        return [KeepTogether([Image(png, width=w, height=w * ih / iw),
+                              Paragraph(t["cap_w" if val == "wide" else "cap_a"], S["cap"])])]
     if kind == "draw":
         dw = {"board": d_board, "display": d_display, "web": d_web}[val]()
         return [KeepTogether([dw, Paragraph(t["cap"], S["cap"])])]
