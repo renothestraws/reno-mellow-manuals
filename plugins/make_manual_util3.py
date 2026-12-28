@@ -37,8 +37,7 @@ DL['FR'] = dict(
   ('6. Précision', [
    "BUL:<b>Latence</b> : si les effets retardent le son, RMdelta mesure ce retard et recale les deux signaux tout seul (AUTO)."
    "",
-   "BUL:<b>Très précis</b> autour d'un compresseur, d'un limiteur ou d'un gate.",
-   "BUL:<b>Plus approximatif</b> avec un égaliseur ou une saturation entre les deux ; pas adapté à une réverbe ou un delay.",
+   "BUL:<b>Très précis</b> autour d'un compresseur ou d'un gate ; <b>plus approximatif</b> avec un égaliseur ou une saturation entre les deux ; pas adapté à une réverbe ou un delay.",
   ]),
   ('7. Dans la piste et la table de mixage', [
    "Clic droit sur l'effet &gt; <b>Show in track controls</b> ou <b>Show in mixer</b> : l'instance OUT affiche la valeur et une barre. "
