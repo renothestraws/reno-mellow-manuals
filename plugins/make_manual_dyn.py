@@ -7,7 +7,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, Table, TableStyle, Image
+from reportlab.platypus import PageBreak, BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, Table, TableStyle, Image
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
@@ -491,6 +491,12 @@ def build(P, lang):
                 w = W if iw / ih > 3 else W * 0.88
                 w = min(w, 115*mm * iw / ih)
                 s.append(Image(img, width=w, height=w * ih / iw)); s.append(Paragraph(L['cap'], st_cap))
+            elif p == 'PB': s.append(PageBreak())
+            elif p.startswith('IMG:'):   # image supplémentaire : IMG:fichier|légende (RMRack)
+                f2, c2 = p[4:].split('|', 1); p2 = os.path.join(folder, f2); w2, h2 = PILImage.open(p2).size
+                s.append(Image(p2, width=W, height=W * h2 / w2)); s.append(Paragraph(c2, st_cap))
+            elif p.startswith('TAB:'):   # tableau nommé : L[clé] (RMRack)
+                s.append(tbl(L['hd'], L[p[4:]], [40*mm, 42*mm, W - 82*mm])); s.append(Spacer(1, 4))
             elif p == 'TABLE': s.append(tbl(L['hd'], L['rows'], [34*mm, 34*mm, W - 68*mm])); s.append(Spacer(1, 4))
             elif p == 'TABLE3': s.append(tbl(L['hd3'], L['rows3'], [24*mm, 26*mm, W - 50*mm])); s.append(Spacer(1, 4))
             elif p == 'TABLE5': s.append(tbl(L['hd5'], L['rows5'], [30*mm, W - 30*mm])); s.append(Spacer(1, 4))
