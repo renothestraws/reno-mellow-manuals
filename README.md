@@ -84,6 +84,6 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMautomix (gestionnaire de mix) | 1.0 | [Manuel (PDF)](plugins/RMautomix/RMautomix_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautomix/RMautomix_manual_EN.pdf) |
 | RMstereoencode (encodeur / décodeur M/S) | 1.4 | [Manuel (PDF)](plugins/RMstereoencode/RMstereoencode_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstereoencode/RMstereoencode_manual_EN.pdf) |
 | RMtimeadjust (recalage temporel) | 1.2 | [Manuel (PDF)](plugins/RMtimeadjust/RMtimeadjust_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtimeadjust/RMtimeadjust_manual_EN.pdf) |
-| RMguitartuner (accordeur guitare et basse) | 1.0 | [Manuel (PDF)](plugins/RMguitartuner/RMguitartuner_manuel_FR.pdf) | [Manual (PDF)](plugins/RMguitartuner/RMguitartuner_manual_EN.pdf) |
+| RMguitartuner (accordeur guitare et basse) | 1.1 | [Manuel (PDF)](plugins/RMguitartuner/RMguitartuner_manuel_FR.pdf) | [Manual (PDF)](plugins/RMguitartuner/RMguitartuner_manual_EN.pdf) |
 | RMdelta (gain avant / après des effets) | 1.0 | [Manuel (PDF)](plugins/RMdelta/RMdelta_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdelta/RMdelta_manual_EN.pdf) |
 | RMprobe (sonde : spectre, crêtes, VU) | 1.0 | [Manuel (PDF)](plugins/RMprobe/RMprobe_manuel_FR.pdf) | [Manual (PDF)](plugins/RMprobe/RMprobe_manual_EN.pdf) |

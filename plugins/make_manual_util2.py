@@ -8,7 +8,7 @@ PRE_FR = ("Accordages d'usine dans le menu <b>TUNING</b> (voir § 4). Vos propre
 PRE_EN = ("Factory tunings in the <b>TUNING</b> menu (see § 4). Save your own tunings as REAPER presets: <b>+</b> button &gt; "
           "Save preset in the FX window.")
 
-GT = dict(name='RMguitartuner', img='rmguitartuner_face.png', version='1.0')
+GT = dict(name='RMguitartuner', img='rmguitartuner_face.png', version='1.1')
 GT['FR'] = dict(
  sub="Accordeur chromatique pour guitare et basse",
  cap="La façade de RMguitartuner (rendu par le code du plug-in, couleur verte, mode GUITAR, un La grave joué 9 cents trop haut).",
@@ -36,6 +36,7 @@ GT['FR'] = dict(
   ('5. Dans la piste et la table de mixage', [
    "L'affichage de l'accordeur fonctionne aussi en petit, intégré au panneau de piste (TCP) ou à la table de mixage (MCP) : clic droit "
    "sur l'effet &gt; <b>Show in track controls</b> ou <b>Show in mixer</b>. Un clic sur l'affichage intégré ouvre la fenêtre complète.",
+   "BUL:<b>Board Buddy</b> (script ReNo Mellow, version 1.2 ou plus récente) peut aussi montrer la note et les cents dans sa rangée d'afficheurs.",
   ]),
   ('6. Souris et clavier', None),
   ('7. Bien démarrer', [
@@ -86,6 +87,7 @@ GT['EN'] = dict(
   ('5. In the track panel and the mixer', [
    "The tuner display also works small, embedded in the track panel (TCP) or the mixer (MCP): right-click the FX &gt; <b>Show in "
    "track controls</b> or <b>Show in mixer</b>. A click on the embedded display opens the full window.",
+   "BUL:<b>Board Buddy</b> (ReNo Mellow script, version 1.2 or later) can also show the note and cents in its meter row.",
   ]),
   ('6. Mouse and keyboard', None),
   ('7. Getting started', [
