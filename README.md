@@ -9,7 +9,7 @@ Dépôt des scripts / scripts repository : <https://github.com/renothestraws/ren
 
 | Script | Version | Français | English |
 | --- | --- | --- | --- |
-| Board Buddy | 1.1 | [Manuel (PDF)](scripts/BoardBuddy/BoardBuddy_manuel_FR.pdf) | [Manual (PDF)](scripts/BoardBuddy/BoardBuddy_manual_EN.pdf) |
+| Board Buddy | 1.2 | [Manuel (PDF)](scripts/BoardBuddy/BoardBuddy_manuel_FR.pdf) | [Manual (PDF)](scripts/BoardBuddy/BoardBuddy_manual_EN.pdf) |
 | Chord Buddy | 1.4 | [Manuel (PDF)](scripts/ChordBuddy/ChordBuddy_manuel_FR.pdf) | [Manual (PDF)](scripts/ChordBuddy/ChordBuddy_manual_EN.pdf) |
 | Drum Buddy | 1.7 | [Manuel (PDF)](scripts/DrumBuddy/DrumBuddy_manuel_FR.pdf) | [Manual (PDF)](scripts/DrumBuddy/DrumBuddy_manual_EN.pdf) |
 | Grid Buddy | 1.7 | [Manuel (PDF)](scripts/GridBuddy/GridBuddy_manuel_FR.pdf) | [Manual (PDF)](scripts/GridBuddy/GridBuddy_manual_EN.pdf) |

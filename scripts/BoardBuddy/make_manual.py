@@ -16,7 +16,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, ListFlowable, ListItem, Image)
 from reportlab.platypus.tableofcontents import TableOfContents
 
-VERSION = "1.1"
+VERSION = "1.2"
 NAME = "ReNo Mellow - Board Buddy"
 FOLDER = "BoardBuddy"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,6 +67,7 @@ T["fr"] = {
     "footer": "manuel",
     "page": "page",
     "cap": "Schéma simplifié",
+    "cap_m": "Rendu du code du script : accordeur, ReaComp, RMdelta et RMprobe",
     "head2": ("Élément", "Effet"),
     "head_g": ("Geste", "Effet"),
     "body": [
@@ -141,11 +142,35 @@ T["fr"] = {
             ("Delete saved board / Open boards folder", "Gérer les boards sauvés (Data/ReNo_BoardBuddy/boards)."),
             ("Copy / Paste board", "Copier le board, le coller sur une autre piste (et les pistes sélectionnées)."),
             ("Copy page / Clear page / Clear board", "Copier la page A vers B (ou l'inverse), vider une page ou le board."),
+            ("Clear the meter row", "Vide la rangée d'afficheurs."),
         ]),
         ("p", "Le board d'une piste est enregistré <b>dans la piste</b> : il suit le projet, les project templates et "
               "les track templates. Le board global est rangé dans les réglages de REAPER. Un board sauvé peut aussi être appliqué par "
               "<b>Strip Buddy</b> (colonne Board de son onglet Setup)."),
-        ("h1", "5. Le board global"),
+        ("h1", "5. La rangée d'afficheurs"),
+        ("p", "Au-dessus des potards, une rangée de 8 colonnes montre ce que mesurent tes plug-ins : gain, spectre, VU-mètre, "
+              "accordeur, réduction de gain, niveau. Elle ne prend la place d'aucun potard, elle est la même sur les pages A et B, "
+              "et elle est enregistrée avec le board. Le bouton <b>Meters</b>, en haut, l'affiche ou la masque."),
+        ("draw", "meters"),
+        ("table2", [
+            ("RMdelta (instance OUT)", "Le gain ajouté ou retiré par les effets placés entre IN et OUT : aiguille (Needle), "
+                                       "barre (Bar) ou historique (History)."),
+            ("RMprobe", "Spectre (Spectrum), VU-mètre (VU meter) ou crêtes (Peak), avec la vue, le plafond et le RANGE réglés dans la sonde."),
+            ("RMguitartuner 1.1 ou plus", "La note et l'écart en cents. Avec une version plus ancienne, l'afficheur demande la mise à jour."),
+            ("Réduction de gain", "Pour ReaComp et les plug-ins qui transmettent leur réduction de gain à REAPER. Pour les autres, utiliser RMdelta."),
+            ("Niveau", "Le niveau de crête de la piste (du master pour le board global)."),
+        ]),
+        ("table_g", [
+            ("Double-clic sur une case vide", "Ajoute le prochain afficheur trouvé sur la piste."),
+            ("Clic droit > Fill the row automatically", "Ajoute tout ce qui est trouvé, tant qu'il reste de la place."),
+            ("Clic droit > Assign meter", "Choisir l'afficheur dans la liste."),
+            ("Clic droit > Style / Width", "Changer l'aspect, et la largeur de 1 à 8 colonnes."),
+            ("Clic droit > Rename / Clear meter", "Changer le nom, ou vider la case."),
+            ("Double-clic sur un afficheur", "Ouvre le plug-in."),
+        ]),
+        ("p", "RMdelta, RMprobe et RMguitartuner sont des plug-ins gratuits du dépôt ReNo Mellow. Le <b>Display</b> montre aussi "
+              "ces afficheurs en petit (clic droit &gt; Meters pour les masquer). La page web ne les montre pas."),
+        ("h1", "6. Le board global"),
         ("p", "Le board global s'affiche quand aucune piste n'est touchée, ou quand tu cliques sur <b>GLOBAL</b> (il reste "
               "alors affiché jusqu'à un clic sur TRACK). Ses potards et switches peuvent piloter :"),
         ("ul", ["les paramètres et le bypass des <b>effets du master</b> ;",
@@ -154,7 +179,7 @@ T["fr"] = {
                 "à droite, une quand on tourne à gauche (zoom, défilement, volume par pas...)."]),
         ("p", "Le board global est commun à tous les projets. Si le master d'un autre projet contient les mêmes "
               "plug-ins, Board Buddy les retrouve par leur nom."),
-        ("h1", "6. Contrôleur MIDI et clavier"),
+        ("h1", "7. Contrôleur MIDI et clavier"),
         ("p", "Dans la liste d'actions (Actions &gt; Show action list), associe les actions <b>ReNo Mellow - Board Buddy - "
               "Knob 01</b> à <b>16</b> aux potards de ton contrôleur et <b>Switch 01</b> à <b>08</b> à ses boutons "
               "(Add &gt; bouger le contrôle). Ces actions agissent sur le board affiché, et <b>seulement si la fenêtre "
@@ -168,7 +193,7 @@ T["fr"] = {
             ("AB button", "Suit le réglage « A/B button » : change de page, ou passe du board de la piste au board global."),
             ("Toggle page AB / Toggle Track Global", "Les deux fonctions, chacune sur sa propre action."),
         ]),
-        ("h1", "7. Le Display"),
+        ("h1", "8. Le Display"),
         ("p", "L'action <b>ReNo Mellow - Board Buddy - Display</b> ouvre une petite fenêtre flottante, à placer où tu veux : "
               "nom de la piste, page, board piste ou global, dernier contrôle bougé et, en vue Full, 24 mini indicateurs. "
               "Tant que le Display est ouvert, les actions MIDI fonctionnent, même fenêtre fermée."),
@@ -184,7 +209,7 @@ T["fr"] = {
             ("Glisser", "Déplacer le Display. Relancer son action le ferme."),
         ]),
         ("p", "Le Display se rouvre à sa place au démarrage de REAPER s'il était ouvert (option dans les réglages)."),
-        ("h1", "8. Contrôle web"),
+        ("h1", "9. Contrôle web"),
         ("p", "La page <b>BoardBuddy.html</b> affiche le board sur un téléphone ou une tablette : nom de la piste, A / B, "
               "TRK / GLB, les 16 potards et les 8 switches."),
         ("ol", ["Dans REAPER : Preferences &gt; Control/OSC/web &gt; Add &gt; <b>Web browser interface</b>. Note le port.",
@@ -194,7 +219,7 @@ T["fr"] = {
         ("draw", "web"),
         ("p", "Le point vert indique que Board Buddy répond. Comme le MIDI, la page ne fonctionne que si la fenêtre ou "
               "le Display est ouvert."),
-        ("h1", "9. Réglages"),
+        ("h1", "10. Réglages"),
         ("table2", [
             ("A/B button", "Ce que font l'action AB button : Pages A / B ou Track / Global."),
             ("Colour / Size", "Couleur verte ou orange, taille 75 à 200 % (fenêtre et Display)."),
@@ -202,8 +227,9 @@ T["fr"] = {
             ("Encoder / wheel step / Reverse encoders", "Pas des encodeurs et de la molette ; sens des encodeurs."),
             ("Display", "Vue Full ou Compact, disposition horizontale ou verticale, réouverture au démarrage, ouvrir / fermer."),
             ("Dock in REAPER docker", "Range la fenêtre dans un docker de REAPER."),
+            ("Meter row / Meters in the Display", "Affiche ou masque les afficheurs, dans la fenêtre et dans le Display."),
         ]),
-        ("h1", "10. Les actions"),
+        ("h1", "11. Les actions"),
         ("table2", [
             ("ReNo Mellow - Board Buddy", "Fenêtre principale (relancer = fermer)."),
             ("... - Display", "Ouvre ou ferme le Display."),
@@ -212,7 +238,7 @@ T["fr"] = {
             ("... - AB button / Toggle page AB / Toggle Track Global", "Pages et board piste / global."),
         ]),
         ("p", "Les raccourcis et contrôles sont à choisir librement : ceux de ce manuel sont des exemples."),
-        ("h1", "11. Questions fréquentes"),
+        ("h1", "12. Questions fréquentes"),
         ("qa", [
             ("Mon contrôleur ne fait rien.",
              "La fenêtre Board Buddy ou son Display doit être ouvert. Vérifie aussi que l'action Knob / Switch est bien "
@@ -238,6 +264,7 @@ T["en"] = {
     "footer": "manual",
     "page": "page",
     "cap": "Simplified drawing",
+    "cap_m": "Rendered from the script code: tuner, ReaComp, RMdelta and RMprobe",
     "head2": ("Item", "Effect"),
     "head_g": ("Gesture", "Effect"),
     "body": [
@@ -310,11 +337,34 @@ T["en"] = {
             ("Delete saved board / Open boards folder", "Manage the saved boards (Data/ReNo_BoardBuddy/boards)."),
             ("Copy / Paste board", "Copy the board, paste it on another track (and the selected tracks)."),
             ("Copy page / Clear page / Clear board", "Copy page A to B (or back), clear a page or the board."),
+            ("Clear the meter row", "Empties the meter row."),
         ]),
         ("p", "A track's board is stored <b>in the track</b>: it follows the project, project templates and track "
               "templates. The global board is stored in REAPER's settings. A saved board can also be applied by <b>Strip Buddy</b> "
               "(Board column of its Setup tab)."),
-        ("h1", "5. The global board"),
+        ("h1", "5. The meter row"),
+        ("p", "Above the knobs, a row of 8 columns shows what your plug-ins measure: gain, spectrum, VU meter, tuner, gain "
+              "reduction, level. It never takes the place of a knob, it is the same on pages A and B, and it is saved with the "
+              "board. The <b>Meters</b> button at the top shows or hides it."),
+        ("draw", "meters"),
+        ("table2", [
+            ("RMdelta (OUT instance)", "The gain added or removed by the FX placed between IN and OUT: Needle, Bar or History."),
+            ("RMprobe", "Spectrum, VU meter or Peak, with the view, top and RANGE set in the probe."),
+            ("RMguitartuner 1.1 or later", "The note and its offset in cents. With an older version, the meter asks for the update."),
+            ("Gain reduction", "For ReaComp and the plug-ins that report their gain reduction to REAPER. For the others, use RMdelta."),
+            ("Level", "The peak level of the track (of the master for the global board)."),
+        ]),
+        ("table_g", [
+            ("Double-click an empty cell", "Adds the next meter found on the track."),
+            ("Right-click > Fill the row automatically", "Adds everything found, as long as there is room."),
+            ("Right-click > Assign meter", "Pick the meter in the list."),
+            ("Right-click > Style / Width", "Change the look, and the width from 1 to 8 columns."),
+            ("Right-click > Rename / Clear meter", "Change the label, or empty the cell."),
+            ("Double-click a meter", "Opens the plug-in."),
+        ]),
+        ("p", "RMdelta, RMprobe and RMguitartuner are free plug-ins of the ReNo Mellow repository. The <b>Display</b> also shows "
+              "these meters in small size (right-click &gt; Meters to hide them). The web page does not show them."),
+        ("h1", "6. The global board"),
         ("p", "The global board shows when no track is touched, or when you click <b>GLOBAL</b> (it then stays until you "
               "click TRACK). Its knobs and switches can drive:"),
         ("ul", ["parameters and bypass of the <b>master FX</b>;",
@@ -323,7 +373,7 @@ T["en"] = {
                 "when turning left (zoom, scroll, volume by steps...)."]),
         ("p", "The global board is shared by all projects. If another project's master holds the same plug-ins, Board "
               "Buddy finds them by name."),
-        ("h1", "6. MIDI controller and keys"),
+        ("h1", "7. MIDI controller and keys"),
         ("p", "In the action list (Actions &gt; Show action list), map the actions <b>ReNo Mellow - Board Buddy - Knob "
               "01</b> to <b>16</b> to your controller's knobs and <b>Switch 01</b> to <b>08</b> to its buttons (Add &gt; "
               "move the control). They act on the board shown, and <b>only while the Board Buddy window or its Display "
@@ -337,7 +387,7 @@ T["en"] = {
             ("AB button", "Follows the « A/B button » setting: changes page, or toggles track / global board."),
             ("Toggle page AB / Toggle Track Global", "Both functions, each on its own action."),
         ]),
-        ("h1", "7. The Display"),
+        ("h1", "8. The Display"),
         ("p", "The action <b>ReNo Mellow - Board Buddy - Display</b> opens a small floating window, to place anywhere: "
               "track name, page, track or global board, last control moved and, in Full view, 24 mini indicators. While "
               "the Display is open, the MIDI actions work, even with the window closed."),
@@ -353,7 +403,7 @@ T["en"] = {
             ("Drag", "Move the Display. Running its action again closes it."),
         ]),
         ("p", "The Display reopens at its place when REAPER starts if it was open (option in the settings)."),
-        ("h1", "8. Web control"),
+        ("h1", "9. Web control"),
         ("p", "The page <b>BoardBuddy.html</b> shows the board on a phone or tablet: track name, A / B, TRK / GLB, the 16 "
               "knobs and the 8 switches."),
         ("ol", ["In REAPER: Preferences &gt; Control/OSC/web &gt; Add &gt; <b>Web browser interface</b>. Note the port.",
@@ -363,7 +413,7 @@ T["en"] = {
         ("draw", "web"),
         ("p", "The green dot means Board Buddy answers. As with MIDI, the page only works while the window or the "
               "Display is open."),
-        ("h1", "9. Settings"),
+        ("h1", "10. Settings"),
         ("table2", [
             ("A/B button", "What the AB button action does: Pages A / B or Track / Global."),
             ("Colour / Size", "Green or orange, size 75 to 200 % (window and Display)."),
@@ -371,8 +421,9 @@ T["en"] = {
             ("Encoder / wheel step / Reverse encoders", "Step of encoders and wheel; encoder direction."),
             ("Display", "Full or Compact view, horizontal or vertical layout, reopen at startup, open / close."),
             ("Dock in REAPER docker", "Puts the window in a REAPER docker."),
+            ("Meter row / Meters in the Display", "Shows or hides the meters, in the window and in the Display."),
         ]),
-        ("h1", "10. Actions"),
+        ("h1", "11. Actions"),
         ("table2", [
             ("ReNo Mellow - Board Buddy", "Main window (run again = close)."),
             ("... - Display", "Opens or closes the Display."),
@@ -381,7 +432,7 @@ T["en"] = {
             ("... - AB button / Toggle page AB / Toggle Track Global", "Pages and track / global board."),
         ]),
         ("p", "Pick any shortcuts and controls you like: the ones in this manual are examples."),
-        ("h1", "11. FAQ"),
+        ("h1", "12. FAQ"),
         ("qa", [
             ("My controller does nothing.",
              "The Board Buddy window or its Display must be open. Also check that the Knob / Switch action is mapped to "
@@ -654,6 +705,10 @@ def render(item, lang):
         for q, a in val:
             out.append(KeepTogether([Paragraph("<b>%s</b>" % q, S["p"]), Paragraph(a, S["p"])]))
         return out
+    if kind == "draw" and val == "meters":
+        w = 170 * mm
+        return [KeepTogether([Image(os.path.join(HERE, "BoardBuddy_meters.png"), width=w, height=w * 335 / 1490),
+                              Paragraph(t["cap_m"], S["cap"])])]
     if kind == "draw":
         dw = {"board": d_board, "display": d_display, "web": d_web}[val]()
         return [KeepTogether([dw, Paragraph(t["cap"], S["cap"])])]
