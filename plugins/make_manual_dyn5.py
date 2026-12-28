@@ -541,7 +541,7 @@ ST['EN'] = dict(
 )
 
 # ================================================================ RMtrancegate
-TG = dict(name='RMtrancegate', img='rmtrancegate_face.png', version='1.3')
+TG = dict(name='RMtrancegate', img='rmtrancegate_face.png', version='1.4')
 TG['FR'] = dict(
  sub="Porte rythmique programmable (trance gate)",
  cap="La façade de RMtrancegate (rendu par le code du plug-in, couleur verte, réglages par défaut).",
@@ -551,15 +551,18 @@ TG['FR'] = dict(
    "éteint le coupe. L'effet classique des nappes « hachées » de la trance et de l'électro, aussi utile pour donner du rythme à une guitare, "
    "une voix ou un pad.",
    "IMAGE",
-   "Le motif se dessine sur l'anneau : <b>8 motifs</b> (boutons 1 à 8), de 1 à 32 pas chacun (flèches au centre). Une enveloppe ADSR "
+   "Le motif se dessine sur une ligne de pas, de gauche à droite : <b>8 motifs</b> (boutons 1 à 8), de 1 à 32 pas chacun (STEPS, à gauche). Une enveloppe ADSR "
    "s'applique à chaque ouverture. <b>Latence nulle</b>.",
+   "Depuis la version 1.4, la façade est <b>horizontale</b> pour tenir dans le docker du bas de REAPER : ouvrez la chaîne d'effets, clic droit sur "
+   "la barre de titre, puis <b>Dock FX window in Docker</b>. Les motifs enregistrés dans vos projets sont conservés.",
   ]),
   ('2. Installation', install_fr('RMtrancegate') + [NOPRE_FR]),
   ('3. Dessiner un motif', [
    "BUL:<b>Clic</b> sur un pas : l'allume ou l'éteint.",
-   "BUL:<b>Cliquer-glisser</b> : relie plusieurs pas en une seule ouverture longue (pas de nouvelle attaque entre eux).",
-   "BUL:<b>Clic droit</b> sur l'anneau : outils (effacer, remplir, inverser, décaler, renverser, aléatoire, copier / coller, motif d'usine).",
-   "BUL:Les flèches au centre changent le nombre de pas du motif (1 à 32).",
+   "BUL:<b>Cliquer-glisser</b> : relie plusieurs pas en une seule ouverture longue (pas de nouvelle attaque entre eux). "
+   "En glissant au-delà du dernier pas, la liaison continue sur le premier.",
+   "BUL:<b>Clic droit</b> sur la ligne de pas : outils (effacer, remplir, inverser, décaler, renverser, aléatoire, copier / coller, motif d'usine).",
+   "BUL:<b>STEPS</b> : les flèches changent le nombre de pas du motif (1 à 32) ; on peut aussi glisser le chiffre ou utiliser la molette dessus.",
    "BUL:Les notes MIDI <b>101 à 108</b> choisissent les motifs 1 à 8 pendant la lecture (tout le MIDI est transmis à la suite).",
   ]),
   ('4. Réglages', ['TABLE']),
@@ -595,15 +598,18 @@ TG['EN'] = dict(
    "<b>RMtrancegate</b> chops the sound rhythmically, locked to the project tempo: each lit step lets the sound through, each unlit step cuts "
    "it. The classic \"chopped\" pad effect of trance and electronic music, also great to add rhythm to a guitar, a voice or a pad.",
    "IMAGE",
-   "The pattern is drawn on the ring: <b>8 patterns</b> (buttons 1 to 8), 1 to 32 steps each (arrows in the centre). An ADSR envelope applies "
+   "The pattern is drawn on a line of steps, from left to right: <b>8 patterns</b> (buttons 1 to 8), 1 to 32 steps each (STEPS, on the left). An ADSR envelope applies "
    "to every opening. <b>Zero latency</b>.",
+   "Since version 1.4 the panel is <b>horizontal</b> to fit REAPER's bottom docker: open the FX chain, right-click its title bar, then "
+   "<b>Dock FX window in Docker</b>. Patterns saved in your projects are kept.",
   ]),
   ('2. Installation', install_en('RMtrancegate') + [NOPRE_EN]),
   ('3. Drawing a pattern', [
    "BUL:<b>Click</b> a step: turns it on or off.",
-   "BUL:<b>Click and drag</b>: ties several steps into one long opening (no new attack between them).",
-   "BUL:<b>Right-click</b> the ring: tools (clear, fill, invert, shift, reverse, random, copy / paste, factory pattern).",
-   "BUL:The arrows in the centre change the pattern's number of steps (1 to 32).",
+   "BUL:<b>Click and drag</b>: ties several steps into one long opening (no new attack between them). "
+   "Drag past the last step and the tie carries on to the first one.",
+   "BUL:<b>Right-click</b> the step line: tools (clear, fill, invert, shift, reverse, random, copy / paste, factory pattern).",
+   "BUL:<b>STEPS</b>: the arrows change the pattern's number of steps (1 to 32); you can also drag the number or use the mouse wheel on it.",
    "BUL:MIDI notes <b>101 to 108</b> select patterns 1 to 8 during playback (all MIDI is passed through).",
   ]),
   ('4. Controls', ['TABLE']),
