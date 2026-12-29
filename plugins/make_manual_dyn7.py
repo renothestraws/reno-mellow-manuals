@@ -2,7 +2,7 @@
 # python3 make_manual_dyn7.py (dans plugins/) ; mise en page et textes communs de make_manual_dyn.py
 from make_manual_dyn import install_fr, install_en, KB, TM, build
 
-AV = dict(name='RMautovoxComp', img='rmautovoxcomp_face.png', version='1.0')
+AV = dict(name='RMautovoxComp', img='rmautovoxcomp_face.png', version='1.1')
 AV['FR'] = dict(
  sub="Compresseur de voix automatique : une écoute, six étages réglés tout seuls",
  cap="La façade de RMautovoxComp (rendu par le code du plug-in, couleur verte, après un Learn, sur une phrase forte).",
@@ -27,7 +27,12 @@ AV['FR'] = dict(
   ]),
   ('4. Réglages', ['TABLE']),
   ('5. Les six étages', [
-   "Les barres montrent en direct ce que fait chaque étage ; le trait blanc marque sa cible. Rien n'est à régler ici.",
+   "Les barres montrent en direct ce que fait chaque étage ; le trait blanc marque la valeur visée. Les réglages trouvés par le Learn "
+   "suffisent, mais chaque étage peut être ajusté :",
+   "BUL:<b>Double-clic sur le nom</b> : coupe l'étage ou le remet en service. Coupé, il est grisé et affiche <b>OFF</b>.",
+   "BUL:<b>Trait blanc</b> : c'est un fader. Tirez-le de 0 (rien) jusqu'au double de la valeur d'origine ; la valeur visée s'affiche à droite.",
+   "BUL:Les étages suivants gardent leur propre cible et la crête de sortie ne bouge pas : inutile de refaire un Learn.",
+   "BUL:Ces commandes demandent un Learn fait avec la version 1.1 (sinon : <b>LEARN FIRST</b>). Un projet réglé en 1.0 garde son son.",
    "TABLE4",
    "Les étages 2 et 3 visent leur cible sur les passages forts du Learn. Si le chanteur crie plus fort que pendant l'analyse, ils "
    "compriment davantage. La détection est commune aux deux canaux et ignore le grave sous 100 Hz : une plosive ne fait pas plonger la voix.",
@@ -52,8 +57,8 @@ AV['FR'] = dict(
   ('9. Questions fréquentes', [
    "QA:La voix est beaucoup trop forte après le Learn.|Une plosive ou un choc a servi de référence. Refaites un Learn sur un passage "
    "propre, ou baissez OUTPUT VOLUME.",
-   "QA:Je veux moins de compression.|Baissez INPUT GAIN de quelques dB, ou allumez LIVE. Ctrl-clic sur INPUT GAIN revient à la valeur du Learn.",
-   "QA:Les fins de phrases murmurées sont mangées.|C'est l'expandeur. Éteignez LIVE si possible, ou refaites un Learn sur un passage moins fort.",
+   "QA:Je veux moins de compression.|Baissez INPUT GAIN de quelques dB, allumez LIVE, ou tirez vers la gauche le trait blanc d'un étage. Ctrl-clic sur INPUT GAIN revient à la valeur du Learn.",
+   "QA:Les fins de phrases murmurées sont mangées.|C'est l'expandeur. Baissez ou coupez l'étage EXP, éteignez LIVE si possible, ou refaites un Learn sur un passage moins fort.",
   ]),
  ],
  hd=('Réglage', 'Plage', 'Effet'),
@@ -62,6 +67,8 @@ AV['FR'] = dict(
   ('INPUT GAIN', '−36 à +36 dB', 'Placé par le Learn ; ensuite, plus ou moins de compression (§ 6).'),
   ('OUTPUT VOLUME', '−24 à +24 dB (déf. 0)', 'Volume de sortie ; 0 = même crête qu\'à l\'entrée.'),
   ('LIVE', 'on / off (déf. off)', 'Compression divisée par deux, expandeur plus actif (§ 7).'),
+  ('Nom d\'un étage', 'double-clic', 'Coupe ou remet l\'étage (§ 5).'),
+  ('Trait blanc', '0 à 2× la valeur d\'origine', 'Dose l\'étage : EXP 0–18, FET 0–9, OPTO et UPWARD 0–6, RMS 0–3, CLIP 0–6 dB (§ 5).'),
  ],
  hd4=('Étage', 'Ce qu\'il fait', 'Détail'),
  rows4=[
@@ -97,7 +104,12 @@ AV['EN'] = dict(
   ]),
   ('4. Controls', ['TABLE']),
   ('5. The six stages', [
-   "The bars show live what each stage does; the white mark is its target. There is nothing to set here.",
+   "The bars show live what each stage does; the white line marks the amount it aims at. The settings found by Learn are enough, but "
+   "each stage can be adjusted:",
+   "BUL:<b>Double-click the name</b>: switches the stage off or back on. When off, it is greyed out and shows <b>OFF</b>.",
+   "BUL:<b>White line</b>: it is a fader. Drag it from 0 (nothing) up to twice the original amount; the target value is shown on the right.",
+   "BUL:The next stages keep their own target and the output peak stays put: no need to run Learn again.",
+   "BUL:These controls need a Learn made with version 1.1 (otherwise: <b>LEARN FIRST</b>). A project set with 1.0 keeps its sound.",
    "TABLE4",
    "Stages 2 and 3 aim at their target on the loud parts of the Learn. If the singer gets louder than during the analysis, they compress "
    "more. Detection is common to both channels and ignores the low end below 100 Hz: a plosive does not make the voice duck.",
@@ -121,8 +133,8 @@ AV['EN'] = dict(
   ('9. FAQ', [
    "QA:The voice is far too loud after Learn.|A plosive or a bump was used as the reference. Run Learn again on a clean part, or lower "
    "OUTPUT VOLUME.",
-   "QA:I want less compression.|Turn INPUT GAIN down a few dB, or turn LIVE on. Ctrl-click INPUT GAIN to go back to the learned value.",
-   "QA:Whispered phrase endings get swallowed.|That is the expander. Turn LIVE off if you can, or run Learn on a quieter part.",
+   "QA:I want less compression.|Turn INPUT GAIN down a few dB, turn LIVE on, or drag a stage's white line to the left. Ctrl-click INPUT GAIN to go back to the learned value.",
+   "QA:Whispered phrase endings get swallowed.|That is the expander. Lower or switch off the EXP stage, turn LIVE off if you can, or run Learn on a quieter part.",
   ]),
  ],
  hd=('Control', 'Range', 'Effect'),
@@ -131,6 +143,8 @@ AV['EN'] = dict(
   ('INPUT GAIN', '−36 to +36 dB', 'Set by Learn; then, more or less compression (§ 6).'),
   ('OUTPUT VOLUME', '−24 to +24 dB (def. 0)', 'Output volume; 0 = same peak as the input.'),
   ('LIVE', 'on / off (def. off)', 'Half the compression, more active expander (§ 7).'),
+  ('Stage name', 'double-click', 'Switches the stage off or on (§ 5).'),
+  ('White line', '0 to 2× the original amount', 'Sets the stage amount: EXP 0–18, FET 0–9, OPTO and UPWARD 0–6, RMS 0–3, CLIP 0–6 dB (§ 5).'),
  ],
  hd4=('Stage', 'What it does', 'Detail'),
  rows4=[
@@ -142,8 +156,8 @@ AV['EN'] = dict(
   ('6  CLIP', 'peaks only', 'Soft clipper set on the usual peaks of the voice.'),
  ],
 )
-KB.update({'RMautovoxComp': ("Un clic sur la valeur affichée ouvre aussi la saisie. Ctrl-clic sur INPUT GAIN revient à la valeur trouvée par le Learn.",
-                             "Clicking the displayed value also opens the entry box. Ctrl-click INPUT GAIN to go back to the value found by Learn.")})
+KB.update({'RMautovoxComp': ("Un clic sur la valeur affichée ouvre aussi la saisie. Ctrl-clic sur INPUT GAIN revient à la valeur trouvée par le Learn. Les traits blancs suivent les mêmes règles : Shift, Ctrl-clic, molette, saisie.",
+                             "Clicking the displayed value also opens the entry box. Ctrl-click INPUT GAIN to go back to the value found by Learn. The white lines follow the same rules: Shift, Ctrl-click, wheel, typing.")})
 TM.update({'RMautovoxComp': ('', '')})
 
 if __name__ == '__main__':
