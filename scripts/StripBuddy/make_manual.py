@@ -14,7 +14,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, Image, Flowable)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.33"
+VERSION = "1.34"
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 pdfmetrics.registerFont(TTFont("DV", os.path.join(FONT_DIR, "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("DVB", os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf")))
@@ -153,7 +153,9 @@ T["fr"] = dict(
         ("Item name", "Renomme tous les items de la piste, numérotés par position s'il y en a plusieurs."),
         ("Normalize", "LUFS-I, RMS, Peak ou True peak, cible en dB, chaque item ou tous ensemble. "
                       "Désactivée par défaut (case non cochée) ; en la cochant, -15 dBFS Peak, ensemble est proposé."),
-        ("Group", "Groupe de piste (1 à 64 ou 128), nom du groupe et flags lead / follow."),
+        ("Group", "Groupe de piste (1 à 64 ou 128), nom du groupe et flags lead / follow. Un seul nom par groupe, partagé par tous les strips : "
+                  "choisir un groupe déjà utilisé reprend son nom et les flags du strip le plus proche au-dessus (modifiables ensuite). "
+                  "En gris dans la liste : noms du projet ouvert, non enregistrés. Nom vide : celui du projet est gardé."),
     ],
     s5_rec="Choisir une entrée remet la piste en enregistrement de l'entrée si elle enregistrait sa sortie ; "
            "les modes MIDI (overdub…) ne sont pas touchés.",
@@ -216,6 +218,8 @@ T["fr"] = dict(
                                                      "attendre puis refaire Synchronize packages."),
         ("Mes strips n'ont pas les nouveautés des strips de base.", "Load default strips n'ajoute que les strips manquants. "
                                                                    "Utiliser la multisélection pour régler plusieurs strips d'un coup."),
+        ("Mes noms de groupes ont changé (1.34).", "Il n'y a plus qu'un nom par groupe : si des strips se contredisaient, le premier de la liste "
+                                                  "est gardé. L'ancien fichier est copié dans Data/ReNo_StripBuddy (strips_before_1.34_…)."),
         ("Un nom de strip est coupé sur son bouton.", "Les boutons ont une largeur fixe : choisir un nom plus court, "
                                                       "le nom de piste peut rester long."),
     ],
@@ -320,7 +324,9 @@ T["en"] = dict(
         ("Item name", "Renames every item on the track, numbered by position when there are several."),
         ("Normalize", "LUFS-I, RMS, Peak or True peak, target in dB, each item or all together. "
                       "Off by default (box unticked); ticking it suggests -15 dBFS Peak, together."),
-        ("Group", "Track group (1 to 64 or 128), group name and lead / follow flags."),
+        ("Group", "Track group (1 to 64 or 128), group name and lead / follow flags. One name per group, shared by all strips: "
+                  "picking a group already in use brings back its name and the flags of the nearest strip above (you can then change them). "
+                  "Greyed in the list: names from the open project, not saved. Empty name: the project's own name is kept."),
     ],
     s5_rec="Choosing an input switches the track back to recording its input if it was recording its output; "
            "MIDI modes (overdub…) are left alone.",
@@ -384,6 +390,8 @@ T["en"] = dict(
                                                   "wait, then Synchronize packages again."),
         ("My strips don't have the new default settings.", "Load default strips only adds missing strips. "
                                                           "Use multi-selection to set several strips at once."),
+        ("My group names changed (1.34).", "There is now one name per group: if strips disagreed, the first one in the list "
+                                          "is kept. The old file is copied to Data/ReNo_StripBuddy (strips_before_1.34_…)."),
         ("A strip name is cut on its button.", "Buttons have a fixed width: use a shorter strip name; "
                                                "the track name can stay long."),
     ],
