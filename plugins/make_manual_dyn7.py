@@ -2,7 +2,7 @@
 # python3 make_manual_dyn7.py (dans plugins/) ; mise en page et textes communs de make_manual_dyn.py
 from make_manual_dyn import install_fr, install_en, KB, TM, build
 
-AV = dict(name='RMautovoxComp', img='rmautovoxcomp_face.png', version='1.1')
+AV = dict(name='RMautovoxComp', img='rmautovoxcomp_face.png', version='1.2')
 AV['FR'] = dict(
  sub="Compresseur de voix automatique : une écoute, six étages réglés tout seuls",
  cap="La façade de RMautovoxComp (rendu par le code du plug-in, couleur verte, après un Learn, sur une phrase forte).",
@@ -18,12 +18,14 @@ AV['FR'] = dict(
   ('2. Installation', install_fr('RMautovoxComp')),
   ('3. Le Learn, pas à pas', [
    "<b>1.</b> Insérez RMautovoxComp sur la piste de voix. Tant qu'aucun Learn n'est fait, il ne compresse pas et LEARN clignote. "
-   "<b>2.</b> Cliquez sur <b>LEARN</b>, puis lancez la lecture ou faites chanter. La voix passe sans traitement et le temps s'affiche. "
+   "<b>2.</b> Cliquez sur <b>LEARN</b>, puis lancez la lecture ou faites chanter. Au premier Learn, la voix passe sans traitement ; le temps s'affiche. "
    "<b>3.</b> Cliquez sur <b>STOP</b> après <b>15 secondes au moins</b>. Le calcul prend en général moins d'une seconde.",
    "BUL:Donnez-lui <b>le passage le plus fort</b> de la chanson, avec un ou deux silences : il y mesure le bruit de fond.",
    "BUL:<b>Évitez les plosives et les chocs de micro</b> pendant le Learn : la crête la plus forte sert de référence de niveau (§ 6).",
    "BUL:Un Learn de moins de 15 secondes, ou presque sans voix, est refusé (<b>TOO SHORT</b>, <b>NOT ENOUGH VOICE</b>) et l'ancien réglage est conservé.",
    "BUL:On peut lui faire écouter un morceau entier ; seules les 10 premières minutes comptent. Le résultat est enregistré avec le projet.",
+   "BUL:<b>Refaire un Learn ne coupe pas le traitement</b> : les réglages en place continuent de travailler pendant l'analyse, puis glissent "
+   "vers les nouveaux en une demi-seconde. On peut donc réapprendre une voix en plein concert.",
   ]),
   ('4. Réglages', ['TABLE']),
   ('5. Les six étages', [
@@ -32,14 +34,14 @@ AV['FR'] = dict(
    "BUL:<b>Double-clic sur le nom</b> : coupe l'étage ou le remet en service. Coupé, il est grisé et affiche <b>OFF</b>.",
    "BUL:<b>Trait blanc</b> : c'est un fader. Tirez-le de 0 (rien) jusqu'au double de la valeur d'origine ; la valeur visée s'affiche à droite.",
    "BUL:Les étages suivants gardent leur propre cible et la crête de sortie ne bouge pas : inutile de refaire un Learn.",
-   "BUL:Ces commandes demandent un Learn fait avec la version 1.1 (sinon : <b>LEARN FIRST</b>). Un projet réglé en 1.0 garde son son.",
+   "BUL:Ces commandes demandent un Learn fait avec la version 1.1 ou plus récente (sinon : <b>LEARN FIRST</b>). Un projet réglé en 1.0 garde son son.",
    "TABLE4",
    "Les étages 2 et 3 visent leur cible sur les passages forts du Learn. Si le chanteur crie plus fort que pendant l'analyse, ils "
    "compriment davantage. La détection est commune aux deux canaux et ignore le grave sous 100 Hz : une plosive ne fait pas plonger la voix.",
   ]),
   ('6. Les niveaux', [
    "<b>Sortie</b> : la compression libère de la marge, et RMautovoxComp la récupère. La crête la plus forte du Learn ressort "
-   "<b>au même niveau crête qu'à l'entrée</b> ; la voix paraît donc plus forte. Chaque Learn remet OUTPUT VOLUME à 0 dB, qui veut dire "
+   "<b>au même niveau crête qu'à l'entrée</b> ; la voix paraît donc plus forte. Le premier Learn met OUTPUT VOLUME à 0 dB, les suivants gardent votre correction. 0 dB veut dire "
    "« même crête qu'à l'entrée ».",
    "<b>INPUT GAIN</b> est placé par le Learn pour amener la voix à −18 dBFS RMS. Ensuite, il devient un potard « plus ou moins de "
    "compression » : +3 dB poussent la voix dans les étages, et le volume perçu reste à peu près stable. En le baissant, les crêtes de "
@@ -95,12 +97,14 @@ AV['EN'] = dict(
   ('2. Installation', install_en('RMautovoxComp')),
   ('3. Learn, step by step', [
    "<b>1.</b> Insert RMautovoxComp on the vocal track. Until a Learn is done it does not compress, and LEARN blinks. "
-   "<b>2.</b> Click <b>LEARN</b>, then start playback or have the singer sing. The voice passes unprocessed and the time is shown. "
+   "<b>2.</b> Click <b>LEARN</b>, then start playback or have the singer sing. On the first Learn the voice passes unprocessed; the time is shown. "
    "<b>3.</b> Click <b>STOP</b> after <b>at least 15 seconds</b>. The calculation usually takes less than a second.",
    "BUL:Give it <b>the loudest part</b> of the song, with one or two silences: that is where it measures the background noise.",
    "BUL:<b>Avoid plosives and mic bumps</b> during Learn: the loudest peak is the level reference (§ 6).",
    "BUL:A Learn under 15 seconds, or with hardly any voice, is refused (<b>TOO SHORT</b>, <b>NOT ENOUGH VOICE</b>) and the previous settings are kept.",
    "BUL:It can listen to a whole song; only the first 10 minutes count. The result is saved with the project.",
+   "BUL:<b>Learning again does not interrupt the processing</b>: the current settings keep working during the analysis, then glide to the new "
+   "ones in half a second. You can re-learn a voice in the middle of a show.",
   ]),
   ('4. Controls', ['TABLE']),
   ('5. The six stages', [
@@ -109,14 +113,14 @@ AV['EN'] = dict(
    "BUL:<b>Double-click the name</b>: switches the stage off or back on. When off, it is greyed out and shows <b>OFF</b>.",
    "BUL:<b>White line</b>: it is a fader. Drag it from 0 (nothing) up to twice the original amount; the target value is shown on the right.",
    "BUL:The next stages keep their own target and the output peak stays put: no need to run Learn again.",
-   "BUL:These controls need a Learn made with version 1.1 (otherwise: <b>LEARN FIRST</b>). A project set with 1.0 keeps its sound.",
+   "BUL:These controls need a Learn made with version 1.1 or later (otherwise: <b>LEARN FIRST</b>). A project set with 1.0 keeps its sound.",
    "TABLE4",
    "Stages 2 and 3 aim at their target on the loud parts of the Learn. If the singer gets louder than during the analysis, they compress "
    "more. Detection is common to both channels and ignores the low end below 100 Hz: a plosive does not make the voice duck.",
   ]),
   ('6. Levels', [
    "<b>Output</b>: compression frees up headroom, and RMautovoxComp takes it back. The loudest peak of the Learn comes out "
-   "<b>at the same peak level as it went in</b>, so the voice sounds louder. Each Learn puts OUTPUT VOLUME back to 0 dB, which means "
+   "<b>at the same peak level as it went in</b>, so the voice sounds louder. The first Learn puts OUTPUT VOLUME at 0 dB, the next ones keep your correction. 0 dB means "
    "« same peak as the input ».",
    "<b>INPUT GAIN</b> is set by Learn to bring the voice to −18 dBFS RMS. After that it becomes a « more or less compression » knob: "
    "+3 dB drives the voice into the stages while the perceived volume stays about the same. When you turn it down, output peaks can rise by "
