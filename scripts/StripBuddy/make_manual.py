@@ -14,7 +14,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, Image, Flowable)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.35"
+VERSION = "1.36"
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 pdfmetrics.registerFont(TTFont("DV", os.path.join(FONT_DIR, "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("DVB", os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf")))
@@ -173,6 +173,8 @@ T["fr"] = dict(
         ("Banques de couleurs", "Bouton Colour banks…, dans les onglets Strips et Setup. Une banque réunit les couleurs des dossiers et des strips. "
                                 "Fournies : No colour (aucune couleur), ReNo, Pastel, et trois dégradés assortis aux thèmes RM : RM Teal, RM Orange, RM Grey. "
                                 "Charger une banque remplace <b>toutes</b> les couleurs, rien d'autre ; Undo last load revient aux précédentes. "
+                                "Les pistes du projet ouvert qui viennent d'un strip (reconnues par le strip appliqué, le nom ou les tags) changent aussi de couleur, "
+                                "même si elle avait été choisie à la main ; les autres pistes ne bougent pas. "
                                 "Save current colours as… crée votre banque, Delete a bank en supprime une. Les dossiers et les strips sont retrouvés "
                                 "par leur nom : ceux que la banque ne connaît pas restent sans couleur."),
         ("Load default strips", "Ajoute les strips de base qui manquent (nom de piste, tag, icône ; sans normalisation). "
@@ -352,6 +354,8 @@ T["en"] = dict(
         ("Colour banks", "Colour banks… button, in the Strips and Setup tabs. A bank holds the colours of the folders and of the strips. "
                          "Included: No colour, ReNo, Pastel, and three gradients matching the RM themes: RM Teal, RM Orange, RM Grey. "
                          "Loading a bank replaces <b>all</b> the colours, nothing else; Undo last load brings the previous ones back. "
+                         "The tracks of the open project that come from a strip (found by the strip applied, the name or the tags) change colour too, "
+                         "even a colour chosen by hand; the other tracks stay as they are. "
                          "Save current colours as… creates your own bank, Delete a bank removes one. Folders and strips are found by name: "
                          "those the bank does not know are left without a colour."),
         ("Load default strips", "Adds the missing default strips (track name, tag, icon; no normalization). "
