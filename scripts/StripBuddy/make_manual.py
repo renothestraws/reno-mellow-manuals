@@ -14,7 +14,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 TableStyle, KeepTogether, PageBreak, Image, Flowable)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.34"
+VERSION = "1.35"
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 pdfmetrics.registerFont(TTFont("DV", os.path.join(FONT_DIR, "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("DVB", os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf")))
@@ -115,11 +115,13 @@ T["fr"] = dict(
     s4_rows=[
         ("Clic sur un strip", "Applique le strip aux pistes sélectionnées (une étape d'annulation)."),
         ("Glisser un strip sur un autre", "Change l'ordre des strips."),
-        ("Glisser un strip sur un dossier", "Range le strip dans ce dossier (« No folder » = le sortir)."),
+        ("Glisser un strip sur un dossier", "Range le strip dans ce dossier (« No folder » = le sortir). S'il n'a pas de couleur, il prend celle du dossier."),
         ("Clic droit sur un strip", "Apply, Apply tags, colour and icon (seulement les tags, la couleur et l'icône : le nom de la piste et les autres réglages ne bougent pas), Rename, Edit in Setup, Duplicate, Delete."),
         ("Clic sur un dossier", "Affiche ses strips. Le dernier dossier ouvert est retenu."),
         ("+ New folder", "Crée un dossier (un seul niveau). Un strip créé ensuite y va directement."),
-        ("Clic droit sur un dossier", "Rename ou Delete. Ses strips sont gardés et repassent dans « No folder »."),
+        ("Clic sur le carré d'un dossier", "Choisit la couleur du dossier : ses strips sans couleur la prennent, sur leur bouton et sur les pistes."),
+        ("Colour banks…", "Charge ou sauve les couleurs de tous les dossiers et strips (voir chapitre 6)."),
+        ("Clic droit sur un dossier", "Rename, Colour…, No colour ou Delete. Ses strips sont gardés et repassent dans « No folder »."),
         ("Glisser un dossier sur un autre", "Change l'ordre des dossiers."),
     ],
     s5="5. L'onglet Setup",
@@ -136,7 +138,7 @@ T["fr"] = dict(
         ("Tag", "Ajoute un tag de 1 à 3 caractères en fin de nom : « Kick in [KIK] ». Un tag existant est remplacé."),
         ("Tag 2", "Deuxième tag, écrit après le premier : « Kick in [KIK][DRM] ». Le Display liste la piste sous ses deux tags ; "
                   "la couleur et l'icône suivent le tag 1. Les strips de base reçoivent le tag de leur dossier."),
-        ("Colour", "Couleur de la piste. Set pour en choisir une, x pour l'enlever."),
+        ("Colour", "Couleur de la piste. Set pour en choisir une, x pour l'enlever. Case vide : couleur du dossier, s'il en a une (visible sur le bouton Set)."),
         ("Icon", "Icône de piste. Browse ouvre Data/track_icons (135 icônes cs_tags_XXX fournies)."),
         ("Layout", "Layouts TCP et MCP du thème actif, ou layout par défaut du thème."),
         ("Record input", "Entrée mono, stéréo ou MIDI ; ou Record output stereo / mono / MIDI."),
@@ -168,6 +170,11 @@ T["fr"] = dict(
                            "toutes les lignes sélectionnées, sauf le nom du strip. Seul le réglage modifié est copié."),
         ("Héritage par tag", "Le premier strip d'un tag dans un dossier (ex. Cymbals pour [CYM]) transmet sa couleur et son "
                              "icône aux autres strips du même tag de ce dossier qui n'en ont pas, ou qui avaient hérité la même valeur."),
+        ("Banques de couleurs", "Bouton Colour banks…, dans les onglets Strips et Setup. Une banque réunit les couleurs des dossiers et des strips. "
+                                "Fournies : No colour (aucune couleur), ReNo, Pastel, et trois dégradés assortis aux thèmes RM : RM Teal, RM Orange, RM Grey. "
+                                "Charger une banque remplace <b>toutes</b> les couleurs, rien d'autre ; Undo last load revient aux précédentes. "
+                                "Save current colours as… crée votre banque, Delete a bank en supprime une. Les dossiers et les strips sont retrouvés "
+                                "par leur nom : ceux que la banque ne connaît pas restent sans couleur."),
         ("Load default strips", "Ajoute les strips de base qui manquent (nom de piste, tag, icône ; sans normalisation). "
                                 "Ne modifie jamais les strips existants ; peut être relancé sans créer de doublons."),
         ("Export… / Import…", "Export : tous les strips, un dossier ou les strips sans dossier, dans un fichier .rnstrips "
@@ -204,6 +211,7 @@ T["fr"] = dict(
         ("Raccourci", "Aucun imposé : chacun choisit le sien dans la liste d'actions (ex. Ctrl+Shift+C, simple exemple)."),
         ("Données", "Data/ReNo_StripBuddy/strips.lua, enregistré automatiquement à chaque modification."),
         ("Exports", "Data/ReNo_StripBuddy/Exports/*.rnstrips"),
+        ("Banques de couleurs", "Data/ReNo_StripBuddy/ColourBanks/*.rncolors"),
         ("Icônes", "Data/track_icons/cs_tags_XXX.png (pistes), Data/toolbar_icons/ReNo_StripBuddy.png (barre d'outils)."),
     ],
     s7_head=["Élément", "Détail"],
@@ -286,11 +294,13 @@ T["en"] = dict(
     s4_rows=[
         ("Click a strip", "Applies the strip to the selected tracks (one undo step)."),
         ("Drag a strip onto another", "Changes the order of the strips."),
-        ("Drag a strip onto a folder", "Files the strip in that folder (“No folder” = take it out)."),
+        ("Drag a strip onto a folder", "Files the strip in that folder (“No folder” = take it out). Without a colour of its own, it takes the folder's."),
         ("Right-click a strip", "Apply, Apply tags, colour and icon (only the tags, the colour and the icon: the track name and the other settings stay as they are), Rename, Edit in Setup, Duplicate, Delete."),
         ("Click a folder", "Shows its strips. The last folder opened is remembered."),
         ("+ New folder", "Creates a folder (one level). A strip created next goes straight into it."),
-        ("Right-click a folder", "Rename or Delete. Its strips are kept and go back to “No folder”."),
+        ("Click a folder's square", "Chooses the folder colour: its strips without a colour take it, on their button and on the tracks."),
+        ("Colour banks…", "Loads or saves the colours of all folders and strips (see chapter 6)."),
+        ("Right-click a folder", "Rename, Colour…, No colour or Delete. Its strips are kept and go back to “No folder”."),
         ("Drag a folder onto another", "Changes the order of the folders."),
     ],
     s5="5. The Setup tab",
@@ -307,7 +317,7 @@ T["en"] = dict(
         ("Tag", "Adds a 1 to 3 character tag at the end of the name: “Kick in [KIK]”. An existing tag is replaced."),
         ("Tag 2", "Second tag, written after the first one: “Kick in [KIK][DRM]”. The Display lists the track under both tags; "
                   "colour and icon follow tag 1. Default strips get their folder tag."),
-        ("Colour", "Track colour. Set to choose one, x to remove it."),
+        ("Colour", "Track colour. Set to choose one, x to remove it. Empty cell: the folder colour, if it has one (shown on the Set button)."),
         ("Icon", "Track icon. Browse opens Data/track_icons (135 cs_tags_XXX icons included)."),
         ("Layout", "TCP and MCP layouts of the current theme, or the theme default."),
         ("Record input", "Mono, stereo or MIDI input; or Record output stereo / mono / MIDI."),
@@ -339,6 +349,11 @@ T["en"] = dict(
                             "Only the changed setting is copied."),
         ("Tag inheritance", "The first strip of a tag in a folder (e.g. Cymbals for [CYM]) passes its colour and icon to the "
                             "other strips of the same tag in that folder that have none, or that had inherited the same value."),
+        ("Colour banks", "Colour banks… button, in the Strips and Setup tabs. A bank holds the colours of the folders and of the strips. "
+                         "Included: No colour, ReNo, Pastel, and three gradients matching the RM themes: RM Teal, RM Orange, RM Grey. "
+                         "Loading a bank replaces <b>all</b> the colours, nothing else; Undo last load brings the previous ones back. "
+                         "Save current colours as… creates your own bank, Delete a bank removes one. Folders and strips are found by name: "
+                         "those the bank does not know are left without a colour."),
         ("Load default strips", "Adds the missing default strips (track name, tag, icon; no normalization). "
                                 "Never changes existing strips; can be run again without creating duplicates."),
         ("Export… / Import…", "Export: all strips, one folder or the strips without folder, to a .rnstrips file "
@@ -375,6 +390,7 @@ T["en"] = dict(
         ("Shortcut", "None imposed: choose your own in the action list (e.g. Ctrl+Shift+C, just an example)."),
         ("Data", "Data/ReNo_StripBuddy/strips.lua, saved automatically after each change."),
         ("Exports", "Data/ReNo_StripBuddy/Exports/*.rnstrips"),
+        ("Colour banks", "Data/ReNo_StripBuddy/ColourBanks/*.rncolors"),
         ("Icons", "Data/track_icons/cs_tags_XXX.png (tracks), Data/toolbar_icons/ReNo_StripBuddy.png (toolbar)."),
     ],
     s7_head=["Item", "Detail"],
@@ -629,9 +645,8 @@ def build(lang):
     # 8
     s.append(KeepTogether([Paragraph(t["s7"], ST["h1"]), table(t["s7_head"], t["s7_rows"], [28 * mm, W - 28 * mm])]))
     # 8
-    s.append(Paragraph(t["s8"], ST["h1"]))
-    for q, a in t["faq"]:
-        s.append(KeepTogether([Paragraph("<b>%s</b>" % q, ST["p"]), Paragraph(a, ST["li"])]))
+    for k, (q, a) in enumerate(t["faq"]):  # the chapter title stays with the first question
+        s.append(KeepTogether(([Paragraph(t["s8"], ST["h1"])] if k == 0 else []) + [Paragraph("<b>%s</b>" % q, ST["p"]), Paragraph(a, ST["li"])]))
     doc.build(s)
     return out
 
