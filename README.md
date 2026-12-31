@@ -52,7 +52,7 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMGbuss (compresseur de bus VCA) | 1.7 | [Manuel (PDF)](plugins/RMGbuss/RMGbuss_manuel_FR.pdf) | [Manual (PDF)](plugins/RMGbuss/RMGbuss_manual_EN.pdf) |
 | Versions Rack 19 pouces : RM550b, RM9000JEQ, RMdevilQ, RMeq4, RMGbuss, RM9000JDYN | 1.1 | [Manuel (PDF)](plugins/RMRack/RMRack_manuel_FR.pdf) | [Manual (PDF)](plugins/RMRack/RMRack_manual_EN.pdf) |
 | RMMultidyn (dynamique multibande) | 1.4 | [Manuel (PDF)](plugins/RMMultidyn/RMMultidyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMMultidyn/RMMultidyn_manual_EN.pdf) |
-| RMautobassDyn (dynamique de basse automatique) | 1.0 | [Manuel (PDF)](plugins/RMautobassDyn/RMautobassDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautobassDyn/RMautobassDyn_manual_EN.pdf) |
+| RMautobassDyn (dynamique de basse automatique) | 1.1 | [Manuel (PDF)](plugins/RMautobassDyn/RMautobassDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautobassDyn/RMautobassDyn_manual_EN.pdf) |
 | RMautodrumDyn (dynamique de batterie automatique) | 1.0 | [Manuel (PDF)](plugins/RMautodrumDyn/RMautodrumDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautodrumDyn/RMautodrumDyn_manual_EN.pdf) |
 | RMautovoxComp (compresseur de voix automatique) | 1.2 | [Manuel (PDF)](plugins/RMautovoxComp/RMautovoxComp_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautovoxComp/RMautovoxComp_manual_EN.pdf) |
 | RMdeRes (suppresseur de résonances) | 1.2 | [Manuel (PDF)](plugins/RMdeRes/RMdeRes_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeRes/RMdeRes_manual_EN.pdf) |

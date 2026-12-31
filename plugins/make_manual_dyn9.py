@@ -2,7 +2,7 @@
 # python3 make_manual_dyn9.py (dans plugins/) ; mise en page et textes communs de make_manual_dyn.py
 from make_manual_dyn import install_fr, install_en, KB, TM, build
 
-AB = dict(name='RMautobassDyn', img='rmautobassdyn_instrument.png', version='1.0')
+AB = dict(name='RMautobassDyn', img='rmautobassdyn_instrument.png', version='1.1')
 AB['FR'] = dict(
  sub="Dynamique de basse automatique : une écoute, six modules réglés tout seuls",
  cap="La façade de RMautobassDyn en mode INSTRUMENT (rendu par le code du plug-in, couleur verte, après un Learn, sur une note).",
@@ -51,8 +51,8 @@ AB['FR'] = dict(
    "BUL:<b>NO INPUT</b> : rien n'arrive sur 3/4, le module ne fait rien. <b>LEARN</b> : le kick arrive mais il manquait au dernier Learn, refaites-en un.",
   ]),
   ('8. Les niveaux et le mode LIVE', [
-   "<b>Sortie</b> : la basse ressort <b>au même volume perçu qu'à l'entrée</b>, même quand on règle ou coupe OPTO ou DUAL BAND. On compare donc "
-   "avec le bypass sans être trompé par le niveau. SIDECHAIN et SIDEKICK ne sont pas compensés.",
+   "<b>Sortie</b> : la basse ressort <b>au même volume perçu qu'à l'entrée</b>, même quand on règle ou coupe OPTO ou DUAL BAND. DUAL BAND "
+   "rend au grave ce que la compression lui prend : le timbre reste le même. On compare donc avec le bypass sans être trompé par le niveau. SIDECHAIN et SIDEKICK ne sont pas compensés.",
    "Les <b>crêtes</b> peuvent sortir quelques dB plus haut qu'à l'entrée. Sur une piste déjà proche de 0 dBFS, baissez OUTPUT VOLUME. Un écrêteur de "
    "sécurité à 0 dBFS, invisible et toujours actif, termine la chaîne.",
    "<b>INPUT GAIN</b> est placé par le Learn. Ensuite, il devient un potard « plus ou moins de compression », à volume presque constant. "
@@ -81,7 +81,7 @@ AB['FR'] = dict(
   ('1  EXPANDER', '−18 dB (0 à 36)', 'Baisse le bruit de fond entre les notes. Il se referme juste au-dessus du bruit mesuré, pour laisser vivre le sustain.'),
   ('2  PICKGUARD', 'attack −36 %, sustain +16 %', 'Adoucit le coup de médiator et soutient la note (RM1982Transient).'),
   ('3  OPTO', '2,5 dB (0 à 5)', 'Compresseur type RMEL8 en 10:1 Opto : tient le niveau en permanence.'),
-  ('4  DUAL BAND', '4,5 dB (0 à 9)', 'Sous 220 Hz, compresseur RMS type RM1982comp. Au-dessus, saturation de bande très légère. Un seul réglage pour les deux ; la barre montre le grave.'),
+  ('4  DUAL BAND', '4,5 dB (0 à 9)', 'Sous 220 Hz, compresseur RMS type RM1982comp. Au-dessus, saturation de bande très légère. Un seul réglage pour les deux ; la barre montre le grave, dont le niveau est rattrapé.'),
   ('5  SIDECHAIN', '4,5 dB (0 à 9)', 'Le kick (canaux 3/4) baisse la basse sous 220 Hz (§ 7).'),
   ('6  CLIP', '2 dB (0 à 4)', 'Soft clipper sur les attaques les plus fortes.'),
  ],
@@ -139,8 +139,8 @@ AB['EN'] = dict(
    "BUL:<b>NO INPUT</b>: nothing arrives on 3/4, the module does nothing. <b>LEARN</b>: the kick is there but was missing from the last Learn, run it again.",
   ]),
   ('8. Levels and LIVE mode', [
-   "<b>Output</b>: the bass comes out <b>at the same perceived volume as it went in</b>, even when you adjust or switch off OPTO or DUAL BAND. You can "
-   "compare with bypass without being fooled by the level. SIDECHAIN and SIDEKICK are not compensated.",
+   "<b>Output</b>: the bass comes out <b>at the same perceived volume as it went in</b>, even when you adjust or switch off OPTO or DUAL BAND. DUAL BAND "
+   "gives the low band back what compression takes away, so the tone stays the same. You can compare with bypass without being fooled by the level. SIDECHAIN and SIDEKICK are not compensated.",
    "<b>Peaks</b> can come out a few dB higher than the input. On a track already close to 0 dBFS, turn OUTPUT VOLUME down. An invisible, always-on "
    "safety clipper at 0 dBFS ends the chain.",
    "<b>INPUT GAIN</b> is set by Learn. After that it becomes a « more or less compression » knob, at almost constant volume. "
@@ -169,7 +169,7 @@ AB['EN'] = dict(
   ('1  EXPANDER', '−18 dB (0 to 36)', 'Lowers the background noise between notes. It closes just above the measured noise, so the sustain can ring out.'),
   ('2  PICKGUARD', 'attack −36 %, sustain +16 %', 'Softens the pick attack and supports the note (RM1982Transient).'),
   ('3  OPTO', '2.5 dB (0 to 5)', 'RMEL8 type compressor in 10:1 Opto: holds the level all the time.'),
-  ('4  DUAL BAND', '4.5 dB (0 to 9)', 'Below 220 Hz, RM1982comp type RMS compressor. Above, very light tape saturation. One control for both; the bar shows the low band.'),
+  ('4  DUAL BAND', '4.5 dB (0 to 9)', 'Below 220 Hz, RM1982comp type RMS compressor. Above, very light tape saturation. One control for both; the bar shows the low band, whose level is made up.'),
   ('5  SIDECHAIN', '4.5 dB (0 to 9)', 'The kick (channels 3/4) lowers the bass below 220 Hz (§ 7).'),
   ('6  CLIP', '2 dB (0 to 4)', 'Soft clipper on the loudest attacks; the held note is hardly touched.'),
  ],
