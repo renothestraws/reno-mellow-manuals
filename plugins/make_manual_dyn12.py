@@ -2,7 +2,7 @@
 # python3 make_manual_dyn12.py (dans plugins/) ; mise en page et textes communs de make_manual_dyn.py
 from make_manual_dyn import install_fr, install_en, KB, TM, build
 
-BC = dict(name='RMautobusComp', img='rmautobuscomp_drums.png', version='1.0')
+BC = dict(name='RMautobusComp', img='rmautobuscomp_drums.png', version='1.1')
 BC['FR'] = dict(
  sub="Compresseur de bus automatique : une écoute, trois modules réglés tout seuls",
  cap="La façade de RMautobusComp en mode DRUMS (rendu par le code du plug-in, couleur verte, après un Learn sur un bus de batterie).",
@@ -40,15 +40,17 @@ BC['FR'] = dict(
    "IMG:rmautobuscomp_master.png|Le mode MASTER : le premier module affiche un taux de distorsion, en %.",
   ]),
   ('6. Les niveaux et le mode LIVE', [
-   "<b>Sortie</b> : le bus ressort <b>au même volume perçu qu'à l'entrée</b>, même quand on règle ou coupe un module. On compare donc le son, pas le volume. "
+   "<b>Sortie</b> : la crête la plus forte du passage appris ressort <b>au niveau où elle est entrée</b>, même quand on règle ou coupe un module. "
+   "La place gagnée par la compression devient donc du volume : le bus sonne plus fort, sans que ses crêtes montent. "
    "Un écrêteur de sécurité à 0 dBFS, invisible et toujours actif, termine la chaîne.",
-   "<b>INPUT GAIN</b> est placé par le Learn. Ensuite, il devient un potard « plus ou moins de compression », à volume presque constant. "
+   "<b>INPUT GAIN</b> est placé par le Learn. Ensuite, il devient un potard « plus ou moins de compression », à crête constante. "
    "Ctrl-clic revient à la valeur du Learn.",
    "<b>LIVE</b> divise par deux (en dB) la réduction de NUKE et de GLUE, sans refaire de Learn. CLIP et COLOR restent entiers.",
    "NUKE traite la gauche et la droite séparément ; GLUE applique la même réduction aux deux canaux.",
   ]),
   ('7. Souris et clavier', None),
   ('8. Questions fréquentes', [
+   "QA:Le bus est plus fort quand le plug-in est actif.|C'est voulu : les crêtes sont au même niveau, mais le son est plus dense. Pour comparer à volume égal, baissez OUTPUT VOLUME.",
    "QA:Je veux moins de compression.|Allumez LIVE, baissez INPUT GAIN de quelques dB, ou tirez vers la gauche le trait blanc d'un module.",
    "QA:Le chiffre de NUKE ou de GLUE dépasse sa valeur par moments.|C'est normal : la cible est celle du jeu courant, les coups les plus forts vont au-delà. Seul CLIP a un maximum strict.",
    "QA:12 dB de réduction sur une batterie, ce n'est pas trop ?|Non : ce son très compressé ne compte que pour 35 % du mélange. Les 65 % restants sont le son d'origine.",
@@ -124,15 +126,17 @@ BC['EN'] = dict(
    "IMG:rmautobuscomp_master.png|MASTER mode: the first module shows an amount of distortion, in %.",
   ]),
   ('6. Levels and LIVE mode', [
-   "<b>Output</b>: the bus comes out <b>at the same perceived volume as it went in</b>, even when you adjust or switch off a module. You compare the sound, not the volume. "
+   "<b>Output</b>: the loudest peak of the learned part comes out <b>at the level it came in</b>, even when you adjust or switch off a module. "
+   "The headroom gained by the compression becomes volume: the bus sounds louder, without higher peaks. "
    "An invisible, always-on safety clipper at 0 dBFS ends the chain.",
-   "<b>INPUT GAIN</b> is set by Learn. After that it becomes a « more or less compression » knob, at almost constant volume. "
+   "<b>INPUT GAIN</b> is set by Learn. After that it becomes a « more or less compression » knob, at constant peak level. "
    "Ctrl-click goes back to the learned value.",
    "<b>LIVE</b> halves (in dB) the reduction of NUKE and GLUE, with no new Learn. CLIP and COLOR stay full.",
    "NUKE processes left and right separately; GLUE applies the same reduction to both channels.",
   ]),
   ('7. Mouse and keyboard', None),
   ('8. FAQ', [
+   "QA:The bus is louder when the plug-in is on.|That is intended: the peaks are at the same level, but the sound is denser. To compare at equal volume, turn OUTPUT VOLUME down.",
    "QA:I want less compression.|Turn LIVE on, turn INPUT GAIN down a few dB, or drag a module's white line to the left.",
    "QA:The NUKE or GLUE figure sometimes goes past its value.|That is normal: the target is for typical playing, the loudest hits go further. Only CLIP has a strict maximum.",
    "QA:Isn't 12 dB of reduction too much for drums?|No: that heavily compressed sound is only 35% of the blend. The other 65% is the original sound.",

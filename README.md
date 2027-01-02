@@ -54,7 +54,7 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMMultidyn (dynamique multibande) | 1.4 | [Manuel (PDF)](plugins/RMMultidyn/RMMultidyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMMultidyn/RMMultidyn_manual_EN.pdf) |
 | RMautoallDyn (dynamique automatique pour toutes les sources) | 1.1 | [Manuel (PDF)](plugins/RMautoallDyn/RMautoallDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautoallDyn/RMautoallDyn_manual_EN.pdf) |
 | RMautobassDyn (dynamique de basse automatique) | 1.1 | [Manuel (PDF)](plugins/RMautobassDyn/RMautobassDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautobassDyn/RMautobassDyn_manual_EN.pdf) |
-| RMautobusComp (compresseur de bus automatique) | 1.0 | [Manuel (PDF)](plugins/RMautobusComp/RMautobusComp_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautobusComp/RMautobusComp_manual_EN.pdf) |
+| RMautobusComp (compresseur de bus automatique) | 1.1 | [Manuel (PDF)](plugins/RMautobusComp/RMautobusComp_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautobusComp/RMautobusComp_manual_EN.pdf) |
 | RMautodrumDyn (dynamique de batterie automatique) | 1.0 | [Manuel (PDF)](plugins/RMautodrumDyn/RMautodrumDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautodrumDyn/RMautodrumDyn_manual_EN.pdf) |
 | RMautoguitarDyn (dynamique de guitare automatique) | 1.0 | [Manuel (PDF)](plugins/RMautoguitarDyn/RMautoguitarDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautoguitarDyn/RMautoguitarDyn_manual_EN.pdf) |
 | RMautovoxComp (compresseur de voix automatique) | 1.2 | [Manuel (PDF)](plugins/RMautovoxComp/RMautovoxComp_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautovoxComp/RMautovoxComp_manual_EN.pdf) |
