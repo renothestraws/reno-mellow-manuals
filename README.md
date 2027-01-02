@@ -61,7 +61,7 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMstreamer (niveleur de livestream) | 1.0 | [Manuel (PDF)](plugins/RMstreamer/RMstreamer_manuel_FR.pdf) | [Manual (PDF)](plugins/RMstreamer/RMstreamer_manual_EN.pdf) |
 | RMtrancegate (porte rythmique) | 1.4 | [Manuel (PDF)](plugins/RMtrancegate/RMtrancegate_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtrancegate/RMtrancegate_manual_EN.pdf) |
 | RMdeResLive (EQ de résonances appris, live) | 1.0 | [Manuel (PDF)](plugins/RMdeResLive/RMdeResLive_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeResLive/RMdeResLive_manual_EN.pdf) |
-| RMtonalGE9 (EQ graphique accordé) | 1.0 | [Manuel (PDF)](plugins/RMtonalGE9/RMtonalGE9_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtonalGE9/RMtonalGE9_manual_EN.pdf) |
+| RMtonalGE9 (EQ graphique accordé) | 1.1 | [Manuel (PDF)](plugins/RMtonalGE9/RMtonalGE9_manuel_FR.pdf) | [Manual (PDF)](plugins/RMtonalGE9/RMtonalGE9_manual_EN.pdf) |
 | RM1982Bass (renfort de basses harmonique) | 2.2 | [Manuel (PDF)](plugins/RM1982Bass/RM1982Bass_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Bass/RM1982Bass_manual_EN.pdf) |
 | RM1982Inflat (inflator) | 1.4 | [Manuel (PDF)](plugins/RM1982Inflat/RM1982Inflat_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Inflat/RM1982Inflat_manual_EN.pdf) |
 | RM1982Pre (étage de préampli coloré) | 1.8 | [Manuel (PDF)](plugins/RM1982Pre/RM1982Pre_manuel_FR.pdf) | [Manual (PDF)](plugins/RM1982Pre/RM1982Pre_manual_EN.pdf) |

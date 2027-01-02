@@ -135,7 +135,7 @@ DL['EN'] = dict(
 )
 
 # ================================================================ RMtonalGE9
-GE = dict(name='RMtonalGE9', img='rmtonalge9_face.png', version='1.0')
+GE = dict(name='RMtonalGE9', img='rmtonalge9_face.png', version='1.1')
 GE['FR'] = dict(
  sub="Égaliseur graphique 9 bandes accordé sur une note, format pédale",
  cap="La façade de RMtonalGE9 (rendu par le code du plug-in, couleur verte, réglages par défaut).",
@@ -148,8 +148,9 @@ GE['FR'] = dict(
    "Les bandes 1 à 8 (THUMP, BODY, MUD, BOX, HONK, BITE, EDGE, FIZZ) sont sur les octaves de la note choisie, la bande 1 entre 55 et 104 Hz. "
    "En E (défaut) : environ 82, 165, 330, 659 Hz, 1,3, 2,6, 5,3 et 10,5 kHz. La bande 9, <b>AIR</b>, est un plateau d'aigus. L'écran "
    "<b>RESPONSE</b> montre la courbe obtenue.",
-   "<b>Circuit</b> : modèle analogique de pédale à gyrateurs : la largeur des bandes s'élargit aux petits réglages, les bandes interagissent "
-   "(tout à +12 donne plus que +12), et l'ampli op a sa marge (9 V, saturation douce signalée par la LED <b>SAT</b>). Latence nulle.",
+   "<b>Circuit</b> : modèle analogique de pédale à gyrateurs : la largeur des bandes s'élargit aux petits réglages, et l'ampli op a sa marge "
+   "(9 V, saturation douce signalée par la LED <b>SAT</b>). Les faders voisins ne s'additionnent pas : la courbe suit les faders (tous à +12 "
+   "donnent environ +12 dB). Avec tous les réglages à 0, le son reste celui de l'entrée. Latence nulle.",
   ]),
   ('2. Installation', inst('FR', 'RMtonalGE9', 'EQ', NOPRE_FR)),
   ('3. Réglages', ['TABLE']),
@@ -164,6 +165,9 @@ GE['FR'] = dict(
   ('6. Questions fréquentes', [
    "QA:Que fait IN CAL ?|Il indique le niveau en dBu de votre interface pour 0 dBFS : le plug-in sait ainsi à quelle tension correspond le "
    "signal et la saturation de l'ampli op arrive au même niveau que sur une vraie pédale. 0 convient dans la plupart des cas.",
+   "QA:La LED SAT est rouge ?|La sortie dépasse 0 dBFS. Le plug-in n'écrête pas lui-même : baissez <b>LEVEL</b>.",
+   "QA:Un projet fait avec la 1.0 sonne moins fort ?|C'est normal si plusieurs faders voisins sont montés : en 1.0 ils s'additionnaient. "
+   "Montez <b>LEVEL</b> ou les faders.",
    "QA:ON / BYPASS ?|Clic sur la pédale : bypass transparent, comme un vrai commutateur.",
   ]),
  ],
@@ -190,8 +194,9 @@ GE['EN'] = dict(
    "Bands 1 to 8 (THUMP, BODY, MUD, BOX, HONK, BITE, EDGE, FIZZ) sit on the octaves of the chosen note, band 1 between 55 and 104 Hz. In E "
    "(default): about 82, 165, 330, 659 Hz, 1.3, 2.6, 5.3 and 10.5 kHz. Band 9, <b>AIR</b>, is a high shelf. The <b>RESPONSE</b> display "
    "shows the resulting curve.",
-   "<b>Circuit</b>: analogue gyrator pedal model: bands widen at small settings, bands interact (everything at +12 gives more than +12), and "
-   "the op-amp has its headroom (9 V, soft saturation shown by the <b>SAT</b> LED). Zero latency.",
+   "<b>Circuit</b>: analogue gyrator pedal model: bands widen at small settings, and the op-amp has its headroom (9 V, soft "
+   "saturation shown by the <b>SAT</b> LED). Neighbouring faders do not add up: the curve follows the faders (all at +12 give about +12 dB). "
+   "With every control at 0, the sound stays that of the input. Zero latency.",
   ]),
   ('2. Installation', inst('EN', 'RMtonalGE9', 'EQ', NOPRE_EN)),
   ('3. Controls', ['TABLE']),
@@ -206,6 +211,9 @@ GE['EN'] = dict(
   ('6. FAQ', [
    "QA:What does IN CAL do?|It tells the plug-in your interface's dBu level at 0 dBFS, so it knows what voltage the signal stands for and the "
    "op-amp saturates at the same level as a real pedal. 0 suits most cases.",
+   "QA:The SAT LED is red?|The output goes above 0 dBFS. The plug-in does not clip by itself: lower <b>LEVEL</b>.",
+   "QA:A project made with 1.0 sounds quieter?|This is normal when several neighbouring faders are raised: in 1.0 they added up. Raise "
+   "<b>LEVEL</b> or the faders.",
    "QA:ON / BYPASS?|Click the pedal: transparent bypass, like a real footswitch.",
   ]),
  ],
