@@ -2,7 +2,7 @@
 # python3 make_manual_dyn11.py (dans plugins/) ; mise en page et textes communs de make_manual_dyn.py
 from make_manual_dyn import install_fr, install_en, KB, TM, build
 
-AA = dict(name='RMautoallDyn', img='rmautoalldyn.png', version='1.0')
+AA = dict(name='RMautoallDyn', img='rmautoalldyn.png', version='1.1')
 AA['FR'] = dict(
  sub="Dynamique automatique pour toutes les sources : une écoute, six modules réglés tout seuls",
  cap="La façade de RMautoallDyn (rendu par le code du plug-in, couleur verte, après un Learn, sur un piano avec un kick en sidechain).",
@@ -26,7 +26,7 @@ AA['FR'] = dict(
    "BUL:Durée utile : environ 2 min 10 à 48 kHz. Au-delà, la suite n'est pas analysée.",
    "BUL:<b>Refaire un Learn ne coupe pas le traitement</b> : les réglages en place continuent de travailler pendant l'analyse, puis glissent "
    "vers les nouveaux en une demi-seconde.",
-   "BUL:Tout est enregistré avec le projet.",
+   "BUL:Tout est enregistré avec le projet. Après la mise à jour 1.0 vers 1.1, refaites un Learn : l'OPTO est recalé.",
   ]),
   ('4. Réglages', ['TAB:ctl',
    "<b>Le trait blanc est un fader</b> : tirez-le de 0 (rien) jusqu'au double de la valeur d'origine. Les autres modules gardent leur propre cible, "
@@ -75,7 +75,7 @@ AA['FR'] = dict(
  mod=[
   ('1  EXPANDER', '−9 dB (0 à 18)', 'Type RM1982Gate : baisse le bruit de fond entre les notes.'),
   ('2  FET', '3 dB (0 à 6)', 'Type RM1176 en 4:1 : 3 dB sur les attaques courantes.'),
-  ('3  OPTO', '2 dB (0 à 4)', 'Type RM3A : lisse le niveau.'),
+  ('3  OPTO', '2 dB (0 à 4)', 'Type RM3A : lisse le niveau, 2 dB sur les notes courantes.'),
   ('4  LEVEL', '4,5 dB max (0 à 9)', 'Type RM1982comp en 1,2:1, très lent et très doux : rapproche les passages doux et forts.'),
   ('5  SIDECHAIN', '4,5 dB max (0 à 9)', 'Fait de la place au kick dans le grave, sous 220 Hz (§ 6).'),
   ('6  CLIP', '1,5 dB max (0 à 3)', 'Soft clipper sur les crêtes les plus fortes.'),
@@ -104,7 +104,7 @@ AA['EN'] = dict(
    "BUL:Useful length: about 2 min 10 at 48 kHz. Anything after that is not analyzed.",
    "BUL:<b>Learning again does not interrupt the processing</b>: the current settings keep working during the analysis, then glide to the new "
    "ones in half a second.",
-   "BUL:Everything is saved with the project.",
+   "BUL:Everything is saved with the project. After updating from 1.0 to 1.1, run Learn again: the OPTO has been recalibrated.",
   ]),
   ('4. Controls', ['TAB:ctl',
    "<b>The white line is a fader</b>: drag it from 0 (nothing) up to twice the original amount. The other modules keep their own target, "
@@ -153,7 +153,7 @@ AA['EN'] = dict(
  mod=[
   ('1  EXPANDER', '−9 dB (0 to 18)', 'RM1982Gate type: lowers the background noise between the notes.'),
   ('2  FET', '3 dB (0 to 6)', 'RM1176 type in 4:1: 3 dB on typical attacks.'),
-  ('3  OPTO', '2 dB (0 to 4)', 'RM3A type: smooths the level.'),
+  ('3  OPTO', '2 dB (0 to 4)', 'RM3A type: smooths the level, 2 dB on typical notes.'),
   ('4  LEVEL', '4.5 dB max (0 to 9)', 'RM1982comp type at 1.2:1, very slow and gentle: brings soft and loud passages closer.'),
   ('5  SIDECHAIN', '4.5 dB max (0 to 9)', 'Makes room for the kick in the low end, below 220 Hz (§ 6).'),
   ('6  CLIP', '1.5 dB max (0 to 3)', 'Soft clipper on the loudest peaks.'),
