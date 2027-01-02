@@ -56,7 +56,7 @@ Dépôt des plug-ins / plug-ins repository : <https://github.com/renothestraws/r
 | RMautobassDyn (dynamique de basse automatique) | 1.1 | [Manuel (PDF)](plugins/RMautobassDyn/RMautobassDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautobassDyn/RMautobassDyn_manual_EN.pdf) |
 | RMautobusComp (compresseur de bus automatique) | 1.1 | [Manuel (PDF)](plugins/RMautobusComp/RMautobusComp_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautobusComp/RMautobusComp_manual_EN.pdf) |
 | RMautodrumDyn (dynamique de batterie automatique) | 1.0 | [Manuel (PDF)](plugins/RMautodrumDyn/RMautodrumDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautodrumDyn/RMautodrumDyn_manual_EN.pdf) |
-| RMautoguitarDyn (dynamique de guitare automatique) | 1.0 | [Manuel (PDF)](plugins/RMautoguitarDyn/RMautoguitarDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautoguitarDyn/RMautoguitarDyn_manual_EN.pdf) |
+| RMautoguitarDyn (dynamique de guitare automatique) | 1.1 | [Manuel (PDF)](plugins/RMautoguitarDyn/RMautoguitarDyn_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautoguitarDyn/RMautoguitarDyn_manual_EN.pdf) |
 | RMautovoxComp (compresseur de voix automatique) | 1.2 | [Manuel (PDF)](plugins/RMautovoxComp/RMautovoxComp_manuel_FR.pdf) | [Manual (PDF)](plugins/RMautovoxComp/RMautovoxComp_manual_EN.pdf) |
 | RMdeRes (suppresseur de résonances) | 1.2 | [Manuel (PDF)](plugins/RMdeRes/RMdeRes_manuel_FR.pdf) | [Manual (PDF)](plugins/RMdeRes/RMdeRes_manual_EN.pdf) |
 | RMsidekicker (effet side-chain) | 1.4 | [Manuel (PDF)](plugins/RMsidekicker/RMsidekicker_manuel_FR.pdf) | [Manual (PDF)](plugins/RMsidekicker/RMsidekicker_manual_EN.pdf) |

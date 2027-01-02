@@ -2,7 +2,7 @@
 # python3 make_manual_dyn10.py (dans plugins/) ; mise en page et textes communs de make_manual_dyn.py
 from make_manual_dyn import install_fr, install_en, KB, TM, build
 
-AG = dict(name='RMautoguitarDyn', img='rmautoguitardyn_drive.png', version='1.0')
+AG = dict(name='RMautoguitarDyn', img='rmautoguitardyn_drive.png', version='1.1')
 AG['FR'] = dict(
  sub="Dynamique de guitare automatique : une écoute, six modules réglés tout seuls",
  cap="La façade de RMautoguitarDyn en mode DRIVE (rendu par le code du plug-in, couleur verte, après un Learn, sur un accord).",
@@ -26,7 +26,7 @@ AG['FR'] = dict(
    "BUL:Durée utile : environ 2 min 10 à 48 kHz. Au-delà, la suite n'est pas analysée.",
    "BUL:<b>Refaire un Learn ne coupe pas le traitement</b> : les réglages en place continuent de travailler pendant l'analyse, puis glissent "
    "vers les nouveaux en une demi-seconde.",
-   "BUL:Chaque mode garde son propre Learn et ses propres réglages. Tout est enregistré avec le projet.",
+   "BUL:Chaque mode garde son propre Learn et ses propres réglages. Tout est enregistré avec le projet. Après la mise à jour 1.0 vers 1.1, refaites un Learn en CLEAN et en ACOUSTIC : leur OPTO est recalé. DRIVE n'a pas changé.",
   ]),
   ('4. Réglages', ['TAB:ctl',
    "<b>Le trait blanc est un fader</b> : tirez-le de 0 (rien) jusqu'au double de la valeur d'origine. Les autres modules gardent leur propre cible, "
@@ -83,7 +83,7 @@ AG['FR'] = dict(
  cln=[
   ('1  EXPANDER', '−9 dB (0 à 18)', 'Baisse le bruit de fond entre les notes (§ 8).'),
   ('2  FET', '3 dB (0 à 6)', 'Type RM1176 en 4:1 : 3 dB sur les attaques courantes.'),
-  ('3  OPTO', '2 dB (0 à 4)', 'Type RM3A : lisse le niveau.'),
+  ('3  OPTO', '2 dB (0 à 4)', 'Type RM3A : lisse le niveau, 2 dB sur les notes courantes.'),
   ('4  LEVEL', '4,5 dB max (0 à 9)', 'Type RM1982comp en 1,2:1, très lent et très doux : rapproche les passages doux et forts.'),
   ('5  BITE', '3 dB (0 à 6)', 'Calme les attaques dures, de 1,5 à 6,5 kHz. Jamais plus du double.'),
   ('6  CLIP', '1,5 dB max (0 à 3)', 'Soft clipper sur les crêtes les plus fortes.'),
@@ -91,7 +91,7 @@ AG['FR'] = dict(
  aco=[
   ('1  EXPANDER', '−6 dB (0 à 12)', 'Baisse le bruit de fond entre les notes, en douceur (§ 8).'),
   ('2  FET', '3 dB (0 à 6)', 'Type RM1176 en 4:1 : 3 dB sur les attaques courantes.'),
-  ('3  OPTO', '2 dB (0 à 4)', 'Type RM3A : lisse le niveau.'),
+  ('3  OPTO', '2 dB (0 à 4)', 'Type RM3A : lisse le niveau, 2 dB sur les notes courantes.'),
   ('4  UPWARD', '+3 dB max (0 à 6)', 'Remonte les notes jouées le plus doucement. Les autres ne bougent pas.'),
   ('5  BODY', '3 dB (0 à 6)', 'Retient la résonance de la caisse, de 73 à 400 Hz. Jamais plus du double.'),
   ('6  CLIP', '3 dB max (0 à 6)', 'Clipper plus franc, sur les crêtes les plus fortes.'),
@@ -120,7 +120,7 @@ AG['EN'] = dict(
    "BUL:Useful length: about 2 min 10 at 48 kHz. Anything after that is not analyzed.",
    "BUL:<b>Learning again does not interrupt the processing</b>: the current settings keep working during the analysis, then glide to the new "
    "ones in half a second.",
-   "BUL:Each mode keeps its own Learn and its own settings. Everything is saved with the project.",
+   "BUL:Each mode keeps its own Learn and its own settings. Everything is saved with the project. After updating from 1.0 to 1.1, run Learn again in CLEAN and ACOUSTIC: their OPTO has been recalibrated. DRIVE is unchanged.",
   ]),
   ('4. Controls', ['TAB:ctl',
    "<b>The white line is a fader</b>: drag it from 0 (nothing) up to twice the original amount. The other modules keep their own target, "
@@ -177,7 +177,7 @@ AG['EN'] = dict(
  cln=[
   ('1  EXPANDER', '−9 dB (0 to 18)', 'Lowers the background noise between the notes (§ 8).'),
   ('2  FET', '3 dB (0 to 6)', 'RM1176 type in 4:1: 3 dB on typical attacks.'),
-  ('3  OPTO', '2 dB (0 to 4)', 'RM3A type: smooths the level.'),
+  ('3  OPTO', '2 dB (0 to 4)', 'RM3A type: smooths the level, 2 dB on typical notes.'),
   ('4  LEVEL', '4.5 dB max (0 to 9)', 'RM1982comp type at 1.2:1, very slow and gentle: brings soft and loud passages closer.'),
   ('5  BITE', '3 dB (0 to 6)', 'Calms hard attacks, 1.5 to 6.5 kHz. Never more than twice that.'),
   ('6  CLIP', '1.5 dB max (0 to 3)', 'Soft clipper on the loudest peaks.'),
@@ -185,7 +185,7 @@ AG['EN'] = dict(
  aco=[
   ('1  EXPANDER', '−6 dB (0 to 12)', 'Gently lowers the background noise between the notes (§ 8).'),
   ('2  FET', '3 dB (0 to 6)', 'RM1176 type in 4:1: 3 dB on typical attacks.'),
-  ('3  OPTO', '2 dB (0 to 4)', 'RM3A type: smooths the level.'),
+  ('3  OPTO', '2 dB (0 to 4)', 'RM3A type: smooths the level, 2 dB on typical notes.'),
   ('4  UPWARD', '+3 dB max (0 to 6)', 'Raises the notes played most softly. The others do not move.'),
   ('5  BODY', '3 dB (0 to 6)', 'Holds back the resonance of the body, 73 to 400 Hz. Never more than twice that.'),
   ('6  CLIP', '3 dB max (0 to 6)', 'Firmer clipper, on the loudest peaks.'),
